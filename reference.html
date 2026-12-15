@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المرجع — وحدة القدرة والتونج | أكاديمية البور يونت والتونج</title>
+<meta name="description" content="مرجع وحدة القدرة والتونج: الضغط والتصرف والقدرة، إعدادات الوحدة، فقد الضغط، نافذة العزم، جداول EUE وNUE، الأعطال، H2S، والمصطلحات.">
+<meta name="theme-color" content="#0b4f6c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b4f6c'/><text x='50' y='70' font-size='50' text-anchor='middle' fill='%23ffd75e' font-family='Arial' font-weight='bold'>JT</text></svg>">
+</head>
+<body data-page="reference" data-total="9">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">JT</span>
+      <span><span class="b-title">أكاديمية البور يونت والتونج</span><small>Power Unit & Tong — من الزيت إلى الوصلة</small></span>
+    </a>
+    <nav class="nav-links" id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" data-nav="home">الرئيسية</a>
+      <a href="roadmap.html" data-nav="roadmap">خريطة المسار</a>
+      <a href="power-unit.html" data-nav="power-unit">دليل البور يونت</a>
+      <a href="reference.html" data-nav="reference" class="active">المرجع</a>
+      <a href="exam.html" data-nav="exam">الاختبار النهائي</a>
+      <a href="resources.html" data-nav="resources">المصادر</a>
+    </nav>
+    <div class="header-progress" title="تقدمك في المسار">
+      <div class="progress-top"><span>تقدمك</span><span data-progress-text>0%</span></div>
+      <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+    </div>
+    <button class="menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="module-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> · <a href="power-unit.html">دليل البور يونت</a> · المرجع</div>
+    <h1>المرجع الرقمي لوحدة القدرة والتونج</h1>
+    <p class="sub">الضغط والتصرف والقدرة، إعدادات وحدة القدرة، فقد الضغط، نافذة العزم واللفات، جداول عزم EUE وNUE، الأعطال، H2S، والمصطلحات.</p>
+    <div class="meta">
+      <span>مرجع تدريبي</span>
+      <span>9 وحدات مرتبطة</span>
+      <span>يُحدَّث مع إصدارات المصنع</span>
+    </div>
+  </div>
+</section>
+
+<div class="container ref-wrap">
+  <div class="callout warn">
+    <b>اقرأ هذا قبل أي رقم</b>
+    <p>هذه الصفحة مادة تدريبية. القيم مختارة من مراجع شائعة وقد تختلف بين المصنعين وإصدارات الجداول. قبل أي استخدام تشغيلي، تحقق من جدول المصنع الحالي، شهادة الأنبوب/الوصلة، وإجراء الشركة المعتمد. لا تستخدم هذه الصفحة بديلًا عن برنامج تصميم العمود أو موافقة المهندس أو المشرف.</p>
+  </div>
+
+  <nav class="ref-nav" aria-label="محتويات المرجع">
+    <a href="#hydraulics">الضغط والتصرف</a>
+    <a href="#hpu-settings">إعدادات الوحدة</a>
+    <a href="#drop">فقد الضغط</a>
+    <a href="#windows">نافذة العزم</a>
+    <a href="#sequence">تسلسل الربطة</a>
+    <a href="#torque">جداول العزم</a>
+    <a href="#dims">الأبعاد</a>
+    <a href="#turns">حساب اللفات</a>
+    <a href="#faults">أعطال سريعة</a>
+    <a href="#units">تحويل الوحدات</a>
+    <a href="#h2s">H2S</a>
+    <a href="#glossary">المصطلحات</a>
+  </nav>
+
+  <p class="table-hint">📱 على الجوال: اسحب الجداول أفقيًا لرؤية بقية الأعمدة.</p>
+
+  <section class="ref-section" id="hydraulics">
+    <h2>1. الضغط والتصرف والقدرة</h2>
+    <p>وحدة القدرة تصنع <b>تصرفًا</b>، والمقاومة تصنع <b>ضغطًا</b>. التونج يحوّل الضغط إلى عزم والتصرف إلى سرعة. هذه العلاقة هي مفتاح كل تشخيص.</p>
+    <div class="formula">P = F / A</div>
+    <div class="formula">Power (kW) = P (bar) × Q (L/min) / 600</div>
+    <div class="formula">Speed (rpm) ≈ Flow (L/min) × 1000 / Displacement (cm³/rev)</div>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>الكمية</th><th>المعنى</th><th>الوحدة</th><th>تؤثر على</th></tr></thead>
+    <tbody><tr><td>الضغط (Pressure)</td><td>قوة الزيت على وحدة المساحة</td><td>bar / psi / MPa</td><td>العزم (Torque)</td></tr><tr><td>التصرف (Flow)</td><td>حجم الزيت في وحدة الزمن</td><td>L/min / gpm</td><td>السرعة (RPM)</td></tr><tr><td>القدرة (Power)</td><td>حاصل الضغط × التصرف</td><td>kW / hp</td><td>الإنجاز والحرارة</td></tr><tr><td>صمام الأمان</td><td>يحد الضغط الأعلى</td><td>—</td><td>حماية المضخة والخراطيم</td></tr><tr><td>خط التصريف</td><td>يعيد التسريب الداخلي بضغط منخفض</td><td>—</td><td>سلامة السيلات والعزم</td></tr></tbody>
+  </table></div><p class="table-note">الضغط ينشأ من مقاومة الحمل، والمضخة تصنع التصرف. لا تحكم على الوحدة من عداد واحد.</p>
+    <div class="callout info">
+      <b>مثال سريع</b>
+      <p>ضغط <bdi>200 bar</bdi> وتصرف <bdi>60 L/min</bdi> = قدرة هيدروليكية تقريبية <bdi>20 kW</bdi>. إذا كان التونج بطيئًا والضغط سليم، فابحث في التصرف لا في الضغط.</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="hpu-settings">
+    <h2>2. إعدادات وحدة القدرة النموذجية</h2>
+    <p>هذه أمثلة تدريبية لتوضيح ما يُضبط عادة. المعدة الفعلية لها قيمها من المصنع والشركة.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>البند</th><th>مثال إرشادي</th><th>ملاحظة</th></tr></thead>
+    <tbody><tr><td>ضغط التشغيل</td><td>150–250 bar</td><td>حسب التونج والعزم المطلوب</td></tr><tr><td>ضبط صمام الأمان</td><td>أعلى من التشغيل بنسبة صغيرة</td><td>حسب دليل المصنع</td></tr><tr><td>التصرف</td><td>40–100 L/min</td><td>يحدد سرعة الدوران</td></tr><tr><td>حرارة الزيت</td><td>40–60 °C</td><td>حسب الشركة والزيت</td></tr><tr><td>لزوجة الزيت</td><td>ISO VG 46 أو 68</td><td>حسب المناخ والمواصفة</td></tr><tr><td>فلتر الرجوع</td><td>حسب مؤشر الانسداد</td><td>لا تتجاوز الـBypass</td></tr></tbody>
+  </table></div><p class="table-note">أمثلة تدريبية فقط. اعتمد دليل المصنع وجدول الشركة للمعدة الفعلية.</p>
+  </section>
+
+  <section class="ref-section" id="drop">
+    <h2>3. فقد الضغط بين الوحدة والتونج</h2>
+    <p>الضغط عند المضخة ليس الضغط عند المحرك. المسار الطويل أو الضيق يأكل جزءًا من الضغط ويحوّله إلى حرارة.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>العامل</th><th>الأثر على فقد الضغط</th><th>الإجراء</th></tr></thead>
+    <tbody><tr><td>خرطوم أطول</td><td>فقد أكبر</td><td>استخدم الطول اللازم فقط</td></tr><tr><td>قطر أصغر</td><td>فقد أكبر وسرعة أقل</td><td>استخدم المقاس المعتمد</td></tr><tr><td>انثناء حاد أو وصلة ضيقة</td><td>فقد موضعي وحرارة</td><td>أعد التوجيه واستبدل الوصلة</td></tr><tr><td>تصرف أعلى</td><td>فقد أكبر</td><td>اضبط التصرف حسب التشغيل</td></tr><tr><td>زيت بارد/لزوجة عالية</td><td>فقد أكبر مؤقتًا</td><td>اترك الزيت يسخن قبل الحمل</td></tr><tr><td>فلتر مسدود</td><td>فقد وارتفاع حرارة</td><td>غيّر العنصر</td></tr></tbody>
+  </table></div><p class="table-note">إذا كان الضغط سليمًا عند الوحدة ومنخفضًا عند التونج، فالمشكلة في المسار غالبًا.</p>
+  </section>
+
+  <section class="ref-section" id="windows">
+    <h2>4. نافذة العزم واللفات</h2>
+    <p>الوصلة لا تُقبل برقم عزم واحد. تُقبل عندما يقع العزم داخل النافذة <b>و</b> يكون عدد اللفات منطقيًا <b>و</b> يظهر شكل منحنى سليم عند الكتف.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>المفهوم</th><th>المعنى</th><th>القرار</th></tr></thead>
+    <tbody><tr><td>Minimum Torque</td><td>أقل عزم مقبول للوصلة</td><td>أقل من ذلك = رفض وإعادة تقييم</td></tr><tr><td>Optimum Torque</td><td>العزم المستهدف من الجدول المعتمد</td><td>هو نقطة التوقف الطبيعية</td></tr><tr><td>Maximum Torque</td><td>أعلى عزم مسموح دون خطر</td><td>تجاوزه = توقف وفحص الوصلة</td></tr><tr><td>Turns Window</td><td>عدد اللفات المتوقع بين بداية الربط والكتف</td><td>خارج النافذة = رفض حتى الفحص</td></tr><tr><td>Shoulder Contact</td><td>لحظة ملامسة الكتف وارتفاع ميل المنحنى</td><td>غيابها = خيط ناقص أو مشكلة</td></tr><tr><td>Free Running</td><td>تدوير منخفض العزم قبل الكتف</td><td>ارتفاع مبكر = تقاطع أو تلوث</td></tr></tbody>
+  </table></div><p class="table-note">هذه تعريفات تدريبية. القيم الفعلية تأتي من جدول الشركة/المصنع لنوع الوصلة والقطر والوزن والدرجة.</p>
+    <div class="callout warn">
+      <b>قاعدة القبول</b>
+      <p>عزم داخل النافذة مع لفّات غير منطقية = ربطة مشبوهة. لا تقبلها لمجرد أن الرقم «أخضر» على الشاشة.</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="sequence">
+    <h2>5. تسلسل الربطة</h2>
+    <p>نفس التسلسل في كل وصلة. الاختلاف في الأداة والعزم والمقاس، لا في المنطق.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>المرحلة</th><th>ما يحدث</th><th>ما تراقبه</th><th>الخطأ الشائع</th></tr></thead>
+    <tbody><tr><td>Stab</td><td>إدخال الخيط في الأنثى</td><td>المحاذاة وعدم الاصطدام</td><td>الإنزال السريع وضرب الكتف</td></tr><tr><td>Spin-In</td><td>اشتباك عدة خيوط</td><td>المقاومة وعدد اللفات</td><td>بدء العزم الكامل مبكرًا</td></tr><tr><td>Shoulder</td><td>ملامسة الكتف</td><td>ارتفاع ميل المنحنى</td><td>تجاهل الارتفاع المبكر</td></tr><tr><td>Final Make-Up</td><td>الوصول إلى العزم المثالي</td><td>العزم واللفات معًا</td><td>تجاوز الحد الأقصى</td></tr><tr><td>Record</td><td>حفظ الوصلة</td><td>رقم الوصلة والوقت</td><td>تسجيل ناقص أو تخمين</td></tr></tbody>
+  </table></div><p class="table-note">التسلسل واحد في التبطين والمواسير، لكن العزم والمقاسات والأدوات تختلف.</p>
+  </section>
+
+  <section class="ref-section" id="torque">
+    <h2>6. جداول العزم التدريبية</h2>
+    <p>استهدف <b>Optimum</b>، ولا تنزل تحت <b>Minimum</b> أو تتجاوز <b>Maximum</b>. اختر الجدول حسب نوع الوصلة والقطر والوزن والدرجة.</p>
+    <h3>EUE — External Upset</h3>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>القطر (in)</th><th>الوزن (lb/ft)</th><th>الدرجة</th><th>Minimum ft-lb (kg-m)</th><th>Optimum ft-lb (kg-m)</th><th>Maximum ft-lb (kg-m)</th></tr></thead>
+    <tbody><tr><td>2-3/8</td><td>4.70</td><td>H-40</td><td>740 (100)</td><td>990 (135)</td><td>1,240 (170)</td></tr><tr><td>2-3/8</td><td>4.70</td><td>J-55</td><td>970 (135)</td><td>1,290 (180)</td><td>1,610 (225)</td></tr><tr><td>2-3/8</td><td>4.70</td><td>C-75</td><td>1,280 (175)</td><td>1,700 (235)</td><td>2,130 (295)</td></tr><tr><td>2-3/8</td><td>4.70</td><td>N-80</td><td>1,350 (185)</td><td>1,800 (250)</td><td>2,250 (310)</td></tr><tr><td>2-3/8</td><td>4.70</td><td>P-105</td><td>1,700 (235)</td><td>2,270 (315)</td><td>2,840 (395)</td></tr><tr><td>2-7/8</td><td>6.50</td><td>H-40</td><td>940 (130)</td><td>1,250 (175)</td><td>1,560 (215)</td></tr><tr><td>2-7/8</td><td>6.50</td><td>J-55</td><td>1,240 (170)</td><td>1,650 (230)</td><td>2,060 (285)</td></tr><tr><td>2-7/8</td><td>6.50</td><td>C-75</td><td>1,630 (225)</td><td>2,170 (300)</td><td>2,710 (375)</td></tr><tr><td>2-7/8</td><td>6.50</td><td>N-80</td><td>1,730 (240)</td><td>2,300 (320)</td><td>2,880 (400)</td></tr><tr><td>2-7/8</td><td>6.50</td><td>P-105</td><td>2,180 (300)</td><td>2,910 (400)</td><td>3,640 (505)</td></tr><tr><td>3-1/2</td><td>9.30</td><td>J-55</td><td>1,710 (235)</td><td>2,280 (315)</td><td>2,850 (395)</td></tr><tr><td>3-1/2</td><td>9.30</td><td>P-105</td><td>3,040 (420)</td><td>4,050 (560)</td><td>5,060 (700)</td></tr><tr><td>4-1/2</td><td>12.75</td><td>N-80</td><td>3,020 (420)</td><td>4,020 (555)</td><td>5,030 (695)</td></tr></tbody>
+  </table></div><p class="table-note">قيم تدريبية مختارة من جداول عزم مرجعية شائعة (Weatherford Red Book 2002، صفحة 19-79). تحقق من جدول المصنع الحالي وإجراء الشركة قبل الاستخدام.</p>
+    <h3>NUE — Non-Upset</h3>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>القطر (in)</th><th>الوزن (lb/ft)</th><th>الدرجة</th><th>Minimum ft-lb (kg-m)</th><th>Optimum ft-lb (kg-m)</th><th>Maximum ft-lb (kg-m)</th></tr></thead>
+    <tbody><tr><td>2-3/8</td><td>4.60</td><td>J-55</td><td>460 (65)</td><td>610 (85)</td><td>760 (105)</td></tr><tr><td>2-3/8</td><td>4.60</td><td>N-80</td><td>640 (90)</td><td>850 (120)</td><td>1,060 (145)</td></tr><tr><td>2-3/8</td><td>4.60</td><td>P-105</td><td>960 (135)</td><td>1,280 (175)</td><td>1,600 (220)</td></tr><tr><td>2-7/8</td><td>6.40</td><td>J-55</td><td>790 (110)</td><td>1,050 (145)</td><td>1,310 (180)</td></tr><tr><td>2-7/8</td><td>6.40</td><td>N-80</td><td>1,100 (150)</td><td>1,470 (205)</td><td>1,840 (255)</td></tr><tr><td>2-7/8</td><td>6.40</td><td>P-105</td><td>1,390 (190)</td><td>1,850 (255)</td><td>2,310 (320)</td></tr></tbody>
+  </table></div><p class="table-note">قيم تدريبية مختارة (Red Book 2002، صفحة 19-80). لا تخلط جدول NUE بجدول EUE؛ الفرق قد يقارب الضعف لنفس القطر.</p>
+  </section>
+
+  <section class="ref-section" id="dims">
+    <h2>7. أبعاد مواسير EUE</h2>
+    <p>الـDrift هو أداة الفحص؛ إذا لم تمر داخل الأنبوب، فالأنبوب مرفوض حتى لو كان القطر الظاهري سليمًا.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>القطر (in)</th><th>الوزن (lb/ft)</th><th>السماكة (in)</th><th>ID (in)</th><th>Drift (in)</th><th>قطر الوصلة (in)</th><th>طول الوصلة (in)</th><th>خيط الذكر (in)</th><th>خيوط/بوصة</th></tr></thead>
+    <tbody><tr><td>2-3/8</td><td>4.70</td><td>0.190</td><td>1.995</td><td>1.901</td><td>2.91</td><td>4-7/8</td><td>1.938</td><td>8</td></tr><tr><td>2-7/8</td><td>6.50</td><td>0.217</td><td>2.441</td><td>2.347</td><td>3.46</td><td>5-1/4</td><td>2.125</td><td>8</td></tr><tr><td>3-1/2</td><td>9.30</td><td>0.254</td><td>2.992</td><td>2.867</td><td>4.500</td><td>5-3/4</td><td>2.375</td><td>8</td></tr><tr><td>4-1/2</td><td>12.75</td><td>0.271</td><td>3.958</td><td>3.833</td><td>5.563</td><td>6-1/4</td><td>2.625</td><td>8</td></tr></tbody>
+  </table></div><p class="table-note">قيم مختارة للتدريب من جداول أبعاد مواسير EUE. الـDrift أداة فحص: إذا لم تمر داخل الأنبوب فالأنبوب مرفوض حتى لو كان القطر الظاهري سليمًا.</p>
+  </section>
+
+  <section class="ref-section" id="turns">
+    <h2>8. كيف تحسب اللفات المتوقعة؟</h2>
+    <p>عدد اللفات يعتمد على طول الاشتباك وعدد الخيوط في البوصة. العلاقة التقريبية:</p>
+    <div class="formula">Turns ≈ Engaged Length (in) ÷ (1 ÷ TPI)</div>
+    <p>مثال: خيط <bdi>8 TPI</bdi> يعني أن كل لفة تقدّم الخيط <bdi>1/8 = 0.125 in</bdi>. إذا كان طول الاشتباك <bdi>1.2 in</bdi> فالتوقع التقريبي:</p>
+    <div class="formula">Turns ≈ 1.2 ÷ 0.125 ≈ 9.6 turns</div>
+    <p class="muted">هذا حساب تقريبي لفهم العلاقة، وليس بديلًا عن نافذة اللفات المعتمدة. استخدم نافذة الشركة/المصنع، وتذكّر أن اللفات تُقاس عادة من نقطة مرجعية محددة لا من الصفر المطلق.</p>
+  </section>
+
+  <section class="ref-section" id="faults">
+    <h2>9. جدول أعطال سريع</h2>
+    <p>قبل أي فحص: أوقف العمل واعزل الطاقة وتحرير الضغط. ابدأ من الأبسط.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء الميداني</th></tr></thead>
+    <tbody><tr><td>لا عزم ولا لفات</td><td>وحدة مطفأة أو كابل رئيسي أو طاقة</td><td>افحص المصدر والكابل الرئيسي ثم أعد التشغيل</td></tr><tr><td>عزم موجود واللفات صفر</td><td>Encoder أو كابله أو تثبيته</td><td>أعد التثبيت والمسافة واختبر يدويًا</td></tr><tr><td>قراءة عزم ثابتة</td><td>قناة معلقة أو وضع Hold أو حساس معطل</td><td>أعد تشغيل القناة وافحص الحساس</td></tr><tr><td>قراءة متذبذبة</td><td>كابل مرتخٍ أو موصل رطب أو اهتزاز</td><td>ثبّت ونظّف وجفّف ثم أعد التحقق</td></tr><tr><td>عزم أعلى دائمًا</td><td>صفر خاطئ أو معايرة منتهية</td><td>أعد الصفر والمعايرة بحمل معروف</td></tr><tr><td>منحنى غير منطقي</td><td>إعداد وصلة/قطر خاطئ أو Encoder</td><td>راجع الإعداد ثم مسار اللفات</td></tr><tr><td>التونج ينزلق</td><td>فكوك تالفة أو مقاس خاطئ أو شحم</td><td>استبدل/نظّف وطابق المقاس</td></tr></tbody>
+  </table></div><p class="table-note">ابدأ دائمًا من الأبسط: الطاقة، الكابل، الموصل، التثبيت، ثم الحساس والبرنامج.</p>
+  </section>
+
+  <section class="ref-section" id="units">
+    <h2>10. تحويل الوحدات</h2>
+    <div class="formula">N·m = ft-lb × 1.3558</div>
+    <div class="formula">ft-lb = N·m × 0.7376</div>
+    <div class="formula">1 kg-m = 7.233 ft-lb</div>
+    <p>عند المقارنة بين جدول بوحدات ft-lb وشاشة بوحدات N·m، حوّل أولًا ثم قارن. لا تقارن رقمين بوحدتين مختلفتين.</p>
+  </section>
+
+  <section class="ref-section" id="h2s">
+    <h2>11. H2S — كبريتيد الهيدروجين</h2>
+    <p>غاز سام عديم اللون. الرائحة ليست وسيلة أمان لأن التركيزات العالية تفقد الشم.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>التركيز (ppm)</th><th>التأثير التقريبي</th></tr></thead>
+    <tbody><tr><td>1</td><td>يمكن شمه</td></tr><tr><td>10</td><td>حد التعرض لثماني ساعات</td></tr><tr><td>20</td><td>سقف التعرض للعامل</td></tr><tr><td>100</td><td>فقدان الشم خلال دقائق، حرقة حلق وصداع</td></tr><tr><td>500</td><td>فقدان التوازن والتفكير خلال 15 دقيقة</td></tr><tr><td>700</td><td>فقدان وعي فوري وتشنجات</td></tr><tr><td>1,000</td><td>فقدان وعي فوري، تلف دماغي أو وفاة</td></tr></tbody>
+  </table></div><p class="table-note">الرائحة ليست مقياس أمان؛ التركيزات العالية تفقد حاسة الشم. اتبع خطة H2S المعتمدة في موقعك.</p>
+    <div class="callout warn">
+      <b>الاستجابة</b>
+      <p>اخرج، أطلق الإنذار، ارتدِ SCBA، لا تنقذ بدون جهاز تنفس، واطلب المساعدة الطبية. اتبع خطة الطوارئ المعتمدة في موقعك.</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="glossary">
+    <h2>12. مصطلحات سريعة</h2>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+    <tbody><tr><td>JAM</td><td>Joint Analyzed Make-Up — نظام تحليل ومراقبة ربطة الوصلة</td></tr><tr><td>Power Tong</td><td>المفتاح الهيدروليكي الذي يطبق عزم الربط</td></tr><tr><td>Backup Tong</td><td>تونج احتياطي يمنع دوران العمود</td></tr><tr><td>Make-Up / Break-Out</td><td>ربط الوصلة / فك الوصلة</td></tr><tr><td>Shoulder</td><td>كتف الوصلة الذي يحمل الشد ويحقق الإحكام</td></tr><tr><td>Turns</td><td>عدد لفات الربط</td></tr><tr><td>Torque</td><td>عزم الربط</td></tr><tr><td>Thread Compound</td><td>شحم الخيوط الذي يحدد معامل الاحتكاك</td></tr><tr><td>Galling</td><td>تمزق معدني في الخيط</td></tr><tr><td>Tally</td><td>سجل أطوال وأرقام الأنابيب</td></tr><tr><td>Spin-In</td><td>التدوير السريع لاشتباك الخيوط</td></tr><tr><td>Zero / Calibration</td><td>تصفير القناة / معايرة الحساس والتحقق</td></tr></tbody>
+  </table></div>
+  </section>
+
+  <div class="callout info">
+    <b>ملاحظة مرجعية</b>
+    <p>الجداول العددية مختارة من Weatherford Technical Data Handbook (2002) لأغراض التدريب والمراجعة. عند النشر العام أو الاستخدام التشغيلي، اعتمد أحدث جداول المصنع وإجراءات الشركة، وتأكد من ترخيص أي مرجع تنقله.</p>
+    <a class="btn btn-teal" href="modules/j6.html">راجع الإعداد والتشغيل</a>
+    <a class="btn btn-outline" href="power-unit.html" style="margin-inline-start:8px">العودة إلى دليل البور يونت</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>© <span id="year">2026</span> أكاديمية البور يونت والتونج — مادة تدريبية لفنيي وحدة القدرة والتونج.</div>
+    <div>
+      <a href="roadmap.html">خريطة المسار</a> ·
+      <a href="power-unit.html">دليل البور يونت</a> ·
+      <a href="reference.html">المرجع</a> ·
+      <a href="exam.html">الاختبار النهائي</a> ·
+      <a href="resources.html">المصادر</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

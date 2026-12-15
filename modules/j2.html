@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J2 — أساسيات الهيدروليك لوحدة القدرة | أكاديمية البور يونت والتونج</title>
+<meta name="description" content="الضغط يبني العزم، والتصرف يبني السرعة: كيف تقرأ لغة الزيت؟">
+<meta name="theme-color" content="#0b4f6c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b4f6c'/><text x='50' y='70' font-size='50' text-anchor='middle' fill='%23ffd75e' font-family='Arial' font-weight='bold'>JT</text></svg>">
+</head>
+<body data-page="module" data-total="9" data-module="j2">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">JT</span>
+      <span><span class="b-title">أكاديمية البور يونت والتونج</span><small>Power Unit & Tong — من الزيت إلى الوصلة</small></span>
+    </a>
+    <nav class="nav-links" id="nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" data-nav="home">الرئيسية</a>
+      <a href="../roadmap.html" data-nav="roadmap">خريطة المسار</a>
+      <a href="../power-unit.html" data-nav="power-unit">دليل البور يونت</a>
+      <a href="../reference.html" data-nav="reference">المرجع</a>
+      <a href="../exam.html" data-nav="exam">الاختبار النهائي</a>
+      <a href="../resources.html" data-nav="resources">المصادر</a>
+    </nav>
+    <div class="header-progress" title="تقدمك في المسار">
+      <div class="progress-top"><span>تقدمك</span><span data-progress-text>0%</span></div>
+      <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+    </div>
+    <button class="menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="module-hero">
+  <div class="container">
+    <div class="crumbs"><a href="../index.html">الرئيسية</a> · <a href="../roadmap.html">خريطة المسار</a> · J2</div>
+    <h1>أساسيات الهيدروليك لوحدة القدرة</h1>
+    <p class="sub">الضغط يبني العزم، والتصرف يبني السرعة: كيف تقرأ لغة الزيت؟</p>
+    <div class="meta">
+      <span class="badge dom-f">أساسيات</span>
+      <span class="badge stage-concept">المفاهيم</span>
+      <span>J2</span>
+      <span>ساعة و25 دقيقة</span>
+      <span>5 أسئلة · النجاح <bdi>80%</bdi></span>
+      <button class="btn btn-ghost" type="button" onclick="window.print()" style="padding:5px 12px;font-size:12.5px">طباعة الوحدة</button>
+    </div>
+  </div>
+</section>
+
+<div class="container module-wrap">
+  <aside class="sidebar" aria-label="وحدات المسار">
+    <h4>المفاهيم</h4><a href="j1.html" data-side-id="j1"><span class="dot"></span><span>J1 — مدخل البور يونت والتونج</span></a><a href="j2.html" data-side-id="j2" aria-current="page"><span class="dot"></span><span>J2 — أساسيات الهيدروليك لوحدة القدرة</span></a><a href="j3.html" data-side-id="j3"><span class="dot"></span><span>J3 — تشريح وحدة القدرة (HPU)</span></a><a href="j4.html" data-side-id="j4"><span class="dot"></span><span>J4 — التونج وعلاقته بوحدة القدرة</span></a><a href="j5.html" data-side-id="j5"><span class="dot"></span><span>J5 — الوصلة والعزم واللفات والجام</span></a><h4>التشغيل</h4><a href="j6.html" data-side-id="j6"><span class="dot"></span><span>J6 — الإعداد والتشغيل: من وحدة القدرة إلى الوصلة</span></a><h4>الصيانة</h4><a href="j7.html" data-side-id="j7"><span class="dot"></span><span>J7 — الصيانة والفحص اليومي</span></a><h4>الأعطال والإصلاح</h4><a href="j8.html" data-side-id="j8"><span class="dot"></span><span>J8 — الأعطال والإصلاح</span></a><a href="j9.html" data-side-id="j9"><span class="dot"></span><span>J9 — السلامة والجودة والتحكم في البئر</span></a>
+  </aside>
+  <div class="content">
+    <div class="article">
+      <div class="obj-box">
+    <h3>أهداف الوحدة</h3>
+    <ul><li>تعريف الضغط والتصرف والقدرة الهيدروليكية ووحداتها</li><li>تطبيق قانون باسكال وحساب القوة من الضغط والمساحة</li><li>حساب القدرة الهيدروليكية التقريبية من الضغط والتصرف</li><li>التمييز بين الكافيتيشن والتهوية وأثرهما على وحدة القدرة</li><li>شرح وظيفة صمام الأمان وصمام الاتجاه وصمام التحكم في التصرف</li></ul>
+  </div>
+      <h1>أساسيات الهيدروليك لوحدة القدرة</h1>
+<p>وحدة القدرة ليست صندوقًا أسود. هي نظام بسيط في جوهره: <strong>مضخة</strong> تدفع الزيت، و<strong>صمامات</strong> توجّهه وتحميه، و<strong>خراطيم</strong> تنقله، و<strong>محرك</strong> في التونج يحوّله إلى دوران. لفهم أي عطل، افهم أولًا الضغط والتصرف.</p>
+<div class="callout info"><b>القاعدة الذهبية</b><p>الضغط يبني العزم، والتصرف يبني السرعة. لا تخلط بينهما، ولا تحكم على الوحدة من عداد واحد.</p></div><h2>1. الضغط (Pressure)</h2>
+<p>الضغط هو القوة موزعة على مساحة:</p>
+<div class="formula">P = F / A</div><ul>
+<li>P: الضغط (bar أو psi أو MPa).</li>
+<li>F: القوة (N أو lb).</li>
+<li>A: المساحة (m² أو in²).</li>
+</ul>
+<p>الضغط لا «يأتي» من المضخة وحدها؛ إنه <strong>مقاومة</strong> يقابلها الزيت. كلما زادت المقاومة (حمل أكبر، خيط أضيق، صمام شبه مغلق) ارتفع الضغط. لذلك قراءة الضغط بلا حمل لا تعني أن النظام قادر على العزم تحت الحمل.</p>
+<h2>2. قانون باسكال</h2>
+<p>الضغط المطبق على سائل محصور ينتقل بالتساوي في كل الاتجاهات. هذا أساس رفع الأحمال بالأسطوانات:</p>
+<div class="formula">F = P × A</div><p>مثال: أسطوانة بقطر <bdi><bdi dir="ltr">100 mm</bdi></bdi> وضغط <bdi><bdi dir="ltr">100 bar</bdi></bdi>:</p>
+<div class="formula">A = π × (0.05)² ≈ 0.00785 m²
+F = 10,000,000 Pa × 0.00785 m² ≈ 78,500 N ≈ 78.5 kN</div><p>في التونج، الضغط يؤثر على مساحة المحرك الهيدروليكي، فينتج عزم. لا تحتاج حساب التصميم، لكن تحتاج فهم أن <strong>الضغط الأعلى = عزم أعلى</strong> (مع نفس المحرك).</p>
+<h2>3. التصرف (Flow)</h2>
+<p>التصرف هو حجم الزيت المتدفق في وحدة الزمن، ويُقاس عادة بـ<bdi>L/min</bdi> أو <bdi>gpm</bdi>. التصرف يحدد سرعة دوران المحرك:</p>
+<div class="formula">Speed (rpm) = Flow (L/min) × 1000 / Motor Displacement (cm³/rev)</div><p>مثال: تصرف <bdi>60 L/min</bdi> ومحرك إزاحته <bdi>100 cm³/rev</bdi>:</p>
+<div class="formula">Speed ≈ 60,000 / 100 = <bdi dir="ltr">600 rpm</bdi></div><p>هذا تقريب نظري؛ الكفاءة الحجمية والتسريبات تقلل السرعة الفعلية. المهم: <strong>تصرف أكبر = دوران أسرع</strong>، وليس عزمًا أكبر.</p>
+<h2>4. القدرة الهيدروليكية</h2>
+<div class="formula">Power (kW) = P (bar) × Q (L/min) / 600</div><p>مثال: <bdi><bdi dir="ltr">200 bar</bdi></bdi> و<bdi>60 L/min</bdi>:</p>
+<div class="formula">Power ≈ 200 × 60 / 600 = 20 kW</div><p>هذه القدرة الهيدروليكية الخارجة من المضخة تقريبًا. المحرك يحتاج قدرة أكبر بسبب الكفاءة. إذا رفعت الضغط أو التصرف كثيرًا، ترتفع الحرارة وتزداد الحاجة إلى التبريد.</p>
+<h2>5. المضخة</h2>
+<p>وظيفتها تحويل الحركة الميكانيكية إلى تصرف. الأنواع الشائعة:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الميزة</th>
+<th>الملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gear Pump</td>
+<td>بسيطة ورخيصة</td>
+<td>ضغط متوسط، حساسة للتلوث</td>
+</tr>
+<tr>
+<td>Vane Pump</td>
+<td>ناعمة ومتوسطة الضغط</td>
+<td>كفاءة جيدة</td>
+</tr>
+<tr>
+<td>Piston Pump</td>
+<td>ضغط عالٍ وكفاءة أعلى</td>
+<td>أغلى وأكثر حساسية</td>
+</tr>
+</tbody></table></div>
+<p>المضخة لا تصنع ضغطًا بذاتها؛ تصنع <strong>تصرفًا</strong>، والضغط ينشأ من المقاومة. صمام الأمان يحمي النظام إذا تجاوز الضغط حده.</p>
+<h2>6. الصمامات الأساسية</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>الصمام</th>
+<th>الوظيفة</th>
+<th>الخطر إذا أُسيء</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relief Valve</td>
+<td>يفتح عند ضغط محدد لحماية النظام</td>
+<td>ضبط عالٍ = تلف المضخة والخراطيم</td>
+</tr>
+<tr>
+<td>Directional Valve</td>
+<td>يحدد اتجاه الدوران</td>
+<td>حركة عكسية مفاجئة</td>
+</tr>
+<tr>
+<td>Flow Control</td>
+<td>يضبط سرعة المحرك</td>
+<td>بطء أو حرارة زائدة</td>
+</tr>
+<tr>
+<td>Check Valve</td>
+<td>يمنع الرجوع العكسي</td>
+<td>رجوع الحمل أو دوران غير متوقع</td>
+</tr>
+<tr>
+<td>Sequence/Unloader</td>
+<td>يفرغ الضغط عند عدم الحاجة</td>
+<td>حرارة واستهلاك طاقة</td>
+</tr>
+</tbody></table></div>
+<div class="callout warn"><b>لا تعبث بصمام الأمان</b><p>رفع ضبط صمام الأمان «لزيادة القوة» قد يكسر المضخة أو الخرطوم أو التونج. الضغط المطلوب للعزم يأتي من الجدول، لا من التجربة.</p></div><h2>7. الزيت: أكثر من سائل</h2>
+<p>الزيت ينقل القدرة، ويشحّم، ويبرد، ويحمل الشوائب إلى الفلتر. خصائصه المهمة:</p>
+<ul>
+<li><strong>اللزوجة (Viscosity)</strong>: سمكه. لزوجة عالية = مقاومة وسحب صعب؛ منخفضة = تسريب داخلي وتآكل.</li>
+<li><strong>درجة الحرارة</strong>: تؤثر على اللزوجة. الزيت البارد جدًا لا يتدفق، والساخن جدًا يفقد جسمه.</li>
+<li><strong>التلوث</strong>: رمل، برادة، ماء. يقتل المضخة والصمامات.</li>
+<li><strong>الهواء</strong>: يسبب رغوة وضوضاء واستجابة سيئة.</li>
+<li><strong>الماء</strong>: يسبب صدأ وتدهور الزيت.</li>
+</ul>
+<h2>8. الكافيتيشن والتهوية</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>المشكلة</th>
+<th>السبب</th>
+<th>العَرَض</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cavitation</td>
+<td>انخفاض ضغط السحب أو انسداد المصفي</td>
+<td>طقطقة، فقد قدرة، تآكل</td>
+<td>نظّف المصفي، افحص المستوى والسحب</td>
+</tr>
+<tr>
+<td>Aeration</td>
+<td>دخول هواء من وصلة سحب أو رجوع</td>
+<td>رغوة، صوت، حركة متقطعة</td>
+<td>أحكم الوصلات، افحص مستوى الزيت</td>
+</tr>
+<tr>
+<td>Contamination</td>
+<td>تلوث الزيت</td>
+<td>تآكل، انسداد، حرارة</td>
+<td>فلترة/تغيير الزيت والفلتر</td>
+</tr>
+<tr>
+<td>Overheating</td>
+<td>حمل زائد، مبرد متسخ، ضبط خاطئ</td>
+<td>لون داكن، رائحة، لزوجة منخفضة</td>
+<td>أوقف الحمل وافحص التبريد والضغط</td>
+</tr>
+</tbody></table></div>
+<p>الفرق العملي: الكافيتيشن غالبًا صوت معدني حاد مع فقد قدرة؛ التهوية غالبًا رغوة وحركة «متفاوتة». كلاهما يستوجب التوقف.</p>
+<h2>9. فقد الضغط في الخراطيم</h2>
+<p>الضغط عند المضخة ليس هو الضغط عند التونج. الفرق = فقد الضغط (Pressure Drop) بسبب:</p>
+<ul>
+<li>قطر الخرطوم الصغير.</li>
+<li>طول الخرطوم الكبير.</li>
+<li>الانثناءات والتوصيلات الضيقة.</li>
+<li>لزوجة الزيت العالية.</li>
+<li>تصرف كبير.</li>
+</ul>
+<div class="callout info"><b>قاعدة التشخيص</b><p>إذا كان الضغط عند وحدة القدرة سليمًا والتونج ضعيفًا، قس الضغط عند التونج. الفرق الكبير يوجهك إلى الخرطوم أو الوصلة أو الفلتر، لا إلى المضخة.</p></div><h2>10. قراءة العدادات</h2>
+<ul>
+<li>عداد الضغط يقيس فرق الضغط بين نقطتين، لا «قوة» مطلقة.</li>
+<li>العداد النابض يحتاج تخميدًا أو قراءة متوسطة.</li>
+<li>عداد عند المضخة وعداد عند التونج أفضل من عداد واحد.</li>
+<li>سجّل الضغط مع التصرف والحرارة؛ رقم واحد بلا سياق مضلل.</li>
+</ul>
+<h2>11. أخطاء شائعة</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>الخطأ</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>رفع صمام الأمان لزيادة العزم</td>
+<td>تلف المضخة/الخرطوم/التونج</td>
+</tr>
+<tr>
+<td>استخدام خرطوم أصغر «مؤقتًا»</td>
+<td>فقد ضغط وحرارة وبطء</td>
+</tr>
+<tr>
+<td>تشغيل بزيت منخفض</td>
+<td>كافيتيشن وتلف المضخة</td>
+</tr>
+<tr>
+<td>تجاهل رغوة الزيت</td>
+<td>تهوية وتآكل</td>
+</tr>
+<tr>
+<td>قياس الضغط بلا حمل والاعتماد عليه</td>
+<td>عزم غير كافٍ تحت الحمل</td>
+</tr>
+<tr>
+<td>خلط زيوت مختلفة</td>
+<td>تغير اللزوجة وتدهور الإضافات</td>
+</tr>
+</tbody></table></div>
+<h2>الخلاصة</h2>
+<ul>
+<li>الضغط = عزم، التصرف = سرعة، القدرة = حاصل الضغط × التصرف.</li>
+<li>المضخة تصنع تصرفًا، والمقاومة تصنع ضغطًا.</li>
+<li>صمام الأمان يحمي، لا يزيد القوة.</li>
+<li>الزيت النظيف البارد المعتدل هو نصف موثوقية وحدة القدرة.</li>
+<li>قس الضغط في أكثر من نقطة قبل أن تحكم على المضخة.</li>
+</ul>
+
+    </div>
+
+    <div class="practice">
+    <div class="practice-head">
+      <span class="eyebrow">تطبيق ميداني</span>
+      <h2>التشغيل والصيانة والأعطال</h2>
+      <p>حوّل مفهوم الوحدة إلى إجراء: ماذا تفعل عند التشغيل، ماذا تفحص دوريًا، وماذا تفعل عند ظهور العَرَض.</p>
+    </div>
+    <div class="practice-grid"><section class="pcard pcard-op">
+        <h3>▶️ التشغيل خطوة بخطوة</h3>
+        <ol><li>افحص مستوى الزيت وحالة الفلتر قبل التشغيل.</li><li>شغّل المضخة بحمل خفيف وراقب الضغط والتصرف أول 5 دقائق.</li><li>اقرأ الضغط عند المضخة وعند التونج؛ الفرق الكبير يعني مقاومة أو hose صغيرًا أو مسدودًا.</li><li>لا ترفع الضغط فوق حد صمام الأمان، ولا تشغّل ضد خط مغلق.</li><li>سجّل ضغط التشغيل والتصرف ودرجة الحرارة كخط أساس للوردية.</li></ol>
+      </section><section class="pcard pcard-mt">
+        <h3>🧰 الصيانة الدورية</h3>
+        <table>
+          <thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead>
+          <tbody><tr><td>مستوى الزيت والفلتر</td><td>يوميًا</td><td>بين العلامتين وبلا تسريب</td></tr><tr><td>درجة حرارة الزيت</td><td>أثناء التشغيل</td><td>ضمن نطاق الشركة وبلا ارتفاع مفاجئ</td></tr><tr><td>صمام الأمان</td><td>حسب الجدول</td><td>مضبوط ومختوم ولا يفتح قبل حده</td></tr><tr><td>الخراطيم والوصلات</td><td>كل وردية</td><td>بلا تسريب أو انتفاخ أو احتكاك</td></tr></tbody>
+        </table>
+      </section><section class="pcard pcard-fl">
+        <h3>🛠️ أعطال شائعة</h3>
+        <table>
+          <thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead>
+          <tbody><tr><td>ضغط منخفض مع صوت مضخة</td><td>كافيتيشن أو هواء في السحب أو فلتر مسدود</td><td>أوقف الحمل وافحص المستوى والسحب والفلتر</td></tr><tr><td>التونج بطيء مع ضغط سليم</td><td>تصرف منخفض أو صمام تحكم أو hose ضيق</td><td>افحص التصرف وصمام التحكم ومقاس الخرطوم</td></tr><tr><td>زيت رغوي</td><td>تهوية أو رجوع هواء أو مستوى منخفض</td><td>أصلح مصدر الهواء واضبط المستوى</td></tr></tbody>
+        </table>
+      </section></div>
+  </div>
+
+    <div class="quiz" id="quiz-app" aria-live="polite"></div>
+    <script type="application/json" id="quiz-data">[{"q":"ما المعادلة التقريبية للقدرة الهيدروليكية بالكيلوواط؟","options":["Power = P (bar) × Q (L/min) / 600","Power = P / Q","Power = P + Q","Power = P × Q × 600"],"answer":0,"explain":"القدرة التقريبية بالكيلوواط = الضغط بالبار × التصرف باللتر/دقيقة ÷ 600. مثال: 200 bar × 60 L/min ≈ 20 kW."},{"q":"حسب قانون باسكال، الضغط المطبق على سائل محصور:","options":["يبقى في نقطة التطبيق فقط","يزداد مع العمق فقط","ينتقل بالتساوي في كل الاتجاهات","يتحول دائمًا إلى تصرف"],"answer":2,"explain":"قانون باسكال: الضغط المطبق على سائل محصور ينتقل بالتساوي في كل الاتجاهات، وهذا أساس عمل الأسطوانات والمحركات الهيدروليكية."},{"q":"من أين ينشأ الضغط في الدائرة الهيدروليكية؟","options":["من المضخة وحدها","من مقاومة تدفق الزيت (الحمل)","من الفلتر","من الخزان"],"answer":1,"explain":"المضخة تصنع تصرفًا، والضغط ينشأ من مقاومة مرور الزيت: حمل أكبر أو مسار أضيق = ضغط أعلى."},{"q":"صوت طقطقة حاد مع فقد قدرة في المضخة يشير غالبًا إلى:","options":["تهوية بسيطة","كافيتيشن","فلتر نظيف","ضغط منخفض عند التونج"],"answer":1,"explain":"الكافيتيشن يحدث عند انخفاض ضغط السحب أو انسداد المصفي، ويظهر كطقطقة وفقد قدرة وتآكل. التهوية غالبًا رغوة وحركة متقطعة."},{"q":"الضغط عند وحدة القدرة سليم والتونج بطيء. الأرجح أن السبب:","options":["حساس العزم تالف","شحم زائد على الخيط","تصرف منخفض أو فقد ضغط في المسار","صمام أمان مفتوح دائمًا"],"answer":2,"explain":"البطء مع ضغط سليم يشير إلى مشكلة في التصرف: صمام تحكم، خرطوم ضيق، فلتر مسدود، أو فقد ضغط في المسار."}]</script>
+
+    <div class="complete-bar">
+      <button class="btn btn-teal" id="mark-complete" data-id="j2" type="button">علّم الوحدة كمكتملة</button>
+      <p id="complete-msg">اقرأ الوحدة وجرّب التشغيل والصيانة، ثم اجتز الاختبار وسجّل إكمالها.</p>
+    </div>
+
+    <div class="mod-nav">
+    <a href="j1.html"><small>السابق · J1</small>مدخل البور يونت والتونج</a>
+    <a class="next" href="j3.html"><small>التالي · J3</small>تشريح وحدة القدرة (HPU)</a>
+  </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>© <span id="year">2026</span> أكاديمية البور يونت والتونج — مادة تدريبية لفنيي وحدة القدرة والتونج.</div>
+    <div>
+      <a href="../roadmap.html">خريطة المسار</a> ·
+      <a href="../power-unit.html">دليل البور يونت</a> ·
+      <a href="../reference.html">المرجع</a> ·
+      <a href="../exam.html">الاختبار النهائي</a> ·
+      <a href="../resources.html">المصادر</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

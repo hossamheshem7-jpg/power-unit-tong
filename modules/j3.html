@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J3 — تشريح وحدة القدرة (HPU) | أكاديمية البور يونت والتونج</title>
+<meta name="description" content="المضخة والخزان والفلتر والمبرد والصمامات: من أين يأتي الضغط؟">
+<meta name="theme-color" content="#0b4f6c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b4f6c'/><text x='50' y='70' font-size='50' text-anchor='middle' fill='%23ffd75e' font-family='Arial' font-weight='bold'>JT</text></svg>">
+</head>
+<body data-page="module" data-total="9" data-module="j3">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">JT</span>
+      <span><span class="b-title">أكاديمية البور يونت والتونج</span><small>Power Unit & Tong — من الزيت إلى الوصلة</small></span>
+    </a>
+    <nav class="nav-links" id="nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" data-nav="home">الرئيسية</a>
+      <a href="../roadmap.html" data-nav="roadmap">خريطة المسار</a>
+      <a href="../power-unit.html" data-nav="power-unit">دليل البور يونت</a>
+      <a href="../reference.html" data-nav="reference">المرجع</a>
+      <a href="../exam.html" data-nav="exam">الاختبار النهائي</a>
+      <a href="../resources.html" data-nav="resources">المصادر</a>
+    </nav>
+    <div class="header-progress" title="تقدمك في المسار">
+      <div class="progress-top"><span>تقدمك</span><span data-progress-text>0%</span></div>
+      <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+    </div>
+    <button class="menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="module-hero">
+  <div class="container">
+    <div class="crumbs"><a href="../index.html">الرئيسية</a> · <a href="../roadmap.html">خريطة المسار</a> · J3</div>
+    <h1>تشريح وحدة القدرة (HPU)</h1>
+    <p class="sub">المضخة والخزان والفلتر والمبرد والصمامات: من أين يأتي الضغط؟</p>
+    <div class="meta">
+      <span class="badge dom-e">معدات</span>
+      <span class="badge stage-concept">المفاهيم</span>
+      <span>J3</span>
+      <span>ساعة و30 دقيقة</span>
+      <span>5 أسئلة · النجاح <bdi>80%</bdi></span>
+      <button class="btn btn-ghost" type="button" onclick="window.print()" style="padding:5px 12px;font-size:12.5px">طباعة الوحدة</button>
+    </div>
+  </div>
+</section>
+
+<div class="container module-wrap">
+  <aside class="sidebar" aria-label="وحدات المسار">
+    <h4>المفاهيم</h4><a href="j1.html" data-side-id="j1"><span class="dot"></span><span>J1 — مدخل البور يونت والتونج</span></a><a href="j2.html" data-side-id="j2"><span class="dot"></span><span>J2 — أساسيات الهيدروليك لوحدة القدرة</span></a><a href="j3.html" data-side-id="j3" aria-current="page"><span class="dot"></span><span>J3 — تشريح وحدة القدرة (HPU)</span></a><a href="j4.html" data-side-id="j4"><span class="dot"></span><span>J4 — التونج وعلاقته بوحدة القدرة</span></a><a href="j5.html" data-side-id="j5"><span class="dot"></span><span>J5 — الوصلة والعزم واللفات والجام</span></a><h4>التشغيل</h4><a href="j6.html" data-side-id="j6"><span class="dot"></span><span>J6 — الإعداد والتشغيل: من وحدة القدرة إلى الوصلة</span></a><h4>الصيانة</h4><a href="j7.html" data-side-id="j7"><span class="dot"></span><span>J7 — الصيانة والفحص اليومي</span></a><h4>الأعطال والإصلاح</h4><a href="j8.html" data-side-id="j8"><span class="dot"></span><span>J8 — الأعطال والإصلاح</span></a><a href="j9.html" data-side-id="j9"><span class="dot"></span><span>J9 — السلامة والجودة والتحكم في البئر</span></a>
+  </aside>
+  <div class="content">
+    <div class="article">
+      <div class="obj-box">
+    <h3>أهداف الوحدة</h3>
+    <ul><li>تسمية مكونات وحدة القدرة: المحرك، المضخة، الخزان، الفلتر، المبرد، الصمامات، العدادات</li><li>شرح وظيفة صمام الأمان وصمام الاتجاه وصمام التحكم في التصرف</li><li>التمييز بين خط الضغط وخط الرجوع وخط التصريف (Case Drain)</li><li>قراءة لوحة العدادات وتحديد ضغط التشغيل والتصرف</li><li>تحديد نقاط الفحص اليومي لوحدة القدرة</li></ul>
+  </div>
+      <h1>تشريح وحدة القدرة (HPU)</h1>
+<p>وحدة القدرة هي مصدر الطاقة لكل ما يحدث في التونج. إذا عرفت أجزاءها ومسار الزيت داخلها، أصبح تشخيص الأعطال أسرع بكثير: تعرف أين يقاس الضغط، وأين يدخل الهواء، وأين ترتفع الحرارة.</p>
+<div class="callout info"><b>مبدأ عام</b><p>الزيت يخرج من الخزان ← المضخة ← صمام الأمان/الاتجاه/التصرف ← الخراطيم ← التونج ← الرجوع ← الفلتر/المبرد ← الخزان. أي انسداد أو تسريب في هذه الحلقة يظهر كعطل.</p></div><h2>1. مصدر الحركة (Prime Mover)</h2>
+<p>قد يكون محرك ديزل أو محرك كهربائي. مهمته إدارة المضخة بسرعة مناسبة.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الميزة</th>
+<th>ما تراقبه</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ديزل</td>
+<td>مستقل عن الشبكة، مناسب للمواقع النائية</td>
+<td>الوقود، الزيت، التبريد، العادم، سرعة الدوران</td>
+</tr>
+<tr>
+<td>كهربائي</td>
+<td>أنظف وأهدأ وأسهل صيانة</td>
+<td>الجهد، التيار، الحماية، اتجاه الدوران</td>
+</tr>
+</tbody></table></div>
+<p>إذا كانت سرعة المحرك غير مستقرة، سيتغير التصرف والضغط، ويظهر ذلك كاهتزاز في قراءة العزم.</p>
+<h2>2. المضخة (Pump)</h2>
+<ul>
+<li><strong>Gear</strong>: بسيطة، مناسبة للضغوط المتوسطة، حساسة للتلوث.</li>
+<li><strong>Vane</strong>: ناعمة، كفاءة جيدة، ضغط متوسط إلى عالٍ.</li>
+<li><strong>Piston</strong>: ضغط عالٍ وكفاءة أعلى، أغلى وأكثر حساسية.</li>
+</ul>
+<p>المضخة تسحب من الخزان عبر <strong>خط السحب (Suction)</strong>. أي انسداد في مصفي السحب أو دخول هواء هنا يسبب كافيتيشن وصوتًا غير طبيعي.</p>
+<h2>3. الخزان (Reservoir)</h2>
+<p>ليس مجرد «خزان زيت»؛ له وظائف:</p>
+<ul>
+<li>تخزين الزيت.</li>
+<li>فصل الهواء والرغوة.</li>
+<li>ترسيب الشوائب الثقيلة.</li>
+<li>تبريد طبيعي.</li>
+<li>مساحة لتمدد الزيت.</li>
+</ul>
+<p>ما تفحصه:</p>
+<ul>
+<li>المستوى بين العلامتين.</li>
+<li>لون الزيت ورائحته.</li>
+<li>وجود رغوة أو ماء.</li>
+<li>نظافة فتحة التعبئة والتنفس (Breather).</li>
+<li>عدم وجود تسريب من القاع أو الصمامات.</li>
+</ul>
+<h2>4. الفلترة (Filtration)</h2>
+<p>الفلتر يحمي المضخة والصمامات والمحرك من الشوائب. الأنواع الشائعة:</p>
+<ul>
+<li><strong>Suction Strainer</strong>: يحمي المضخة من القطع الكبيرة، لا يكون ناعمًا جدًا حتى لا يسبب كافيتيشن.</li>
+<li><strong>Pressure Filter</strong>: بعد المضخة، يحمي الصمامات والمحرك.</li>
+<li><strong>Return Filter</strong>: قبل رجوع الزيت إلى الخزان، يلتقط ما نتج من التآكل.</li>
+</ul>
+<p>مؤشر الانسداد (Bypass Indicator) يقول لك متى تغيّر الفلتر. لا تنتظر حتى يفتح الـBypass، لأن الزيت سيمر غير مفلتر.</p>
+<h2>5. التحكم في الضغط</h2>
+<ul>
+<li><strong>Relief Valve</strong>: صمام الأمان. يفتح عند ضغط محدد ويحمي النظام. يُضبط عادة أعلى من ضغط التشغيل بنسبة صغيرة حسب الشركة.</li>
+<li><strong>Unloader</strong>: يفرغ الضغط عند عدم الحاجة، يوفر طاقة ويقلل الحرارة.</li>
+<li><strong>Sequence Valve</strong>: يتحكم في ترتيب العمليات.</li>
+</ul>
+<div class="callout warn"><b>الضبط ليس تجربة</b><p>لا ترفع ضبط صمام الأمان لتقوية التونج. الضغط الزائد يتلف المضخة والخراطيم وقد يسبب إصابة. اضبط حسب جدول الشركة واستخدم عدادًا معايرًا.</p></div><h2>6. التحكم في الاتجاه والتصرف</h2>
+<ul>
+<li><strong>Directional Valve</strong>: يحدد دوران التونج يمينًا أو يسارًا (Make-Up / Break-Out).</li>
+<li><strong>Flow Control</strong>: يضبط سرعة الدوران. قد يكون ثابتًا أو متغيرًا.</li>
+<li><strong>Check Valve</strong>: يمنع الرجوع العكسي ويحمي من دوران غير متوقع.</li>
+</ul>
+<p>أي خلل في صمام الاتجاه قد يجعل التونج يدور في الاتجاه الخطأ أو لا يدور إطلاقًا رغم وجود ضغط.</p>
+<h2>7. التبريد (Cooling)</h2>
+<p>الحرارة هي عدو الزيت. مصادرها:</p>
+<ul>
+<li>فقد الضغط في الخراطيم والصمامات.</li>
+<li>حمل زائد.</li>
+<li>مبرد متسخ أو مروحة متوقفة.</li>
+<li>زيت ناقص أو فلتر مسدود.</li>
+<li>ضبط صمام أمان منخفض جدًا يفتح باستمرار.</li>
+</ul>
+<p>راقب الحرارة أثناء الحمل، لا بعد التوقف. الحرارة المرتفعة تقلل اللزوجة، فترتفع التسريبات الداخلية ويضعف العزم.</p>
+<h2>8. المركم (Accumulator)</h2>
+<p>قد يوجد مركم لتخزين طاقة هيدروليكية أو لتثبيت الضغط. الخطر الرئيسي: <strong>ضغط مخزون</strong> يبقى بعد إيقاف المضخة.</p>
+<p>قبل أي صيانة:</p>
+<ol>
+<li>أوقف المضخة.</li>
+<li>اعزل المصدر.</li>
+<li>حرّر الضغط حسب الإجراء.</li>
+<li>تأكد من تصريف المركم.</li>
+<li>قس الضغط للتأكد من عدم وجود طاقة.</li>
+</ol>
+<h2>9. العدادات والمنافذ والوصلات السريعة</h2>
+<ul>
+<li><strong>Pressure Gauge</strong>: يجب أن يكون سليمًا ومخمدًا.</li>
+<li><strong>Test Ports</strong>: منافذ قياس مؤقتة.</li>
+<li><strong>Quick Disconnects</strong>: توصيل سريع للخراطيم.</li>
+<li><strong>Case Drain</strong>: خط تصريف داخلي للمحرك/المضخة.</li>
+</ul>
+<div class="callout warn"><b>الوصلات السريعة</b><p>لا تفصل وصلة سريعة تحت الضغط إلا إذا كانت من نوع يسمح بذلك. الزيت المتدفق قد يحقن الجلد أو يسبب حريقًا. اعزل وحرّر الضغط أولًا.</p></div><h2>10. خط التصريف (Case Drain)</h2>
+<p>المحرك الهيدروليكي والمضخة يحتاجان تصريفًا داخليًا صغيرًا ليعود إلى الخزان. إذا كان خط التصريف مسدودًا أو مضغوطًا:</p>
+<ul>
+<li>يرتفع ضغط الرجوع.</li>
+<li>تتلف موانع التسريب (Seals).</li>
+<li>تسخن المعدة.</li>
+<li>يضعف العزم.</li>
+</ul>
+<p>افحص خط التصريف وعدم انثنائه أو انسداداه.</p>
+<h2>11. إعدادات نموذجية للتدريب</h2>
+<div class="callout info"><b>للتدريب فقط</b><p>الأرقام التالية أمثلة إرشادية وليست مواصفة. اعتمد دليل المصنع وجدول الشركة للمعدة الفعلية.</p></div><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>البند</th>
+<th>مثال إرشادي</th>
+<th>ملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ضغط التشغيل</td>
+<td><bdi>150–<bdi dir="ltr">250 bar</bdi></bdi></td>
+<td>حسب التونج والعزم المطلوب</td>
+</tr>
+<tr>
+<td>ضبط صمام الأمان</td>
+<td>أعلى من التشغيل بنسبة صغيرة</td>
+<td>حسب دليل المصنع</td>
+</tr>
+<tr>
+<td>التصرف</td>
+<td><bdi>40–100 L/min</bdi></td>
+<td>يحدد سرعة الدوران</td>
+</tr>
+<tr>
+<td>حرارة الزيت</td>
+<td><bdi>40–<bdi dir="ltr">60 °C</bdi></bdi></td>
+<td>حسب الشركة والزيت</td>
+</tr>
+<tr>
+<td>لزوجة الزيت</td>
+<td>ISO VG 46 أو 68</td>
+<td>حسب المناخ والمواصفة</td>
+</tr>
+<tr>
+<td>فلتر الرجوع</td>
+<td>حسب مؤشر الانسداد</td>
+<td>لا تتجاوز الـBypass</td>
+</tr>
+</tbody></table></div>
+<h2>12. الفحص اليومي لوحدة القدرة</h2>
+<ul>
+<li>المستوى واللون والرائحة.</li>
+<li>الفلتر ومؤشر الانسداد.</li>
+<li>المبرد والمراوح.</li>
+<li>الخراطيم والمشابك.</li>
+<li>المضخة والأصوات.</li>
+<li>العدادات والمنافذ.</li>
+<li>خط التصريف.</li>
+<li>أرضية نظيفة وبلا تسريب.</li>
+</ul>
+<div class="callout tip"><b>قاعدة الدقيقة</b><p>قف دقيقة واحدة قبل تشغيل الطاقة وانظر: تسريب؟ خرطوم منتفخ؟ عداد مشكوك؟ أغلب الأعطال تُرى قبل أن تُسمع.</p></div><h2>13. أخطاء شائعة</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>الخطأ</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>تشغيل بلا زيت كافٍ</td>
+<td>كافيتيشن وتلف المضخة</td>
+</tr>
+<tr>
+<td>فلتر مسدود مع Bypass مفتوح</td>
+<td>شوائب إلى الصمامات والمحرك</td>
+</tr>
+<tr>
+<td>مبرد متسخ</td>
+<td>حرارة وتدهور الزيت</td>
+</tr>
+<tr>
+<td>خرطوم طويل أو ضيق</td>
+<td>فقد ضغط وبطء وحرارة</td>
+</tr>
+<tr>
+<td>فصل وصلة تحت الضغط</td>
+<td>حقن/حريق/إصابة</td>
+</tr>
+<tr>
+<td>تجاهل خط التصريف</td>
+<td>تلف السيلات وضعف العزم</td>
+</tr>
+<tr>
+<td>رفع صمام الأمان</td>
+<td>تلف المعدة وخطر إصابة</td>
+</tr>
+</tbody></table></div>
+<h2>الخلاصة</h2>
+<ul>
+<li>وحدة القدرة حلقة: خزان، مضخة، صمامات، خراطيم، تونج، رجوع، فلتر، مبرد.</li>
+<li>الضغط يحمي، والتصرف يحدد السرعة، والتبريد يحفظ الزيت.</li>
+<li>الفلتر والزيت النظيفان يحميان المضخة والصمامات.</li>
+<li>المركم والخراطيم قد تحتفظ بضغط بعد الإيقاف.</li>
+<li>الفحص البصري القصير يمنع أعطالًا طويلة.</li>
+</ul>
+
+    </div>
+
+    <div class="practice">
+    <div class="practice-head">
+      <span class="eyebrow">تطبيق ميداني</span>
+      <h2>التشغيل والصيانة والأعطال</h2>
+      <p>حوّل مفهوم الوحدة إلى إجراء: ماذا تفعل عند التشغيل، ماذا تفحص دوريًا، وماذا تفعل عند ظهور العَرَض.</p>
+    </div>
+    <div class="practice-grid"><section class="pcard pcard-op">
+        <h3>▶️ التشغيل خطوة بخطوة</h3>
+        <ol><li>افحص مستوى الزيت والفلتر والخراطيم قبل تشغيل المحرك.</li><li>تأكد من فتح صمامات العزل وعدم وجود خط مغلق.</li><li>شغّل المحرك على سرعة منخفضة وراقب الضغط والتصرف.</li><li>اترك الزيت يسخن إلى نطاق التشغيل قبل تطبيق الحمل.</li><li>اضبط ضغط التشغيل حسب جدول الشركة، وتأكد من قراءة العداد عند التونج.</li><li>سجّل الضغط والتصرف والحرارة واسم المشغل في بداية الوردية.</li></ol>
+      </section><section class="pcard pcard-mt">
+        <h3>🧰 الصيانة الدورية</h3>
+        <table>
+          <thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead>
+          <tbody><tr><td>زيت الخزان</td><td>يوميًا</td><td>المستوى واللون والرائحة طبيعية</td></tr><tr><td>الفلتر</td><td>حسب الجدول/الانسداد</td><td>ضمن الحد وبلا ضغط تفاضلي مرتفع</td></tr><tr><td>المبرد والمراوح</td><td>كل وردية</td><td>نظيف ويعمل</td></tr><tr><td>المضخة والأصوات</td><td>كل وردية</td><td>بلا طقطقة أو اهتزاز غير طبيعي</td></tr><tr><td>عدادات الضغط</td><td>قبل كل بئر</td><td>تقرأ وتعود للصفر</td></tr></tbody>
+        </table>
+      </section><section class="pcard pcard-fl">
+        <h3>🛠️ أعطال شائعة</h3>
+        <table>
+          <thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead>
+          <tbody><tr><td>لا ضغط عند التشغيل</td><td>مضخة لا تدور أو صمام مفتوح أو مستوى زيت منخفض</td><td>أوقف المحرك وافحص الدورة والمستوى والصمامات</td></tr><tr><td>حرارة زيت مرتفعة</td><td>مبرد متسخ أو فلتر مسدود أو حمل زائد</td><td>أوقف الحمل وافحص التبريد والفلتر</td></tr><tr><td>تسريب عند المضخة</td><td>سيل/خرطوم/مشبك تالف</td><td>اعزل الضغط واستبدل الجزء التالف</td></tr><tr><td>ضغط يرتفع ثم يهبط</td><td>هواء أو صمام أمان أو تسريب داخلي</td><td>افحص السحب والصمام والتسريبات</td></tr></tbody>
+        </table>
+      </section></div>
+  </div>
+
+    <div class="quiz" id="quiz-app" aria-live="polite"></div>
+    <script type="application/json" id="quiz-data">[{"q":"ما وظيفة صمام الأمان (Relief Valve) في وحدة القدرة؟","options":["يزيد عزم التونج","يبرد الزيت","يحمي النظام من تجاوز الضغط المحدد","يقيس عدد اللفات"],"answer":2,"explain":"صمام الأمان يفتح عند ضغط محدد ليحمي المضخة والخراطيم والتونج. لا يُرفع ضبطه لزيادة القوة."},{"q":"ما وظيفة خط التصريف (Case Drain)؟","options":["إعادة التسريب الداخلي إلى الخزان بضغط منخفض","زيادة الضغط عند التونج","تبريد المضخة فقط","قياس التصرف"],"answer":0,"explain":"خط التصريف يعيد الزيت المتسرب داخليًا من المضخة/المحرك إلى الخزان بضغط منخفض. انسداده يرفع الضغط ويتلف السيلات."},{"q":"مؤشر انسداد فلتر الرجوع ظهر في المنطقة الحمراء. ما الإجراء؟","options":["تجاهله حتى يتوقف النظام","استبدال عنصر الفلتر","رفع ضغط المضخة","فتح خط التصريف"],"answer":1,"explain":"مؤشر الانسداد يعني أن الفلتر شبه مسدود. إذا فتح الـBypass ستمر الشوائب إلى الصمامات والمحرك، لذا يُستبدل العنصر."},{"q":"قبل صيانة وحدة قدرة بها مركم (Accumulator)، ما الخطوة الإضافية؟","options":["تسخين الزيت","تفريغ ضغط المركم والتأكد منه","تشغيل المضخة","فك الخرطوم بسرعة"],"answer":1,"explain":"المركم يخزن ضغطًا يبقى بعد إيقاف المضخة. يجب تفريغه والتأكد من عدم وجود ضغط قبل أي فك."},{"q":"أي مما يلي ليس من أسباب ارتفاع حرارة الزيت؟","options":["مبرد متسخ","فلتر مسدود","حمل زائد","فلتر نظيف جديد"],"answer":3,"explain":"الحرارة ترتفع بسبب المبرد المتسخ أو الفلتر المسدود أو الحمل الزائد أو نقص الزيت. الفلتر النظيف الجديد ليس سببًا."}]</script>
+
+    <div class="complete-bar">
+      <button class="btn btn-teal" id="mark-complete" data-id="j3" type="button">علّم الوحدة كمكتملة</button>
+      <p id="complete-msg">اقرأ الوحدة وجرّب التشغيل والصيانة، ثم اجتز الاختبار وسجّل إكمالها.</p>
+    </div>
+
+    <div class="mod-nav">
+    <a href="j2.html"><small>السابق · J2</small>أساسيات الهيدروليك لوحدة القدرة</a>
+    <a class="next" href="j4.html"><small>التالي · J4</small>التونج وعلاقته بوحدة القدرة</a>
+  </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>© <span id="year">2026</span> أكاديمية البور يونت والتونج — مادة تدريبية لفنيي وحدة القدرة والتونج.</div>
+    <div>
+      <a href="../roadmap.html">خريطة المسار</a> ·
+      <a href="../power-unit.html">دليل البور يونت</a> ·
+      <a href="../reference.html">المرجع</a> ·
+      <a href="../exam.html">الاختبار النهائي</a> ·
+      <a href="../resources.html">المصادر</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
