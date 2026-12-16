@@ -1,6 +1,6 @@
-# أكاديمية البور يونت والتونج — Power Unit & Tong Course
+# البور يونت والتونج — Power Unit & Tong Course
 
-**الموقع المنشور:** https://hossamheshem7-jpg.github.io/power-unit-tong-academy/
+**الموقع المنشور:** https://hossamheshem7-jpg.github.io/power-unit-tong/
 
 موقع تدريبي عربي (RTL) متخصص في **وحدة القدرة الهيدروليكية (Power Unit / HPU)** وعلاقتها بـ**التونج (Power Tong)** في خدمات إنزال المواسير (TRS): من الضغط والتصرف، إلى تشريح الوحدة والتونج، إلى الوصلة والعزم والجام، ثم الإعداد والتشغيل والصيانة والأعطال والسلامة.
 

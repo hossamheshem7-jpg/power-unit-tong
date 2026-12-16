@@ -12,7 +12,7 @@ const JS_DIR = path.join(ROOT, 'assets', 'js');
 const modules = JSON.parse(fs.readFileSync(path.join(CONTENT, 'modules.json'), 'utf8'));
 const byId = new Map(modules.map((m) => [m.id, m]));
 
-const BRAND = 'أكاديمية البور يونت والتونج';
+const BRAND = 'البور يونت والتونج';
 const BRAND_SUB = 'Power Unit & Tong — من الزيت إلى الوصلة';
 
 const stageOrder = ['concept', 'operation', 'maintenance', 'faults'];
@@ -122,7 +122,7 @@ function header(prefix, page) {
   <div class="container header-inner">
     <a class="brand" href="${prefix}index.html" aria-label="الصفحة الرئيسية">
       <span class="brand-mark" aria-hidden="true">JT</span>
-      <span><span class="b-title">أكاديمية البور يونت والتونج</span><small>${BRAND_SUB}</small></span>
+      <span><span class="b-title">البور يونت والتونج</span><small>${BRAND_SUB}</small></span>
     </a>
     <nav class="nav-links" id="nav" aria-label="التنقل الرئيسي">
       ${link('index.html', 'home', 'الرئيسية')}
