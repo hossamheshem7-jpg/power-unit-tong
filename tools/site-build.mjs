@@ -14,6 +14,15 @@ const byId = new Map(modules.map((m) => [m.id, m]));
 
 const BRAND = 'البور يونت والتونج';
 const BRAND_SUB = 'Power Unit & Tong — من الزيت إلى الوصلة';
+const PDF_REL = 'assets/files/power-unit-tong-course.pdf';
+
+function pdfInfo() {
+  const abs = path.join(ROOT, PDF_REL);
+  if (!fs.existsSync(abs)) return { exists: false, size: 0, label: 'PDF' };
+  const size = fs.statSync(abs).size;
+  const mb = size / (1024 * 1024);
+  return { exists: true, size, label: `PDF · ${mb.toFixed(mb >= 10 ? 0 : 1)} MB` };
+}
 
 const stageOrder = ['concept', 'operation', 'maintenance', 'faults'];
 const stageInfo = {
@@ -110,6 +119,18 @@ function head({ title, description, prefix }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+(function () {
+  try {
+    var key = 'jtc-theme-v1';
+    var theme = localStorage.getItem(key);
+    if (theme !== 'dark' && theme !== 'light') {
+      theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="${prefix}assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b4f6c'/><text x='50' y='70' font-size='50' text-anchor='middle' fill='%23ffd75e' font-family='Arial' font-weight='bold'>JT</text></svg>">
 </head>`;
@@ -136,6 +157,7 @@ function header(prefix, page) {
       <div class="progress-top"><span>تقدمك</span><span data-progress-text>0%</span></div>
       <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
     </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="التبديل إلى الوضع الداكن" title="الوضع الداكن" aria-pressed="false">🌙</button>
     <button class="menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
   </div>
 </header>`;
@@ -150,7 +172,8 @@ function footer(prefix) {
       <a href="${prefix}power-unit.html">دليل البور يونت</a> ·
       <a href="${prefix}reference.html">المرجع</a> ·
       <a href="${prefix}exam.html">الاختبار النهائي</a> ·
-      <a href="${prefix}resources.html">المصادر</a>
+      <a href="${prefix}resources.html">المصادر</a>${pdfInfo().exists ? ` ·
+      <a href="${prefix}${PDF_REL}" download>تحميل الكورس PDF</a>` : ''}
     </div>
   </div>
 </footer>`;
@@ -216,6 +239,7 @@ function buildHome() {
         <div class="hero-actions">
           <a class="btn btn-primary" href="modules/j1.html">ابدأ الوحدة الأولى</a>
           <a class="btn btn-ghost" href="power-unit.html">دليل البور يونت</a>
+          ${pdfInfo().exists ? `<a class="btn btn-ghost" href="${PDF_REL}" download>⬇ تحميل الكورس PDF</a>` : ''}
         </div>
         <div class="stats" style="margin-top:34px">
           <div class="stat"><b>${totalModules}</b><span>وحدة تدريبية</span></div>
@@ -599,6 +623,7 @@ function buildModule(m) {
       <span>${fmtMinutes(m.minutes)}</span>
       <span>5 أسئلة · النجاح <bdi>80%</bdi></span>
       <button class="btn btn-ghost" type="button" onclick="window.print()" style="padding:5px 12px;font-size:12.5px">طباعة الوحدة</button>
+      ${pdfInfo().exists ? `<a class="btn btn-ghost" href="../${PDF_REL}" download style="padding:5px 12px;font-size:12.5px">تحميل PDF</a>` : ''}
     </div>
   </div>
 </section>
@@ -974,6 +999,7 @@ function buildExam() {
 
 /* ---------------- resources ---------------- */
 function buildResources() {
+  const pdf = pdfInfo();
   const content = `
 <section class="section">
   <div class="container">
@@ -982,6 +1008,15 @@ function buildResources() {
       <h2>كيف تبني معرفتك بعد الموقع؟</h2>
       <p>هذا الموقع مادة تدريبية منظمة، وليس بديلًا عن دليل المصنع أو إجراء الشركة. هنا نوضح ما يجب أن يكون بين يديك، وكيف تستخدمه مع المسار.</p>
     </div>
+
+    ${pdf.exists ? `<div class="pdf-banner">
+      <div class="pdf-badge" aria-hidden="true">PDF</div>
+      <div class="pdf-copy">
+        <b>نسخة الكورس الكاملة <span class="pdf-tag">${esc(pdf.label)}</span></b>
+        <span>كل الوحدات التسع، أهدافها وجداول التشغيل والصيانة والأعطال، وبنك الأسئلة الـ${totalQuestions} مع الإجابات والشرح — جاهزة للطباعة والمراجعة.</span>
+      </div>
+      <a class="btn btn-teal" href="${PDF_REL}" download>⬇ حمّل الكورس PDF</a>
+    </div>` : ''}
 
     <div class="grid grid-2">
       <div class="file-card">
@@ -1055,6 +1090,353 @@ function buildResources() {
   });
 }
 
+/* ---------------- full-course PDF page ---------------- */
+function buildPdfPage() {
+  const pdf = pdfInfo();
+  const now = new Date();
+  const monthNames = [
+    'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+  ];
+  const dateLabel = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+
+  const toc = modules
+    .map(
+      (m) => `<li><a href="#${m.id}"><span class="toc-code">${m.code}</span><span class="toc-title">${esc(m.title)}</span><span class="toc-meta">${fmtMinutes(m.minutes)}</span></a></li>`
+    )
+    .join('');
+
+  const stageTable = stageOrder
+    .map((stage) => {
+      const list = modules.filter((m) => m.stage === stage);
+      return `<tr><td><b>${stageInfo[stage].label}</b></td><td>${list.map((m) => m.code).join(' · ')}</td><td>${esc(stageInfo[stage].desc)}</td></tr>`;
+    })
+    .join('');
+
+  const moduleSections = modules
+    .map((m) => {
+      const md = fs.readFileSync(path.join(CONTENT, `${m.id}.md`), 'utf8');
+      const body = marked.parse(fixUnits(md), { gfm: true, breaks: false });
+      const dom = domainInfo[m.part];
+      const st = stageInfo[m.stage];
+
+      const op = Array.isArray(m.operation) && m.operation.length
+        ? `<section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol>${m.operation.map((x) => `<li>${rich(x)}</li>`).join('')}</ol></section>`
+        : '';
+      const mt = Array.isArray(m.maintenance) && m.maintenance.length
+        ? `<section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody>${m.maintenance
+            .map((x) => `<tr><td>${rich(x.task)}</td><td>${rich(x.when)}</td><td>${rich(x.ok)}</td></tr>`)
+            .join('')}</tbody></table></section>`
+        : '';
+      const fl = Array.isArray(m.faults) && m.faults.length
+        ? `<section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody>${m.faults
+            .map((x) => `<tr><td>${rich(x.symptom)}</td><td>${rich(x.cause)}</td><td>${rich(x.action)}</td></tr>`)
+            .join('')}</tbody></table></section>`
+        : '';
+
+      const practice = op || mt || fl
+        ? `<div class="pdf-practice"><h2>التطبيق الميداني</h2>${op}${mt}${fl}</div>`
+        : '';
+
+      return `<section class="pdf-module" id="${m.id}">
+  <div class="pdf-module-head">
+    <div class="code">${m.code} · ${dom.label}</div>
+    <h1>${esc(m.title)}</h1>
+    <p>${esc(m.subtitle)}</p>
+    <div class="pdf-chips"><span>${st.label}</span><span>${fmtMinutes(m.minutes)}</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul>${m.objectives.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+  </div>
+  <div class="pdf-body">${body}</div>
+  ${practice}
+</section>`;
+    })
+    .join('');
+
+  const quizAppendix = modules
+    .map((m) => {
+      const quiz = quizById.get(m.id);
+      return `<div class="pdf-quiz-block">
+  <h2>${m.code} — ${esc(m.title)}</h2>
+  <ol class="pdf-questions">
+    ${quiz
+      .map(
+        (item) => `<li>
+      <p class="pq">${rich(item.q)}</p>
+      <ol class="pdf-options" type="a">
+        ${item.options
+          .map(
+            (opt, i) =>
+              `<li${i === item.answer ? ' class="correct"' : ''}>${rich(opt)}${i === item.answer ? ' <span class="tick">✓</span>' : ''}</li>`
+          )
+          .join('')}
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> ${rich(item.options[item.answer])}. ${rich(item.explain || '')}</p>
+    </li>`
+      )
+      .join('')}
+  </ol>
+</div>`;
+    })
+    .join('');
+
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${BRAND} — نسخة PDF للكورس الكامل</title>
+<meta name="description" content="نسخة PDF كاملة من كورس البور يونت والتونج: الوحدات التسع، التشغيل والصيانة والأعطال، وبنك الأسئلة مع الإجابات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12232e; --muted: #4b626e; --teal: #0b4f6c; --teal-2: #0e6b8f;
+    --amber: #b07d00; --line: #d7e2e8; --soft: #f4f8fa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: #fff; color: var(--ink);
+    font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.8; font-size: 11pt;
+  }
+  a { color: inherit; text-decoration: none; }
+  .pdf-doc { width: min(190mm, 100%); margin: 0 auto; padding: 10mm 0 16mm; }
+  .pdf-small { font-size: 8.8pt; color: var(--muted); }
+
+  /* Cover */
+  .pdf-cover {
+    min-height: 240mm; display: flex; flex-direction: column; justify-content: center;
+    text-align: center; page-break-after: always; position: relative;
+  }
+  .pdf-cover .mark {
+    width: 76px; height: 76px; border-radius: 22px; margin: 0 auto 18px;
+    background: linear-gradient(135deg, #0b4f6c, #0e6b8f); color: #fff;
+    display: grid; place-items: center; font-size: 34px; font-weight: 800;
+    box-shadow: 0 10px 24px rgba(11,79,108,.22);
+  }
+  .pdf-cover .cover-kicker { margin: 0 0 4mm; color: var(--teal-2); font-weight: 800; font-size: 10pt; letter-spacing: .04em; }
+  .pdf-cover h1 { font-size: 34pt; margin: 0 0 2mm; line-height: 1.25; }
+  .pdf-cover .en { margin: 0; color: var(--teal-2); font-size: 13pt; letter-spacing: .12em; font-weight: 700; }
+  .pdf-cover .rule { width: 90px; height: 4px; background: #e0a800; margin: 7mm auto; border-radius: 99px; }
+  .pdf-cover .desc { max-width: 138mm; margin: 0 auto; color: #3e5460; font-size: 12pt; }
+  .pdf-cover .stats {
+    display: flex; justify-content: center; gap: 10mm; flex-wrap: wrap;
+    list-style: none; margin: 12mm 0 0; padding: 0;
+  }
+  .pdf-cover .stats li { min-width: 30mm; }
+  .pdf-cover .stats b { display: block; font-size: 20pt; color: var(--teal); line-height: 1.2; }
+  .pdf-cover .stats span { font-size: 9.5pt; color: var(--muted); }
+  .pdf-cover .cover-note {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    border-top: 1px solid var(--line); padding-top: 3mm;
+    font-size: 8.8pt; color: #6b7f8a;
+  }
+
+  /* About + TOC */
+  .pdf-about, .pdf-toc { page-break-after: always; }
+  .pdf-about h1, .pdf-toc h1 {
+    font-size: 22pt; color: var(--teal); margin: 0 0 5mm;
+    border-bottom: 3px solid #e0a800; padding-bottom: 2mm;
+  }
+  .pdf-about h2 { font-size: 13pt; color: var(--teal-2); margin: 7mm 0 2mm; break-after: avoid; }
+  .pdf-about p, .pdf-about li { font-size: 10pt; }
+  .pdf-about ol, .pdf-about ul { padding-right: 6mm; }
+  .pdf-callout {
+    background: #fff6da; border-right: 5px solid #e0a800; border-radius: 6px;
+    padding: 3mm 4mm; color: #4a3c00; font-size: 9.3pt; margin: 4mm 0; break-inside: avoid;
+  }
+  .pdf-callout b { display: block; margin-bottom: 1mm; }
+  .pdf-toc ol { list-style: none; padding: 0; margin: 0; }
+  .pdf-toc li { border-bottom: 1px solid #e3ebef; padding: 2.2mm 0; }
+  .pdf-toc a { display: flex; align-items: baseline; gap: 3mm; }
+  .pdf-toc .toc-code { color: var(--teal-2); font-weight: 800; min-width: 13mm; }
+  .pdf-toc .toc-title { flex: 1; font-weight: 700; font-size: 10.5pt; }
+  .pdf-toc .toc-meta { font-size: 8.5pt; color: #6b7f8a; white-space: nowrap; }
+  .pdf-about table, .pdf-body table, .pdf-pcard table {
+    width: 100%; border-collapse: collapse; margin: 3mm 0 4mm;
+    font-size: 8.8pt; border: 1px solid var(--line);
+  }
+  .pdf-about th, .pdf-body th, .pdf-pcard th {
+    background: var(--teal); color: #fff; padding: 2mm 2.5mm;
+    text-align: right; font-weight: 700;
+  }
+  .pdf-about td, .pdf-body td, .pdf-pcard td {
+    border-top: 1px solid var(--line); padding: 1.8mm 2.5mm;
+    vertical-align: top; unicode-bidi: plaintext;
+  }
+  .pdf-about tbody tr:nth-child(even) td,
+  .pdf-body tbody tr:nth-child(even) td { background: #f6fafb; }
+  .pdf-about tr, .pdf-body tr, .pdf-pcard tr { break-inside: avoid; }
+
+  /* Modules */
+  .pdf-module { page-break-before: always; }
+  .pdf-module-head {
+    background: linear-gradient(135deg, #082f42, #0b4f6c); color: #fff;
+    border-radius: 12px; padding: 8mm 9mm; margin-bottom: 6mm;
+    break-inside: avoid;
+  }
+  .pdf-module-head .code { font-size: 8.8pt; letter-spacing: .1em; color: #ffe08a; font-weight: 800; }
+  .pdf-module-head h1 { font-size: 22pt; margin: 1.5mm 0 2mm; line-height: 1.35; }
+  .pdf-module-head p { margin: 0; color: #d7e6ee; font-size: 10.5pt; }
+  .pdf-chips { display: flex; gap: 2mm; flex-wrap: wrap; margin-top: 4mm; }
+  .pdf-chips span {
+    font-size: 8.3pt; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 99px;
+    padding: 1mm 3mm; color: #eaf4f8;
+  }
+  .pdf-obj {
+    background: #f2f8fb; border: 1px solid #d6e7ef; border-right: 5px solid var(--teal-2);
+    border-radius: 8px; padding: 4mm 5mm; margin: 0 0 5mm; break-inside: avoid;
+  }
+  .pdf-obj h2 { font-size: 12.5pt; color: var(--teal); margin: 0 0 2mm; border: 0; padding: 0; }
+  .pdf-obj ul { margin: 0; padding-right: 5mm; }
+  .pdf-obj li { font-size: 9.6pt; margin: 1mm 0; }
+  .pdf-body h2 {
+    font-size: 15pt; color: var(--teal); border-bottom: 2px solid #eef2f5;
+    padding-bottom: 1.8mm; margin: 7mm 0 3mm; break-after: avoid;
+  }
+  .pdf-body h3 { font-size: 12pt; color: var(--teal-2); margin: 5mm 0 2mm; break-after: avoid; }
+  .pdf-body h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+  .pdf-body p { margin: 0 0 2.5mm; }
+  .pdf-body ul, .pdf-body ol { margin: 0 0 3mm; padding-right: 6mm; }
+  .pdf-body li { margin: 1mm 0; }
+  .pdf-body strong, .pdf-body b { color: #0b3f55; }
+  .pdf-body blockquote {
+    margin: 3mm 0; padding: 3mm 4mm; background: #fff6da;
+    border-right: 4px solid #e0a800; border-radius: 6px; color: #4a3c00;
+    break-inside: avoid;
+  }
+  .pdf-body blockquote p:last-child { margin: 0; }
+  .pdf-body code {
+    background: #eef4f7; border: 1px solid #dde8ee; border-radius: 4px;
+    padding: 0 1.5mm; font-size: .9em; direction: ltr; unicode-bidi: isolate;
+  }
+  .pdf-body pre {
+    direction: ltr; text-align: left; white-space: pre-wrap;
+    background: #0c2b36; color: #d9f2f7; border-radius: 6px;
+    padding: 3mm 4mm; font-size: 8.8pt; overflow: hidden;
+  }
+  .pdf-body pre code { background: none; border: 0; color: inherit; padding: 0; }
+  .pdf-body .callout {
+    border: 1px solid #c8deea; background: #eef5f9; color: var(--teal);
+    border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid;
+  }
+  .pdf-body .callout b { display: block; margin-bottom: 1mm; }
+  .pdf-body .callout.warn { background: #fff4f2; border-color: #f3c9c2; color: #83261b; }
+  .pdf-body .callout.tip { background: #eef8f2; border-color: #bfe8d2; color: #175c3c; }
+
+  /* Practice */
+  .pdf-practice { margin-top: 7mm; }
+  .pdf-practice > h2 {
+    font-size: 15pt; color: var(--teal); border-bottom: 2px solid #eef2f5;
+    padding-bottom: 1.8mm; margin: 0 0 4mm; break-after: avoid;
+  }
+  .pdf-pcard {
+    border: 1px solid var(--line); border-radius: 8px; padding: 3.5mm 4.5mm;
+    margin: 0 0 4mm; break-inside: avoid;
+  }
+  .pdf-pcard h3 { font-size: 11.5pt; color: var(--teal-2); margin: 0 0 2mm; }
+  .pdf-pcard ol, .pdf-pcard ul { margin: 0; padding-right: 5mm; }
+  .pdf-pcard li { font-size: 9.4pt; margin: 1mm 0; }
+  .pdf-pcard table { margin: 0; }
+  .pdf-pcard th { background: #e8f2f7; color: var(--ink); }
+
+  /* Quiz appendix */
+  .pdf-appendix { page-break-before: always; }
+  .pdf-appendix > h1 {
+    font-size: 22pt; color: var(--teal); margin: 0 0 4mm;
+    border-bottom: 3px solid #e0a800; padding-bottom: 2mm;
+  }
+  .pdf-quiz-block { margin: 0 0 6mm; }
+  .pdf-quiz-block h2 {
+    font-size: 13pt; color: var(--teal-2); margin: 0 0 2mm;
+    border-bottom: 1px solid #e3ebef; padding-bottom: 1.5mm; break-after: avoid;
+  }
+  .pdf-questions { margin: 0; padding-right: 5mm; }
+  .pdf-questions > li { margin: 0 0 4mm; break-inside: avoid; }
+  .pdf-questions .pq { font-weight: 700; margin: 0 0 1.5mm; font-size: 9.8pt; }
+  .pdf-options { list-style: lower-alpha; margin: 0 0 1.5mm; padding-right: 6mm; }
+  .pdf-options li { font-size: 9.1pt; margin: .5mm 0; }
+  .pdf-options li.correct { color: #166b45; font-weight: 700; }
+  .pdf-options .tick { font-weight: 800; }
+  .pdf-answer {
+    font-size: 8.9pt; background: #f2f8fb; border-right: 3px solid var(--teal-2);
+    padding: 1.5mm 2.5mm; border-radius: 4px; margin: 0;
+  }
+
+  @media print {
+    .pdf-doc { width: auto; padding: 0; }
+    .pdf-cover { min-height: 0; height: 245mm; }
+    .pdf-cover .cover-note { position: static; margin-top: 8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="pdf-doc">
+
+  <section class="pdf-cover">
+    <div class="mark">JT</div>
+    <p class="cover-kicker">دليل تدريبي عربي · نسخة PDF كاملة</p>
+    <h1>${BRAND}</h1>
+    <p class="en">POWER UNIT &amp; TONG</p>
+    <div class="rule"></div>
+    <p class="desc">من الزيت إلى الوصلة: وحدة القدرة الهيدروليكية (HPU)، والتونج (Power Tong)، والجام (JAM) — مفاهيم وتشغيل وصيانة وأعطال وسلامة.</p>
+    <ul class="stats">
+      <li><b>${totalModules}</b><span>وحدات تدريبية</span></li>
+      <li><b>${totalQuestions}</b><span>سؤالًا بنكيًا</span></li>
+      <li><b>${Math.floor(totalMinutes / 60)}</b><span>ساعة و${totalMinutes % 60} دقيقة</span></li>
+      <li><b>70%</b><span>حد النجاح النهائي</span></li>
+    </ul>
+    <p class="cover-note">${dateLabel}${pdf.exists ? ` · ${esc(pdf.label)}` : ''} · مادة تدريبية للفنيين — الأرقام إرشادية ويجب التحقق منها مقابل جدول المصنع وإجراء الشركة.</p>
+  </section>
+
+  <section class="pdf-about">
+    <h1>عن هذا الدليل</h1>
+    <p>هذا الملف نسخة كاملة من موقع «${BRAND}». يشرح العلاقة بين وحدة القدرة الهيدروليكية (Power Unit / HPU) والتونج (Power Tong) في خدمات إنزال المواسير (TRS): كيف ينتج الزيت المضغوط الضغط والتصرف، وكيف يحوّلهما التونج إلى عزم وسرعة، وكيف يقيس الجام (JAM) الربطة ويوثّقها.</p>
+    <p>الوحدات مرتبة في أربع مراحل: المفاهيم، ثم التشغيل، ثم الصيانة، ثم الأعطال والإصلاح. كل وحدة تحتوي على أهداف واضحة، شرح مبسّط، جداول تشغيل وصيانة وأعطال، وخمسة أسئلة للمراجعة. وفي نهاية الملف بنك الأسئلة الكامل مع الإجابات والشرح.</p>
+    <div class="pdf-callout"><b>قبل أي استخدام تشغيلي</b>القيم والأرقام في هذا الدليل تدريبية وإرشادية. اعتمد دائمًا أحدث جدول من المصنع، وشهادة الأنبوب/الوصلة، وإجراء الشركة المعتمد، وقرار المشرف المسؤول.</div>
+    <h2>كيف تستخدم النسخة المطبوعة؟</h2>
+    <ol>
+      <li>ابدأ بمراجعة المحتويات واختر الوحدة أو المرحلة التي تحتاجها.</li>
+      <li>اقرأ الأهداف أولًا، ثم الشرح، ثم جداول التشغيل والصيانة والأعطال.</li>
+      <li>حل أسئلة الوحدة في نهاية الملف قبل الانتقال إلى الوحدة التالية.</li>
+      <li>استخدم الدليل كمرجع سريع في الوردية، وليس بديلًا عن إجراء الموقع.</li>
+    </ol>
+    <h2>مراحل المسار</h2>
+    <table>
+      <thead><tr><th>المرحلة</th><th>الوحدات</th><th>التركيز</th></tr></thead>
+      <tbody>${stageTable}</tbody>
+    </table>
+    <p class="pdf-small">المدة الإجمالية التقديرية: ${fmtMinutes(totalMinutes)} · ${totalModules} وحدات · ${totalQuestions} سؤالًا.</p>
+  </section>
+
+  <section class="pdf-toc">
+    <h1>المحتويات</h1>
+    <ol>
+      ${toc}
+      <li><a href="#quiz-bank"><span class="toc-code">Q</span><span class="toc-title">ملحق — بنك الأسئلة والإجابات</span><span class="toc-meta">${totalQuestions} سؤالًا</span></a></li>
+    </ol>
+    <p class="pdf-small" style="margin-top:6mm">هذه القائمة مرجع للطباعة. عند فتح الملف كصفحة HTML تعمل الروابط للانتقال المباشر إلى كل وحدة.</p>
+  </section>
+
+  ${moduleSections}
+
+  <section class="pdf-appendix" id="quiz-bank">
+    <h1>ملحق — بنك الأسئلة والإجابات</h1>
+    <p>${totalQuestions} سؤالًا تغطي الوحدات التسع. الإجابة الصحيحة معلَّمة بعلامة ✓، ويليها شرح مختصر. استخدمها للمراجعة بعد قراءة الوحدة، ثم جرّب الاختبار النهائي على الموقع.</p>
+    ${quizAppendix}
+  </section>
+
+</div>
+</body>
+</html>`;
+}
+
 /* ---------------- write ---------------- */
 fs.mkdirSync(MODULES_DIR, { recursive: true });
 fs.mkdirSync(JS_DIR, { recursive: true });
@@ -1065,6 +1447,7 @@ fs.writeFileSync(path.join(ROOT, 'power-unit.html'), buildPowerUnit(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'reference.html'), buildReference(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'exam.html'), buildExam(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'resources.html'), buildResources(), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'course-pdf.html'), buildPdfPage(), 'utf8');
 
 for (const m of modules) {
   fs.writeFileSync(path.join(MODULES_DIR, `${m.id}.html`), buildModule(m), 'utf8');
@@ -1090,3 +1473,4 @@ fs.writeFileSync(path.join(JS_DIR, 'exam-data.js'), examJs, 'utf8');
 console.log('modules:', totalModules);
 console.log('quiz questions in bank:', totalQuestions);
 console.log('pages written:', 6 + totalModules);
+console.log('pdf source page:', 'course-pdf.html', pdfInfo().exists ? `(${pdfInfo().label})` : '(PDF not generated yet)');

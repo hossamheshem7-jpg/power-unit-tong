@@ -15,6 +15,8 @@
 - **اختبار نهائي**: 20 سؤالًا عشوائيًا من البنك، مدة 25 دقيقة، والنجاح 70%.
 - **طبقة تطبيقية** في كل وحدة: تشغيل خطوة بخطوة، جدول صيانة، وجدول أعطال شائعة.
 - **تتبع تقدم** عبر `localStorage`، وصفحات وحدات قابلة للطباعة.
+- **وضع داكن (Dark Mode)** مع حفظ الاختيار في `localStorage`، وزر تبديل في الهيدر، واتباع تفضيل النظام عند عدم وجود اختيار محفوظ.
+- **نسخة PDF كاملة للكورس**: `assets/files/power-unit-tong-course.pdf` — الغلاف والمحتويات والوحدات التسع بجداول التشغيل والصيانة والأعطال وبنك الأسئلة الـ45 مع الإجابات والشرح. متاحة من الرئيسية والموارد والفوتر وصفحات الوحدات.
 - **مرجع رقمي** للضغط والتصرف وإعدادات وحدة القدرة وفقد الضغط وجداول العزم والأبعاد والأعطال والمصطلحات.
 
 ## الصفحات
@@ -26,20 +28,30 @@
 | `power-unit.html` | دليل وحدة القدرة والتونج ودورة القدرة |
 | `reference.html` | المرجع الرقمي والجداول |
 | `exam.html` | الاختبار النهائي |
-| `resources.html` | كيف تستخدم المصادر |
+| `resources.html` | كيف تستخدم المصادر + تحميل PDF |
 | `modules/j1.html` … `j9.html` | وحدات التدريب |
+| `course-pdf.html` | مصدر HTML الكامل المنسق للطباعة (يُستخدم لتوليد PDF) |
+| `assets/files/power-unit-tong-course.pdf` | نسخة PDF شاملة للكورس |
 
 ## البناء
 
 ```bash
 npm install
-npm run build
+npm run build:all
 ```
 
-يولّد البناء الصفحات و`assets/js/exam-data.js` من:
+`npm run build:all` ينفذ ثلاث خطوات:
+1. `npm run build` — توليد الصفحات و`assets/js/exam-data.js` و`course-pdf.html`.
+2. `npm run pdf` — طباعة `course-pdf.html` إلى `assets/files/power-unit-tong-course.pdf` عبر Edge/Chrome بدون واجهة (headless).
+3. `npm run build` مرة أخرى — لتحديث روابط التحميل وحجم ملف PDF على الصفحات.
+
+> لتوليد PDF فقط بعد تعديل المحتوى: `npm run build && npm run pdf && npm run build`.  
+> على Windows يُستخدم Microsoft Edge المثبت افتراضيًا. لتحديد متصفح آخر: `EDGE_PATH` أو `CHROME_PATH` أو `PDF_CDP_PORT`.
+
+مصادر المحتوى:
 - `content/modules.json` — بيانات الوحدات والطبقة التطبيقية.
 - `content/j1.md` … `j9.md` — نص الوحدات.
-- `content/quiz/j1.json` … `j9.json` — أسئلة الاختبارات.
+- `content/quiz/j1.json` … `j9.json` — أسئلة الاختبارات وبها يُبنى `exam-data.js` وملحق PDF.
 
 ## المعاينة محليًا
 

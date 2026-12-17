@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البور يونت والتونج — نسخة PDF للكورس الكامل</title>
+<meta name="description" content="نسخة PDF كاملة من كورس البور يونت والتونج: الوحدات التسع، التشغيل والصيانة والأعطال، وبنك الأسئلة مع الإجابات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12232e; --muted: #4b626e; --teal: #0b4f6c; --teal-2: #0e6b8f;
+    --amber: #b07d00; --line: #d7e2e8; --soft: #f4f8fa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: #fff; color: var(--ink);
+    font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.8; font-size: 11pt;
+  }
+  a { color: inherit; text-decoration: none; }
+  .pdf-doc { width: min(190mm, 100%); margin: 0 auto; padding: 10mm 0 16mm; }
+  .pdf-small { font-size: 8.8pt; color: var(--muted); }
+
+  /* Cover */
+  .pdf-cover {
+    min-height: 240mm; display: flex; flex-direction: column; justify-content: center;
+    text-align: center; page-break-after: always; position: relative;
+  }
+  .pdf-cover .mark {
+    width: 76px; height: 76px; border-radius: 22px; margin: 0 auto 18px;
+    background: linear-gradient(135deg, #0b4f6c, #0e6b8f); color: #fff;
+    display: grid; place-items: center; font-size: 34px; font-weight: 800;
+    box-shadow: 0 10px 24px rgba(11,79,108,.22);
+  }
+  .pdf-cover .cover-kicker { margin: 0 0 4mm; color: var(--teal-2); font-weight: 800; font-size: 10pt; letter-spacing: .04em; }
+  .pdf-cover h1 { font-size: 34pt; margin: 0 0 2mm; line-height: 1.25; }
+  .pdf-cover .en { margin: 0; color: var(--teal-2); font-size: 13pt; letter-spacing: .12em; font-weight: 700; }
+  .pdf-cover .rule { width: 90px; height: 4px; background: #e0a800; margin: 7mm auto; border-radius: 99px; }
+  .pdf-cover .desc { max-width: 138mm; margin: 0 auto; color: #3e5460; font-size: 12pt; }
+  .pdf-cover .stats {
+    display: flex; justify-content: center; gap: 10mm; flex-wrap: wrap;
+    list-style: none; margin: 12mm 0 0; padding: 0;
+  }
+  .pdf-cover .stats li { min-width: 30mm; }
+  .pdf-cover .stats b { display: block; font-size: 20pt; color: var(--teal); line-height: 1.2; }
+  .pdf-cover .stats span { font-size: 9.5pt; color: var(--muted); }
+  .pdf-cover .cover-note {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    border-top: 1px solid var(--line); padding-top: 3mm;
+    font-size: 8.8pt; color: #6b7f8a;
+  }
+
+  /* About + TOC */
+  .pdf-about, .pdf-toc { page-break-after: always; }
+  .pdf-about h1, .pdf-toc h1 {
+    font-size: 22pt; color: var(--teal); margin: 0 0 5mm;
+    border-bottom: 3px solid #e0a800; padding-bottom: 2mm;
+  }
+  .pdf-about h2 { font-size: 13pt; color: var(--teal-2); margin: 7mm 0 2mm; break-after: avoid; }
+  .pdf-about p, .pdf-about li { font-size: 10pt; }
+  .pdf-about ol, .pdf-about ul { padding-right: 6mm; }
+  .pdf-callout {
+    background: #fff6da; border-right: 5px solid #e0a800; border-radius: 6px;
+    padding: 3mm 4mm; color: #4a3c00; font-size: 9.3pt; margin: 4mm 0; break-inside: avoid;
+  }
+  .pdf-callout b { display: block; margin-bottom: 1mm; }
+  .pdf-toc ol { list-style: none; padding: 0; margin: 0; }
+  .pdf-toc li { border-bottom: 1px solid #e3ebef; padding: 2.2mm 0; }
+  .pdf-toc a { display: flex; align-items: baseline; gap: 3mm; }
+  .pdf-toc .toc-code { color: var(--teal-2); font-weight: 800; min-width: 13mm; }
+  .pdf-toc .toc-title { flex: 1; font-weight: 700; font-size: 10.5pt; }
+  .pdf-toc .toc-meta { font-size: 8.5pt; color: #6b7f8a; white-space: nowrap; }
+  .pdf-about table, .pdf-body table, .pdf-pcard table {
+    width: 100%; border-collapse: collapse; margin: 3mm 0 4mm;
+    font-size: 8.8pt; border: 1px solid var(--line);
+  }
+  .pdf-about th, .pdf-body th, .pdf-pcard th {
+    background: var(--teal); color: #fff; padding: 2mm 2.5mm;
+    text-align: right; font-weight: 700;
+  }
+  .pdf-about td, .pdf-body td, .pdf-pcard td {
+    border-top: 1px solid var(--line); padding: 1.8mm 2.5mm;
+    vertical-align: top; unicode-bidi: plaintext;
+  }
+  .pdf-about tbody tr:nth-child(even) td,
+  .pdf-body tbody tr:nth-child(even) td { background: #f6fafb; }
+  .pdf-about tr, .pdf-body tr, .pdf-pcard tr { break-inside: avoid; }
+
+  /* Modules */
+  .pdf-module { page-break-before: always; }
+  .pdf-module-head {
+    background: linear-gradient(135deg, #082f42, #0b4f6c); color: #fff;
+    border-radius: 12px; padding: 8mm 9mm; margin-bottom: 6mm;
+    break-inside: avoid;
+  }
+  .pdf-module-head .code { font-size: 8.8pt; letter-spacing: .1em; color: #ffe08a; font-weight: 800; }
+  .pdf-module-head h1 { font-size: 22pt; margin: 1.5mm 0 2mm; line-height: 1.35; }
+  .pdf-module-head p { margin: 0; color: #d7e6ee; font-size: 10.5pt; }
+  .pdf-chips { display: flex; gap: 2mm; flex-wrap: wrap; margin-top: 4mm; }
+  .pdf-chips span {
+    font-size: 8.3pt; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 99px;
+    padding: 1mm 3mm; color: #eaf4f8;
+  }
+  .pdf-obj {
+    background: #f2f8fb; border: 1px solid #d6e7ef; border-right: 5px solid var(--teal-2);
+    border-radius: 8px; padding: 4mm 5mm; margin: 0 0 5mm; break-inside: avoid;
+  }
+  .pdf-obj h2 { font-size: 12.5pt; color: var(--teal); margin: 0 0 2mm; border: 0; padding: 0; }
+  .pdf-obj ul { margin: 0; padding-right: 5mm; }
+  .pdf-obj li { font-size: 9.6pt; margin: 1mm 0; }
+  .pdf-body h2 {
+    font-size: 15pt; color: var(--teal); border-bottom: 2px solid #eef2f5;
+    padding-bottom: 1.8mm; margin: 7mm 0 3mm; break-after: avoid;
+  }
+  .pdf-body h3 { font-size: 12pt; color: var(--teal-2); margin: 5mm 0 2mm; break-after: avoid; }
+  .pdf-body h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+  .pdf-body p { margin: 0 0 2.5mm; }
+  .pdf-body ul, .pdf-body ol { margin: 0 0 3mm; padding-right: 6mm; }
+  .pdf-body li { margin: 1mm 0; }
+  .pdf-body strong, .pdf-body b { color: #0b3f55; }
+  .pdf-body blockquote {
+    margin: 3mm 0; padding: 3mm 4mm; background: #fff6da;
+    border-right: 4px solid #e0a800; border-radius: 6px; color: #4a3c00;
+    break-inside: avoid;
+  }
+  .pdf-body blockquote p:last-child { margin: 0; }
+  .pdf-body code {
+    background: #eef4f7; border: 1px solid #dde8ee; border-radius: 4px;
+    padding: 0 1.5mm; font-size: .9em; direction: ltr; unicode-bidi: isolate;
+  }
+  .pdf-body pre {
+    direction: ltr; text-align: left; white-space: pre-wrap;
+    background: #0c2b36; color: #d9f2f7; border-radius: 6px;
+    padding: 3mm 4mm; font-size: 8.8pt; overflow: hidden;
+  }
+  .pdf-body pre code { background: none; border: 0; color: inherit; padding: 0; }
+  .pdf-body .callout {
+    border: 1px solid #c8deea; background: #eef5f9; color: var(--teal);
+    border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid;
+  }
+  .pdf-body .callout b { display: block; margin-bottom: 1mm; }
+  .pdf-body .callout.warn { background: #fff4f2; border-color: #f3c9c2; color: #83261b; }
+  .pdf-body .callout.tip { background: #eef8f2; border-color: #bfe8d2; color: #175c3c; }
+
+  /* Practice */
+  .pdf-practice { margin-top: 7mm; }
+  .pdf-practice > h2 {
+    font-size: 15pt; color: var(--teal); border-bottom: 2px solid #eef2f5;
+    padding-bottom: 1.8mm; margin: 0 0 4mm; break-after: avoid;
+  }
+  .pdf-pcard {
+    border: 1px solid var(--line); border-radius: 8px; padding: 3.5mm 4.5mm;
+    margin: 0 0 4mm; break-inside: avoid;
+  }
+  .pdf-pcard h3 { font-size: 11.5pt; color: var(--teal-2); margin: 0 0 2mm; }
+  .pdf-pcard ol, .pdf-pcard ul { margin: 0; padding-right: 5mm; }
+  .pdf-pcard li { font-size: 9.4pt; margin: 1mm 0; }
+  .pdf-pcard table { margin: 0; }
+  .pdf-pcard th { background: #e8f2f7; color: var(--ink); }
+
+  /* Quiz appendix */
+  .pdf-appendix { page-break-before: always; }
+  .pdf-appendix > h1 {
+    font-size: 22pt; color: var(--teal); margin: 0 0 4mm;
+    border-bottom: 3px solid #e0a800; padding-bottom: 2mm;
+  }
+  .pdf-quiz-block { margin: 0 0 6mm; }
+  .pdf-quiz-block h2 {
+    font-size: 13pt; color: var(--teal-2); margin: 0 0 2mm;
+    border-bottom: 1px solid #e3ebef; padding-bottom: 1.5mm; break-after: avoid;
+  }
+  .pdf-questions { margin: 0; padding-right: 5mm; }
+  .pdf-questions > li { margin: 0 0 4mm; break-inside: avoid; }
+  .pdf-questions .pq { font-weight: 700; margin: 0 0 1.5mm; font-size: 9.8pt; }
+  .pdf-options { list-style: lower-alpha; margin: 0 0 1.5mm; padding-right: 6mm; }
+  .pdf-options li { font-size: 9.1pt; margin: .5mm 0; }
+  .pdf-options li.correct { color: #166b45; font-weight: 700; }
+  .pdf-options .tick { font-weight: 800; }
+  .pdf-answer {
+    font-size: 8.9pt; background: #f2f8fb; border-right: 3px solid var(--teal-2);
+    padding: 1.5mm 2.5mm; border-radius: 4px; margin: 0;
+  }
+
+  @media print {
+    .pdf-doc { width: auto; padding: 0; }
+    .pdf-cover { min-height: 0; height: 245mm; }
+    .pdf-cover .cover-note { position: static; margin-top: 8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="pdf-doc">
+
+  <section class="pdf-cover">
+    <div class="mark">JT</div>
+    <p class="cover-kicker">دليل تدريبي عربي · نسخة PDF كاملة</p>
+    <h1>البور يونت والتونج</h1>
+    <p class="en">POWER UNIT &amp; TONG</p>
+    <div class="rule"></div>
+    <p class="desc">من الزيت إلى الوصلة: وحدة القدرة الهيدروليكية (HPU)، والتونج (Power Tong)، والجام (JAM) — مفاهيم وتشغيل وصيانة وأعطال وسلامة.</p>
+    <ul class="stats">
+      <li><b>9</b><span>وحدات تدريبية</span></li>
+      <li><b>45</b><span>سؤالًا بنكيًا</span></li>
+      <li><b>12</b><span>ساعة و50 دقيقة</span></li>
+      <li><b>70%</b><span>حد النجاح النهائي</span></li>
+    </ul>
+    <p class="cover-note">ديسمبر 2026 · PDF · 1.6 MB · مادة تدريبية للفنيين — الأرقام إرشادية ويجب التحقق منها مقابل جدول المصنع وإجراء الشركة.</p>
+  </section>
+
+  <section class="pdf-about">
+    <h1>عن هذا الدليل</h1>
+    <p>هذا الملف نسخة كاملة من موقع «البور يونت والتونج». يشرح العلاقة بين وحدة القدرة الهيدروليكية (Power Unit / HPU) والتونج (Power Tong) في خدمات إنزال المواسير (TRS): كيف ينتج الزيت المضغوط الضغط والتصرف، وكيف يحوّلهما التونج إلى عزم وسرعة، وكيف يقيس الجام (JAM) الربطة ويوثّقها.</p>
+    <p>الوحدات مرتبة في أربع مراحل: المفاهيم، ثم التشغيل، ثم الصيانة، ثم الأعطال والإصلاح. كل وحدة تحتوي على أهداف واضحة، شرح مبسّط، جداول تشغيل وصيانة وأعطال، وخمسة أسئلة للمراجعة. وفي نهاية الملف بنك الأسئلة الكامل مع الإجابات والشرح.</p>
+    <div class="pdf-callout"><b>قبل أي استخدام تشغيلي</b>القيم والأرقام في هذا الدليل تدريبية وإرشادية. اعتمد دائمًا أحدث جدول من المصنع، وشهادة الأنبوب/الوصلة، وإجراء الشركة المعتمد، وقرار المشرف المسؤول.</div>
+    <h2>كيف تستخدم النسخة المطبوعة؟</h2>
+    <ol>
+      <li>ابدأ بمراجعة المحتويات واختر الوحدة أو المرحلة التي تحتاجها.</li>
+      <li>اقرأ الأهداف أولًا، ثم الشرح، ثم جداول التشغيل والصيانة والأعطال.</li>
+      <li>حل أسئلة الوحدة في نهاية الملف قبل الانتقال إلى الوحدة التالية.</li>
+      <li>استخدم الدليل كمرجع سريع في الوردية، وليس بديلًا عن إجراء الموقع.</li>
+    </ol>
+    <h2>مراحل المسار</h2>
+    <table>
+      <thead><tr><th>المرحلة</th><th>الوحدات</th><th>التركيز</th></tr></thead>
+      <tbody><tr><td><b>المفاهيم</b></td><td>J1 · J2 · J3 · J4 · J5</td><td>افهم وحدة القدرة والهيدروليك والتونج والوصلة قبل أن تلمس أي صمام أو خرطوم.</td></tr><tr><td><b>التشغيل</b></td><td>J6</td><td>إعداد وتشغيل من وحدة القدرة إلى الوصلة: ضغط صحيح، صفر صحيح، وربطة موثقة.</td></tr><tr><td><b>الصيانة</b></td><td>J7</td><td>فحص يومي قصير لوحدة القدرة والتونج والجام يمنع أعطالًا طويلة.</td></tr><tr><td><b>الأعطال والإصلاح</b></td><td>J8 · J9</td><td>تشخيص منظم من المضخة إلى التونج إلى الجام، مع سلامة صارمة وجودة بيانات.</td></tr></tbody>
+    </table>
+    <p class="pdf-small">المدة الإجمالية التقديرية: 12 ساعات و50 دقيقة · 9 وحدات · 45 سؤالًا.</p>
+  </section>
+
+  <section class="pdf-toc">
+    <h1>المحتويات</h1>
+    <ol>
+      <li><a href="#j1"><span class="toc-code">J1</span><span class="toc-title">مدخل البور يونت والتونج</span><span class="toc-meta">ساعة و10 دقيقة</span></a></li><li><a href="#j2"><span class="toc-code">J2</span><span class="toc-title">أساسيات الهيدروليك لوحدة القدرة</span><span class="toc-meta">ساعة و25 دقيقة</span></a></li><li><a href="#j3"><span class="toc-code">J3</span><span class="toc-title">تشريح وحدة القدرة (HPU)</span><span class="toc-meta">ساعة و30 دقيقة</span></a></li><li><a href="#j4"><span class="toc-code">J4</span><span class="toc-title">التونج وعلاقته بوحدة القدرة</span><span class="toc-meta">ساعة و30 دقيقة</span></a></li><li><a href="#j5"><span class="toc-code">J5</span><span class="toc-title">الوصلة والعزم واللفات والجام</span><span class="toc-meta">ساعة و30 دقيقة</span></a></li><li><a href="#j6"><span class="toc-code">J6</span><span class="toc-title">الإعداد والتشغيل: من وحدة القدرة إلى الوصلة</span><span class="toc-meta">ساعة و30 دقيقة</span></a></li><li><a href="#j7"><span class="toc-code">J7</span><span class="toc-title">الصيانة والفحص اليومي</span><span class="toc-meta">ساعة و20 دقيقة</span></a></li><li><a href="#j8"><span class="toc-code">J8</span><span class="toc-title">الأعطال والإصلاح</span><span class="toc-meta">ساعة و30 دقيقة</span></a></li><li><a href="#j9"><span class="toc-code">J9</span><span class="toc-title">السلامة والجودة والتحكم في البئر</span><span class="toc-meta">ساعة و25 دقيقة</span></a></li>
+      <li><a href="#quiz-bank"><span class="toc-code">Q</span><span class="toc-title">ملحق — بنك الأسئلة والإجابات</span><span class="toc-meta">45 سؤالًا</span></a></li>
+    </ol>
+    <p class="pdf-small" style="margin-top:6mm">هذه القائمة مرجع للطباعة. عند فتح الملف كصفحة HTML تعمل الروابط للانتقال المباشر إلى كل وحدة.</p>
+  </section>
+
+  <section class="pdf-module" id="j1">
+  <div class="pdf-module-head">
+    <div class="code">J1 · أساسيات</div>
+    <h1>مدخل البور يونت والتونج</h1>
+    <p>وحدة القدرة تشغّل التونج، والتونج يربط، والجام يثبت: من يفعّل ماذا في TRS؟</p>
+    <div class="pdf-chips"><span>المفاهيم</span><span>ساعة و10 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تعريف TRS ووحدة القدرة (Power Unit) والتونج (Power Tong) والجام (JAM) وموقع كل منها</li><li>شرح سلسلة القدرة: من الوقود/الكهرباء إلى الزيت المضغوط إلى دوران التونج</li><li>التمييز بين الضغط (Pressure) والتصرف (Flow) وأثرهما على العزم والسرعة</li><li>تحديد مسؤوليات مشغل وحدة القدرة والتونج وحدود صلاحياته</li></ul>
+  </div>
+  <div class="pdf-body"><h1>مدخل البور يونت والتونج</h1>
+<p>في خدمات إنزال المواسير (Tubing Running Services — TRS)، لا تبدأ الحكاية من الشد، بل من <strong>الزيت المضغوط</strong>. وحدة القدرة (Power Unit) هي القلب الذي يضخ الزيت، والتونج (Power Tong) هو العضلة التي تحوّل هذا الزيت إلى دوران وعزم، والجام (JAM) هو الذاكرة التي تقيس وتوثّق.</p>
+<div class="callout info"><b>الفكرة الأساسية</b><p>وحدة القدرة تصنع الضغط والتصرف، والتونج يحوّلهما إلى عزم وسرعة، والجام يثبت أن الربطة وقعت داخل النافذة. إذا فهمت هذه السلسلة، عرفت أين تبحث عند أي عطل.</p></div><h2>1. ما هو TRS؟</h2>
+<p>TRS اختصار <strong>Tubing Running Services</strong>، ويشمل إنزال وسحب مواسير الإنتاج (Tubing)، والتبطين (Casing)، وأدوات الإكمال (Completion). العمل كله يقوم على وصلات متكررة: كل وصلة لها خيط وكتف وعزم ونافذة لفّات.</p>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>التبطين (Casing)</th>
+<th>مواسير الإنتاج (Tubing)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>الوظيفة</td>
+<td>حماية جدار البئر وعزل الطبقات</td>
+<td>نقل السائل من الطبقة إلى السطح</td>
+</tr>
+<tr>
+<td>الحجم</td>
+<td>أكبر</td>
+<td>أصغر</td>
+</tr>
+<tr>
+<td>التركيب</td>
+<td>يُثبّت بالأسمنت غالبًا</td>
+<td>يُعلّق في الهيدر</td>
+</tr>
+<tr>
+<td>الطاقم</td>
+<td>Casing Crew</td>
+<td>TRS Crew</td>
+</tr>
+<tr>
+<td>الجودة</td>
+<td>عزم وإحكام وتثبيت</td>
+<td>عزم وإحكام واختبار ضغط</td>
+</tr>
+</tbody></table>
+<h2>2. وحدة القدرة (Power Unit / HPU)</h2>
+<p>وحدة القدرة هي مصدر الطاقة الهيدروليكية. مهما اختلف شكلها (ديزل أو كهرباء)، فهي تضم:</p>
+<ul>
+<li><strong>مصدر حركة</strong>: محرك ديزل أو محرك كهربائي.</li>
+<li><strong>مضخة هيدروليكية</strong>: تحوّل الحركة إلى تصرف وضغط.</li>
+<li><strong>خزان زيت</strong>: يخزّن الزيت ويسمح بفصل الهواء والشوائب.</li>
+<li><strong>فلتر/مرشح</strong>: يحمي المضخة والصمامات والمحرك.</li>
+<li><strong>صمام أمان (Relief Valve)</strong>: يمنع تجاوز الضغط المسموح.</li>
+<li><strong>صمامات اتجاه وتصرف</strong>: تحدد اتجاه الدوران وسرعته.</li>
+<li><strong>مبرد (Cooler)</strong>: يحافظ على حرارة الزيت.</li>
+<li><strong>عدادات ومنافذ قياس</strong>: ضغط وتصرف وحرارة.</li>
+</ul>
+<p>وحدة القدرة لا «تربط» الأنبوب بنفسها؛ إنها تغذي التونج بالزيت الذي يجعله يدور ويشد. لذلك أي ضعف في الضغط أو التصرف يظهر مباشرة على التونج.</p>
+<h2>3. التونج (Power Tong)</h2>
+<p>التونج الهيدروليكي مفتاح آلي يدير الأنبوب ويطبّق العزم. يتكوّن أساسًا من:</p>
+<ul>
+<li>الجسم (Body) والفكوك (Jaws) والـDies التي تمسك الأنبوب.</li>
+<li>البوابة (Gate) وقفل الأمان.</li>
+<li>المحرك الهيدروليكي الذي يستقبل الزيت من وحدة القدرة.</li>
+<li>صندوق التروس الذي يحوّل سرعة المحرك إلى عزم مناسب.</li>
+<li>التونج الاحتياطي (Backup Tong) الذي يمنع دوران العمود في الاتجاه المعاكس.</li>
+<li>منفذ العزم (Torque Port) لتركيب الحساس.</li>
+</ul>
+<p>التونج لا «يعرف» متى يتوقف. المشغل هو من يوقف عند العزم الصحيح، والجام هو من يعطي الدليل.</p>
+<h2>4. الجام (JAM)</h2>
+<p>JAM اختصار <strong>Joint Analyzed Make-Up</strong>، وهو نظام مراقبة وتحليل ربطة الوصلة. يقيس:</p>
+<ul>
+<li><strong>العزم (Torque)</strong> عبر حساس ضغط/عزم.</li>
+<li><strong>عدد اللفات (Turns)</strong> عبر Encoder.</li>
+<li><strong>الاتجاه والسرعة</strong> أحيانًا.</li>
+<li><strong>الزمن</strong> لكل مرحلة.</li>
+</ul>
+<p>ثم يرسم منحنى العزم مقابل اللفات، ويحفظ سجل كل وصلة. الهدف ليس «رقمًا على الشاشة» فقط، بل إثبات أن الكتف (Shoulder) لامس، وأن العزم وصل إلى النافذة المعتمدة، وأن عدد اللفات منطقي.</p>
+<h2>5. سلسلة القدرة كاملة</h2>
+<ol>
+<li><strong>الوقود/الكهرباء</strong> يشغّل محرك وحدة القدرة.</li>
+<li><strong>المضخة</strong> تسحب الزيت من الخزان وتدفعه بضغط وتصرف.</li>
+<li><strong>الصمامات</strong> تحدد الاتجاه والضغط والسرعة.</li>
+<li><strong>الخراطيم</strong> تنقل الزيت إلى التونج.</li>
+<li><strong>المحرك الهيدروليكي</strong> في التونج يدير الفكوك.</li>
+<li><strong>الفكوك</strong> تمسك الأنبوب وتطبق العزم.</li>
+<li><strong>الحساس</strong> يقيس العزم، والـEncoder يقيس اللفات.</li>
+<li><strong>الجام</strong> يرسم ويسجّل، والمشغل يقرر.</li>
+</ol>
+<div class="callout tip"><b>تشبيه بسيط</b><p>وحدة القدرة مثل القلب، والخراطيم مثل الشرايين، والتونج مثل اليد، والجام مثل دفتر الملاحظات. ضعف القلب يظهر في اليد، ويد بلا دفتر قد تنسى ماذا فعلت.</p></div><h2>6. الضغط والتصرف: لغتان مختلفتان</h2>
+<table>
+<thead>
+<tr>
+<th>الكمية</th>
+<th>ماذا تعني؟</th>
+<th>ماذا تؤثر؟</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>الضغط (Pressure)</td>
+<td>قوة الزيت على وحدة المساحة</td>
+<td>العزم (Torque)</td>
+</tr>
+<tr>
+<td>التصرف (Flow)</td>
+<td>حجم الزيت في الدقيقة</td>
+<td>السرعة (RPM)</td>
+</tr>
+<tr>
+<td>القدرة (Power)</td>
+<td>حاصل الضغط × التصرف</td>
+<td>سرعة الشد وقدرة الإنجاز</td>
+</tr>
+</tbody></table>
+<p>قد يكون لديك ضغط عالٍ وتصرف قليل: عزم جيد لكن دوران بطيء. أو تصرف عالٍ وضغط منخفض: دوران سريع لكن عزم ضعيف. لا تحكم على الوحدة من عداد واحد.</p>
+<h2>7. أين يقع عملك في دورة حياة البئر؟</h2>
+<ol>
+<li><strong>الحفر (Drilling)</strong>: عمل ثقب البئر.</li>
+<li><strong>التبطين (Casing)</strong>: إنزال أنابيب التبطين وتثبيتها بالأسمنت.</li>
+<li><strong>الإكمال (Completion)</strong>: إنزال مواسير الإنتاج والمعدات السفلية.</li>
+<li><strong>الإنتاج (Production)</strong>: تدفق السائل إلى السطح.</li>
+<li><strong>الصيانة (Workover)</strong>: سحب المواسير لإصلاح أو استبدال.</li>
+<li><strong>الإغلاق (Abandonment)</strong>: سد البئر عند نهاية عمره.</li>
+</ol>
+<p>أنت حاضر في المرحلتين 2 و3 غالبًا، وأحيانًا في 5. كل وصلة تسجّلها قد تُطلب بعد سنوات عند تحقيق أو فحص جودة.</p>
+<h2>8. أدوار الطاقم</h2>
+<table>
+<thead>
+<tr>
+<th>الدور</th>
+<th>المسؤولية الأساسية</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>مشرف TRS (Supervisor)</td>
+<td>خطة العمل، اعتماد العزم، القرار النهائي</td>
+</tr>
+<tr>
+<td>مشغل وحدة القدرة (Power Unit Operator)</td>
+<td>تشغيل المضخة وضبط الضغط والتصرف ومراقبة الحرارة</td>
+</tr>
+<tr>
+<td>مشغل التونج (Tong Operator)</td>
+<td>تشغيل التونج وتطبيق العزم</td>
+</tr>
+<tr>
+<td>مشغل الجام (JAM Operator)</td>
+<td>الإعداد، المراقبة، التسجيل، التحقق</td>
+</tr>
+<tr>
+<td>المثبّت (Stabber)</td>
+<td>إدخال الأنبوب وتوجيهه بأمان</td>
+</tr>
+<tr>
+<td>عامل الأرضية (Floor Hand)</td>
+<td>تجهيز الأنابيب والمعدات والدعم</td>
+</tr>
+<tr>
+<td>مشغل الرافعة (Crane Operator)</td>
+<td>رفع الأنابيب والمعدات وفق الإشارات</td>
+</tr>
+</tbody></table>
+<p>في الفرق الصغيرة قد يجمع شخص بين وحدة القدرة والتونج والجام. لكن الجمع بينها لا يعني تجاهل أحدهما؛ بل يزيد الحاجة إلى إيقاع عمل منظم.</p>
+<h2>9. دورة العمل من أمر العمل إلى التسليم</h2>
+<ol>
+<li><strong>أمر العمل</strong>: النوع، القطر، الوزن، الدرجة، العمق، ونوع الوصلة.</li>
+<li><strong>اجتماع ما قبل العمل</strong>: الأدوار، المخاطر، إشارات التواصل.</li>
+<li><strong>الفحص والتجهيز</strong>: وحدة القدرة، التونج، الفكوك، الجام، الحساسات، الطاقة.</li>
+<li><strong>الاختبار</strong>: وصلة تجريبية، صفر، معايرة، تسجيل.</li>
+<li><strong>الإنزال</strong>: ربط، مراقبة، تسجيل كل وصلة.</li>
+<li><strong>الاختبار النهائي</strong>: ضغط/إحكام حسب البرنامج.</li>
+<li><strong>التسليم</strong>: تقرير الوصلات، الملاحظات، والبيانات.</li>
+</ol>
+<h2>10. حدود صلاحياتك</h2>
+<div class="callout warn"><b>لا تتجاوز صلاحيتك</b><p>إذا كان العزم خارج النافذة، أو الخيط تالفًا، أو القراءة غير منطقية، أو الضغط غير مستقر، فأوقف العمل وأبلغ المشرف. لا «تصلّح» المشكلة بزيادة الضغط أو العزم أو تجاهل القراءة.</p></div><ul>
+<li>لا تعتمد جدول عزم من الذاكرة.</li>
+<li>لا تستخدم وصلة أو فكوكًا بمقاس مختلف «مؤقتًا».</li>
+<li>لا تحذف قراءة غير مريحة من السجل.</li>
+<li>لا توقّع على وصلة لم تراقبها.</li>
+</ul>
+<h2>11. مصطلحات سريعة</h2>
+<table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HPU</td>
+<td>Hydraulic Power Unit — وحدة القدرة الهيدروليكية</td>
+</tr>
+<tr>
+<td>Make-Up</td>
+<td>ربط الوصلة</td>
+</tr>
+<tr>
+<td>Break-Out</td>
+<td>فك الوصلة</td>
+</tr>
+<tr>
+<td>Shoulder</td>
+<td>كتف الوصلة الذي يتحمل الشد</td>
+</tr>
+<tr>
+<td>Turns</td>
+<td>عدد لفات الربط</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td>عزم الربط</td>
+</tr>
+<tr>
+<td>Relief Valve</td>
+<td>صمام الأمان الذي يحد الضغط</td>
+</tr>
+<tr>
+<td>Flow</td>
+<td>التصرف (حجم الزيت في الدقيقة)</td>
+</tr>
+<tr>
+<td>Tally</td>
+<td>سجل أطوال وأرقام الأنابيب</td>
+</tr>
+<tr>
+<td>Galling</td>
+<td>تمزق معدني في الخيط</td>
+</tr>
+</tbody></table>
+<h2>الخلاصة</h2>
+<ul>
+<li>وحدة القدرة تصنع الضغط والتصرف، والتونج يحوّلهما إلى عزم وسرعة.</li>
+<li>الجام يقيس ويسجّل، لكنه لا يصلح ضعف وحدة القدرة.</li>
+<li>كل وصلة لها مواصفة ونافذة عزم ونافذة لفات.</li>
+<li>المشغل الجيد يوقف العمل عند الشك، لا يستمر عليه.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>استلم أمر العمل وحدد نوع الأنبوب والقطر والوزن والدرجة ونوع الوصلة.</li><li>راجع جدول العزم المعتمد وحدد الحد الأدنى والمثالي والأقصى قبل تركيب المعدات.</li><li>أكّد أن وحدة القدرة والتونج والجام من نفس المقاس والمواصفة، وافحص الخراطيم والحساسات.</li><li>نفّذ اجتماع ما قبل العمل: الأدوار، إشارات التواصل، منطقة الخطر، وخطة الطوارئ.</li><li>شغّل وحدة القدرة بلا حمل، راقب الضغط والتصرف والحرارة، ثم نفّذ وصلة اختبار.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>زيت وحدة القدرة</td><td>قبل كل عملية</td><td>ضمن المستوى وبلا تسريب أو تلوث</td></tr><tr><td>خراطيم الضغط والرجوع</td><td>قبل كل عملية</td><td>سليمة وبلا تشقق أو انتفاخ أو احتكاك</td></tr><tr><td>الفكوك والبوابة</td><td>كل وردية</td><td>مقاس مطابق وبلا تلف وتغلق بإحكام</td></tr><tr><td>كابلات وحساسات الجام</td><td>قبل كل بئر</td><td>موصولة بإحكام والقراءة مستقرة</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>تأخير في أول وصلة</td><td>عدم مراجعة جدول العزم أو اختلاف مقاس المعدة</td><td>أوقف العمل وراجع المواصفة والمقاس قبل الشد</td></tr><tr><td>التونج بطيء أو ضعيف</td><td>تصرف أو ضغط غير كافٍ من وحدة القدرة</td><td>افحص الضغط والتصرف عند الوحدة وعند التونج</td></tr><tr><td>بيانات أول وصلة غير منطقية</td><td>حساس غير مثبت أو وصلة تجريبية غير مطابقة</td><td>أعد التثبيت ونفّذ وصلة اختبار قبل المتابعة</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j2">
+  <div class="pdf-module-head">
+    <div class="code">J2 · أساسيات</div>
+    <h1>أساسيات الهيدروليك لوحدة القدرة</h1>
+    <p>الضغط يبني العزم، والتصرف يبني السرعة: كيف تقرأ لغة الزيت؟</p>
+    <div class="pdf-chips"><span>المفاهيم</span><span>ساعة و25 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تعريف الضغط والتصرف والقدرة الهيدروليكية ووحداتها</li><li>تطبيق قانون باسكال وحساب القوة من الضغط والمساحة</li><li>حساب القدرة الهيدروليكية التقريبية من الضغط والتصرف</li><li>التمييز بين الكافيتيشن والتهوية وأثرهما على وحدة القدرة</li><li>شرح وظيفة صمام الأمان وصمام الاتجاه وصمام التحكم في التصرف</li></ul>
+  </div>
+  <div class="pdf-body"><h1>أساسيات الهيدروليك لوحدة القدرة</h1>
+<p>وحدة القدرة ليست صندوقًا أسود. هي نظام بسيط في جوهره: <strong>مضخة</strong> تدفع الزيت، و<strong>صمامات</strong> توجّهه وتحميه، و<strong>خراطيم</strong> تنقله، و<strong>محرك</strong> في التونج يحوّله إلى دوران. لفهم أي عطل، افهم أولًا الضغط والتصرف.</p>
+<div class="callout info"><b>القاعدة الذهبية</b><p>الضغط يبني العزم، والتصرف يبني السرعة. لا تخلط بينهما، ولا تحكم على الوحدة من عداد واحد.</p></div><h2>1. الضغط (Pressure)</h2>
+<p>الضغط هو القوة موزعة على مساحة:</p>
+<div class="formula">P = F / A</div><ul>
+<li>P: الضغط (bar أو psi أو MPa).</li>
+<li>F: القوة (N أو lb).</li>
+<li>A: المساحة (m² أو in²).</li>
+</ul>
+<p>الضغط لا «يأتي» من المضخة وحدها؛ إنه <strong>مقاومة</strong> يقابلها الزيت. كلما زادت المقاومة (حمل أكبر، خيط أضيق، صمام شبه مغلق) ارتفع الضغط. لذلك قراءة الضغط بلا حمل لا تعني أن النظام قادر على العزم تحت الحمل.</p>
+<h2>2. قانون باسكال</h2>
+<p>الضغط المطبق على سائل محصور ينتقل بالتساوي في كل الاتجاهات. هذا أساس رفع الأحمال بالأسطوانات:</p>
+<div class="formula">F = P × A</div><p>مثال: أسطوانة بقطر <bdi><bdi dir="ltr">100 mm</bdi></bdi> وضغط <bdi><bdi dir="ltr">100 bar</bdi></bdi>:</p>
+<div class="formula">A = π × (0.05)² ≈ 0.00785 m²
+F = 10,000,000 Pa × 0.00785 m² ≈ 78,500 N ≈ 78.5 kN</div><p>في التونج، الضغط يؤثر على مساحة المحرك الهيدروليكي، فينتج عزم. لا تحتاج حساب التصميم، لكن تحتاج فهم أن <strong>الضغط الأعلى = عزم أعلى</strong> (مع نفس المحرك).</p>
+<h2>3. التصرف (Flow)</h2>
+<p>التصرف هو حجم الزيت المتدفق في وحدة الزمن، ويُقاس عادة بـ<bdi>L/min</bdi> أو <bdi>gpm</bdi>. التصرف يحدد سرعة دوران المحرك:</p>
+<div class="formula">Speed (rpm) = Flow (L/min) × 1000 / Motor Displacement (cm³/rev)</div><p>مثال: تصرف <bdi>60 L/min</bdi> ومحرك إزاحته <bdi>100 cm³/rev</bdi>:</p>
+<div class="formula">Speed ≈ 60,000 / 100 = <bdi dir="ltr">600 rpm</bdi></div><p>هذا تقريب نظري؛ الكفاءة الحجمية والتسريبات تقلل السرعة الفعلية. المهم: <strong>تصرف أكبر = دوران أسرع</strong>، وليس عزمًا أكبر.</p>
+<h2>4. القدرة الهيدروليكية</h2>
+<div class="formula">Power (kW) = P (bar) × Q (L/min) / 600</div><p>مثال: <bdi><bdi dir="ltr">200 bar</bdi></bdi> و<bdi>60 L/min</bdi>:</p>
+<div class="formula">Power ≈ 200 × 60 / 600 = 20 kW</div><p>هذه القدرة الهيدروليكية الخارجة من المضخة تقريبًا. المحرك يحتاج قدرة أكبر بسبب الكفاءة. إذا رفعت الضغط أو التصرف كثيرًا، ترتفع الحرارة وتزداد الحاجة إلى التبريد.</p>
+<h2>5. المضخة</h2>
+<p>وظيفتها تحويل الحركة الميكانيكية إلى تصرف. الأنواع الشائعة:</p>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الميزة</th>
+<th>الملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gear Pump</td>
+<td>بسيطة ورخيصة</td>
+<td>ضغط متوسط، حساسة للتلوث</td>
+</tr>
+<tr>
+<td>Vane Pump</td>
+<td>ناعمة ومتوسطة الضغط</td>
+<td>كفاءة جيدة</td>
+</tr>
+<tr>
+<td>Piston Pump</td>
+<td>ضغط عالٍ وكفاءة أعلى</td>
+<td>أغلى وأكثر حساسية</td>
+</tr>
+</tbody></table>
+<p>المضخة لا تصنع ضغطًا بذاتها؛ تصنع <strong>تصرفًا</strong>، والضغط ينشأ من المقاومة. صمام الأمان يحمي النظام إذا تجاوز الضغط حده.</p>
+<h2>6. الصمامات الأساسية</h2>
+<table>
+<thead>
+<tr>
+<th>الصمام</th>
+<th>الوظيفة</th>
+<th>الخطر إذا أُسيء</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relief Valve</td>
+<td>يفتح عند ضغط محدد لحماية النظام</td>
+<td>ضبط عالٍ = تلف المضخة والخراطيم</td>
+</tr>
+<tr>
+<td>Directional Valve</td>
+<td>يحدد اتجاه الدوران</td>
+<td>حركة عكسية مفاجئة</td>
+</tr>
+<tr>
+<td>Flow Control</td>
+<td>يضبط سرعة المحرك</td>
+<td>بطء أو حرارة زائدة</td>
+</tr>
+<tr>
+<td>Check Valve</td>
+<td>يمنع الرجوع العكسي</td>
+<td>رجوع الحمل أو دوران غير متوقع</td>
+</tr>
+<tr>
+<td>Sequence/Unloader</td>
+<td>يفرغ الضغط عند عدم الحاجة</td>
+<td>حرارة واستهلاك طاقة</td>
+</tr>
+</tbody></table>
+<div class="callout warn"><b>لا تعبث بصمام الأمان</b><p>رفع ضبط صمام الأمان «لزيادة القوة» قد يكسر المضخة أو الخرطوم أو التونج. الضغط المطلوب للعزم يأتي من الجدول، لا من التجربة.</p></div><h2>7. الزيت: أكثر من سائل</h2>
+<p>الزيت ينقل القدرة، ويشحّم، ويبرد، ويحمل الشوائب إلى الفلتر. خصائصه المهمة:</p>
+<ul>
+<li><strong>اللزوجة (Viscosity)</strong>: سمكه. لزوجة عالية = مقاومة وسحب صعب؛ منخفضة = تسريب داخلي وتآكل.</li>
+<li><strong>درجة الحرارة</strong>: تؤثر على اللزوجة. الزيت البارد جدًا لا يتدفق، والساخن جدًا يفقد جسمه.</li>
+<li><strong>التلوث</strong>: رمل، برادة، ماء. يقتل المضخة والصمامات.</li>
+<li><strong>الهواء</strong>: يسبب رغوة وضوضاء واستجابة سيئة.</li>
+<li><strong>الماء</strong>: يسبب صدأ وتدهور الزيت.</li>
+</ul>
+<h2>8. الكافيتيشن والتهوية</h2>
+<table>
+<thead>
+<tr>
+<th>المشكلة</th>
+<th>السبب</th>
+<th>العَرَض</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cavitation</td>
+<td>انخفاض ضغط السحب أو انسداد المصفي</td>
+<td>طقطقة، فقد قدرة، تآكل</td>
+<td>نظّف المصفي، افحص المستوى والسحب</td>
+</tr>
+<tr>
+<td>Aeration</td>
+<td>دخول هواء من وصلة سحب أو رجوع</td>
+<td>رغوة، صوت، حركة متقطعة</td>
+<td>أحكم الوصلات، افحص مستوى الزيت</td>
+</tr>
+<tr>
+<td>Contamination</td>
+<td>تلوث الزيت</td>
+<td>تآكل، انسداد، حرارة</td>
+<td>فلترة/تغيير الزيت والفلتر</td>
+</tr>
+<tr>
+<td>Overheating</td>
+<td>حمل زائد، مبرد متسخ، ضبط خاطئ</td>
+<td>لون داكن، رائحة، لزوجة منخفضة</td>
+<td>أوقف الحمل وافحص التبريد والضغط</td>
+</tr>
+</tbody></table>
+<p>الفرق العملي: الكافيتيشن غالبًا صوت معدني حاد مع فقد قدرة؛ التهوية غالبًا رغوة وحركة «متفاوتة». كلاهما يستوجب التوقف.</p>
+<h2>9. فقد الضغط في الخراطيم</h2>
+<p>الضغط عند المضخة ليس هو الضغط عند التونج. الفرق = فقد الضغط (Pressure Drop) بسبب:</p>
+<ul>
+<li>قطر الخرطوم الصغير.</li>
+<li>طول الخرطوم الكبير.</li>
+<li>الانثناءات والتوصيلات الضيقة.</li>
+<li>لزوجة الزيت العالية.</li>
+<li>تصرف كبير.</li>
+</ul>
+<div class="callout info"><b>قاعدة التشخيص</b><p>إذا كان الضغط عند وحدة القدرة سليمًا والتونج ضعيفًا، قس الضغط عند التونج. الفرق الكبير يوجهك إلى الخرطوم أو الوصلة أو الفلتر، لا إلى المضخة.</p></div><h2>10. قراءة العدادات</h2>
+<ul>
+<li>عداد الضغط يقيس فرق الضغط بين نقطتين، لا «قوة» مطلقة.</li>
+<li>العداد النابض يحتاج تخميدًا أو قراءة متوسطة.</li>
+<li>عداد عند المضخة وعداد عند التونج أفضل من عداد واحد.</li>
+<li>سجّل الضغط مع التصرف والحرارة؛ رقم واحد بلا سياق مضلل.</li>
+</ul>
+<h2>11. أخطاء شائعة</h2>
+<table>
+<thead>
+<tr>
+<th>الخطأ</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>رفع صمام الأمان لزيادة العزم</td>
+<td>تلف المضخة/الخرطوم/التونج</td>
+</tr>
+<tr>
+<td>استخدام خرطوم أصغر «مؤقتًا»</td>
+<td>فقد ضغط وحرارة وبطء</td>
+</tr>
+<tr>
+<td>تشغيل بزيت منخفض</td>
+<td>كافيتيشن وتلف المضخة</td>
+</tr>
+<tr>
+<td>تجاهل رغوة الزيت</td>
+<td>تهوية وتآكل</td>
+</tr>
+<tr>
+<td>قياس الضغط بلا حمل والاعتماد عليه</td>
+<td>عزم غير كافٍ تحت الحمل</td>
+</tr>
+<tr>
+<td>خلط زيوت مختلفة</td>
+<td>تغير اللزوجة وتدهور الإضافات</td>
+</tr>
+</tbody></table>
+<h2>الخلاصة</h2>
+<ul>
+<li>الضغط = عزم، التصرف = سرعة، القدرة = حاصل الضغط × التصرف.</li>
+<li>المضخة تصنع تصرفًا، والمقاومة تصنع ضغطًا.</li>
+<li>صمام الأمان يحمي، لا يزيد القوة.</li>
+<li>الزيت النظيف البارد المعتدل هو نصف موثوقية وحدة القدرة.</li>
+<li>قس الضغط في أكثر من نقطة قبل أن تحكم على المضخة.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>افحص مستوى الزيت وحالة الفلتر قبل التشغيل.</li><li>شغّل المضخة بحمل خفيف وراقب الضغط والتصرف أول 5 دقائق.</li><li>اقرأ الضغط عند المضخة وعند التونج؛ الفرق الكبير يعني مقاومة أو hose صغيرًا أو مسدودًا.</li><li>لا ترفع الضغط فوق حد صمام الأمان، ولا تشغّل ضد خط مغلق.</li><li>سجّل ضغط التشغيل والتصرف ودرجة الحرارة كخط أساس للوردية.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>مستوى الزيت والفلتر</td><td>يوميًا</td><td>بين العلامتين وبلا تسريب</td></tr><tr><td>درجة حرارة الزيت</td><td>أثناء التشغيل</td><td>ضمن نطاق الشركة وبلا ارتفاع مفاجئ</td></tr><tr><td>صمام الأمان</td><td>حسب الجدول</td><td>مضبوط ومختوم ولا يفتح قبل حده</td></tr><tr><td>الخراطيم والوصلات</td><td>كل وردية</td><td>بلا تسريب أو انتفاخ أو احتكاك</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>ضغط منخفض مع صوت مضخة</td><td>كافيتيشن أو هواء في السحب أو فلتر مسدود</td><td>أوقف الحمل وافحص المستوى والسحب والفلتر</td></tr><tr><td>التونج بطيء مع ضغط سليم</td><td>تصرف منخفض أو صمام تحكم أو hose ضيق</td><td>افحص التصرف وصمام التحكم ومقاس الخرطوم</td></tr><tr><td>زيت رغوي</td><td>تهوية أو رجوع هواء أو مستوى منخفض</td><td>أصلح مصدر الهواء واضبط المستوى</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j3">
+  <div class="pdf-module-head">
+    <div class="code">J3 · معدات</div>
+    <h1>تشريح وحدة القدرة (HPU)</h1>
+    <p>المضخة والخزان والفلتر والمبرد والصمامات: من أين يأتي الضغط؟</p>
+    <div class="pdf-chips"><span>المفاهيم</span><span>ساعة و30 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تسمية مكونات وحدة القدرة: المحرك، المضخة، الخزان، الفلتر، المبرد، الصمامات، العدادات</li><li>شرح وظيفة صمام الأمان وصمام الاتجاه وصمام التحكم في التصرف</li><li>التمييز بين خط الضغط وخط الرجوع وخط التصريف (Case Drain)</li><li>قراءة لوحة العدادات وتحديد ضغط التشغيل والتصرف</li><li>تحديد نقاط الفحص اليومي لوحدة القدرة</li></ul>
+  </div>
+  <div class="pdf-body"><h1>تشريح وحدة القدرة (HPU)</h1>
+<p>وحدة القدرة هي مصدر الطاقة لكل ما يحدث في التونج. إذا عرفت أجزاءها ومسار الزيت داخلها، أصبح تشخيص الأعطال أسرع بكثير: تعرف أين يقاس الضغط، وأين يدخل الهواء، وأين ترتفع الحرارة.</p>
+<div class="callout info"><b>مبدأ عام</b><p>الزيت يخرج من الخزان ← المضخة ← صمام الأمان/الاتجاه/التصرف ← الخراطيم ← التونج ← الرجوع ← الفلتر/المبرد ← الخزان. أي انسداد أو تسريب في هذه الحلقة يظهر كعطل.</p></div><h2>1. مصدر الحركة (Prime Mover)</h2>
+<p>قد يكون محرك ديزل أو محرك كهربائي. مهمته إدارة المضخة بسرعة مناسبة.</p>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الميزة</th>
+<th>ما تراقبه</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ديزل</td>
+<td>مستقل عن الشبكة، مناسب للمواقع النائية</td>
+<td>الوقود، الزيت، التبريد، العادم، سرعة الدوران</td>
+</tr>
+<tr>
+<td>كهربائي</td>
+<td>أنظف وأهدأ وأسهل صيانة</td>
+<td>الجهد، التيار، الحماية، اتجاه الدوران</td>
+</tr>
+</tbody></table>
+<p>إذا كانت سرعة المحرك غير مستقرة، سيتغير التصرف والضغط، ويظهر ذلك كاهتزاز في قراءة العزم.</p>
+<h2>2. المضخة (Pump)</h2>
+<ul>
+<li><strong>Gear</strong>: بسيطة، مناسبة للضغوط المتوسطة، حساسة للتلوث.</li>
+<li><strong>Vane</strong>: ناعمة، كفاءة جيدة، ضغط متوسط إلى عالٍ.</li>
+<li><strong>Piston</strong>: ضغط عالٍ وكفاءة أعلى، أغلى وأكثر حساسية.</li>
+</ul>
+<p>المضخة تسحب من الخزان عبر <strong>خط السحب (Suction)</strong>. أي انسداد في مصفي السحب أو دخول هواء هنا يسبب كافيتيشن وصوتًا غير طبيعي.</p>
+<h2>3. الخزان (Reservoir)</h2>
+<p>ليس مجرد «خزان زيت»؛ له وظائف:</p>
+<ul>
+<li>تخزين الزيت.</li>
+<li>فصل الهواء والرغوة.</li>
+<li>ترسيب الشوائب الثقيلة.</li>
+<li>تبريد طبيعي.</li>
+<li>مساحة لتمدد الزيت.</li>
+</ul>
+<p>ما تفحصه:</p>
+<ul>
+<li>المستوى بين العلامتين.</li>
+<li>لون الزيت ورائحته.</li>
+<li>وجود رغوة أو ماء.</li>
+<li>نظافة فتحة التعبئة والتنفس (Breather).</li>
+<li>عدم وجود تسريب من القاع أو الصمامات.</li>
+</ul>
+<h2>4. الفلترة (Filtration)</h2>
+<p>الفلتر يحمي المضخة والصمامات والمحرك من الشوائب. الأنواع الشائعة:</p>
+<ul>
+<li><strong>Suction Strainer</strong>: يحمي المضخة من القطع الكبيرة، لا يكون ناعمًا جدًا حتى لا يسبب كافيتيشن.</li>
+<li><strong>Pressure Filter</strong>: بعد المضخة، يحمي الصمامات والمحرك.</li>
+<li><strong>Return Filter</strong>: قبل رجوع الزيت إلى الخزان، يلتقط ما نتج من التآكل.</li>
+</ul>
+<p>مؤشر الانسداد (Bypass Indicator) يقول لك متى تغيّر الفلتر. لا تنتظر حتى يفتح الـBypass، لأن الزيت سيمر غير مفلتر.</p>
+<h2>5. التحكم في الضغط</h2>
+<ul>
+<li><strong>Relief Valve</strong>: صمام الأمان. يفتح عند ضغط محدد ويحمي النظام. يُضبط عادة أعلى من ضغط التشغيل بنسبة صغيرة حسب الشركة.</li>
+<li><strong>Unloader</strong>: يفرغ الضغط عند عدم الحاجة، يوفر طاقة ويقلل الحرارة.</li>
+<li><strong>Sequence Valve</strong>: يتحكم في ترتيب العمليات.</li>
+</ul>
+<div class="callout warn"><b>الضبط ليس تجربة</b><p>لا ترفع ضبط صمام الأمان لتقوية التونج. الضغط الزائد يتلف المضخة والخراطيم وقد يسبب إصابة. اضبط حسب جدول الشركة واستخدم عدادًا معايرًا.</p></div><h2>6. التحكم في الاتجاه والتصرف</h2>
+<ul>
+<li><strong>Directional Valve</strong>: يحدد دوران التونج يمينًا أو يسارًا (Make-Up / Break-Out).</li>
+<li><strong>Flow Control</strong>: يضبط سرعة الدوران. قد يكون ثابتًا أو متغيرًا.</li>
+<li><strong>Check Valve</strong>: يمنع الرجوع العكسي ويحمي من دوران غير متوقع.</li>
+</ul>
+<p>أي خلل في صمام الاتجاه قد يجعل التونج يدور في الاتجاه الخطأ أو لا يدور إطلاقًا رغم وجود ضغط.</p>
+<h2>7. التبريد (Cooling)</h2>
+<p>الحرارة هي عدو الزيت. مصادرها:</p>
+<ul>
+<li>فقد الضغط في الخراطيم والصمامات.</li>
+<li>حمل زائد.</li>
+<li>مبرد متسخ أو مروحة متوقفة.</li>
+<li>زيت ناقص أو فلتر مسدود.</li>
+<li>ضبط صمام أمان منخفض جدًا يفتح باستمرار.</li>
+</ul>
+<p>راقب الحرارة أثناء الحمل، لا بعد التوقف. الحرارة المرتفعة تقلل اللزوجة، فترتفع التسريبات الداخلية ويضعف العزم.</p>
+<h2>8. المركم (Accumulator)</h2>
+<p>قد يوجد مركم لتخزين طاقة هيدروليكية أو لتثبيت الضغط. الخطر الرئيسي: <strong>ضغط مخزون</strong> يبقى بعد إيقاف المضخة.</p>
+<p>قبل أي صيانة:</p>
+<ol>
+<li>أوقف المضخة.</li>
+<li>اعزل المصدر.</li>
+<li>حرّر الضغط حسب الإجراء.</li>
+<li>تأكد من تصريف المركم.</li>
+<li>قس الضغط للتأكد من عدم وجود طاقة.</li>
+</ol>
+<h2>9. العدادات والمنافذ والوصلات السريعة</h2>
+<ul>
+<li><strong>Pressure Gauge</strong>: يجب أن يكون سليمًا ومخمدًا.</li>
+<li><strong>Test Ports</strong>: منافذ قياس مؤقتة.</li>
+<li><strong>Quick Disconnects</strong>: توصيل سريع للخراطيم.</li>
+<li><strong>Case Drain</strong>: خط تصريف داخلي للمحرك/المضخة.</li>
+</ul>
+<div class="callout warn"><b>الوصلات السريعة</b><p>لا تفصل وصلة سريعة تحت الضغط إلا إذا كانت من نوع يسمح بذلك. الزيت المتدفق قد يحقن الجلد أو يسبب حريقًا. اعزل وحرّر الضغط أولًا.</p></div><h2>10. خط التصريف (Case Drain)</h2>
+<p>المحرك الهيدروليكي والمضخة يحتاجان تصريفًا داخليًا صغيرًا ليعود إلى الخزان. إذا كان خط التصريف مسدودًا أو مضغوطًا:</p>
+<ul>
+<li>يرتفع ضغط الرجوع.</li>
+<li>تتلف موانع التسريب (Seals).</li>
+<li>تسخن المعدة.</li>
+<li>يضعف العزم.</li>
+</ul>
+<p>افحص خط التصريف وعدم انثنائه أو انسداداه.</p>
+<h2>11. إعدادات نموذجية للتدريب</h2>
+<div class="callout info"><b>للتدريب فقط</b><p>الأرقام التالية أمثلة إرشادية وليست مواصفة. اعتمد دليل المصنع وجدول الشركة للمعدة الفعلية.</p></div><table>
+<thead>
+<tr>
+<th>البند</th>
+<th>مثال إرشادي</th>
+<th>ملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ضغط التشغيل</td>
+<td><bdi>150–<bdi dir="ltr">250 bar</bdi></bdi></td>
+<td>حسب التونج والعزم المطلوب</td>
+</tr>
+<tr>
+<td>ضبط صمام الأمان</td>
+<td>أعلى من التشغيل بنسبة صغيرة</td>
+<td>حسب دليل المصنع</td>
+</tr>
+<tr>
+<td>التصرف</td>
+<td><bdi>40–100 L/min</bdi></td>
+<td>يحدد سرعة الدوران</td>
+</tr>
+<tr>
+<td>حرارة الزيت</td>
+<td><bdi>40–<bdi dir="ltr">60 °C</bdi></bdi></td>
+<td>حسب الشركة والزيت</td>
+</tr>
+<tr>
+<td>لزوجة الزيت</td>
+<td>ISO VG 46 أو 68</td>
+<td>حسب المناخ والمواصفة</td>
+</tr>
+<tr>
+<td>فلتر الرجوع</td>
+<td>حسب مؤشر الانسداد</td>
+<td>لا تتجاوز الـBypass</td>
+</tr>
+</tbody></table>
+<h2>12. الفحص اليومي لوحدة القدرة</h2>
+<ul>
+<li>المستوى واللون والرائحة.</li>
+<li>الفلتر ومؤشر الانسداد.</li>
+<li>المبرد والمراوح.</li>
+<li>الخراطيم والمشابك.</li>
+<li>المضخة والأصوات.</li>
+<li>العدادات والمنافذ.</li>
+<li>خط التصريف.</li>
+<li>أرضية نظيفة وبلا تسريب.</li>
+</ul>
+<div class="callout tip"><b>قاعدة الدقيقة</b><p>قف دقيقة واحدة قبل تشغيل الطاقة وانظر: تسريب؟ خرطوم منتفخ؟ عداد مشكوك؟ أغلب الأعطال تُرى قبل أن تُسمع.</p></div><h2>13. أخطاء شائعة</h2>
+<table>
+<thead>
+<tr>
+<th>الخطأ</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>تشغيل بلا زيت كافٍ</td>
+<td>كافيتيشن وتلف المضخة</td>
+</tr>
+<tr>
+<td>فلتر مسدود مع Bypass مفتوح</td>
+<td>شوائب إلى الصمامات والمحرك</td>
+</tr>
+<tr>
+<td>مبرد متسخ</td>
+<td>حرارة وتدهور الزيت</td>
+</tr>
+<tr>
+<td>خرطوم طويل أو ضيق</td>
+<td>فقد ضغط وبطء وحرارة</td>
+</tr>
+<tr>
+<td>فصل وصلة تحت الضغط</td>
+<td>حقن/حريق/إصابة</td>
+</tr>
+<tr>
+<td>تجاهل خط التصريف</td>
+<td>تلف السيلات وضعف العزم</td>
+</tr>
+<tr>
+<td>رفع صمام الأمان</td>
+<td>تلف المعدة وخطر إصابة</td>
+</tr>
+</tbody></table>
+<h2>الخلاصة</h2>
+<ul>
+<li>وحدة القدرة حلقة: خزان، مضخة، صمامات، خراطيم، تونج، رجوع، فلتر، مبرد.</li>
+<li>الضغط يحمي، والتصرف يحدد السرعة، والتبريد يحفظ الزيت.</li>
+<li>الفلتر والزيت النظيفان يحميان المضخة والصمامات.</li>
+<li>المركم والخراطيم قد تحتفظ بضغط بعد الإيقاف.</li>
+<li>الفحص البصري القصير يمنع أعطالًا طويلة.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>افحص مستوى الزيت والفلتر والخراطيم قبل تشغيل المحرك.</li><li>تأكد من فتح صمامات العزل وعدم وجود خط مغلق.</li><li>شغّل المحرك على سرعة منخفضة وراقب الضغط والتصرف.</li><li>اترك الزيت يسخن إلى نطاق التشغيل قبل تطبيق الحمل.</li><li>اضبط ضغط التشغيل حسب جدول الشركة، وتأكد من قراءة العداد عند التونج.</li><li>سجّل الضغط والتصرف والحرارة واسم المشغل في بداية الوردية.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>زيت الخزان</td><td>يوميًا</td><td>المستوى واللون والرائحة طبيعية</td></tr><tr><td>الفلتر</td><td>حسب الجدول/الانسداد</td><td>ضمن الحد وبلا ضغط تفاضلي مرتفع</td></tr><tr><td>المبرد والمراوح</td><td>كل وردية</td><td>نظيف ويعمل</td></tr><tr><td>المضخة والأصوات</td><td>كل وردية</td><td>بلا طقطقة أو اهتزاز غير طبيعي</td></tr><tr><td>عدادات الضغط</td><td>قبل كل بئر</td><td>تقرأ وتعود للصفر</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>لا ضغط عند التشغيل</td><td>مضخة لا تدور أو صمام مفتوح أو مستوى زيت منخفض</td><td>أوقف المحرك وافحص الدورة والمستوى والصمامات</td></tr><tr><td>حرارة زيت مرتفعة</td><td>مبرد متسخ أو فلتر مسدود أو حمل زائد</td><td>أوقف الحمل وافحص التبريد والفلتر</td></tr><tr><td>تسريب عند المضخة</td><td>سيل/خرطوم/مشبك تالف</td><td>اعزل الضغط واستبدل الجزء التالف</td></tr><tr><td>ضغط يرتفع ثم يهبط</td><td>هواء أو صمام أمان أو تسريب داخلي</td><td>افحص السحب والصمام والتسريبات</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j4">
+  <div class="pdf-module-head">
+    <div class="code">J4 · معدات</div>
+    <h1>التونج وعلاقته بوحدة القدرة</h1>
+    <p>كيف يتحول ضغط الزيت إلى عزم وسرعة على الأنبوب؟</p>
+    <div class="pdf-chips"><span>المفاهيم</span><span>ساعة و30 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تسمية أجزاء التونج: الجسم، الفكوك، البوابة، المحرك الهيدروليكي، صندوق التروس</li><li>شرح العلاقة بين ضغط وحدة القدرة وعزم التونج، وبين التصرف وسرعة الدوران</li><li>التمييز بين خط الضغط وخط الرجوع وخط التصريف في التونج</li><li>تحديد أثر مقاس الخرطوم وطوله على فقد الضغط</li><li>شرح وظيفة التونج الاحتياطي ومنع الحمل الجانبي</li></ul>
+  </div>
+  <div class="pdf-body"><h1>التونج وعلاقته بوحدة القدرة</h1>
+<p>وحدة القدرة لا تلمس الأنبوب؛ التونج هو الذي يفعل. لكن كل ما يفعله التونج هو ترجمة لما وصل إليه من زيت: ضغط يحدد العزم، وتصرف يحدد السرعة. افهم هذه الترجمة، وسيظهر العطل قبل أن يتلف الخيط.</p>
+<div class="callout info"><b>العلاقة في سطر</b><p>وحدة القدرة = مصدر الضغط والتصرف. التونج = محرك هيدروليكي + تروس + فكوك. النتيجة = عزم وسرعة على الأنبوب.</p></div><h2>1. أجزاء التونج</h2>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>الوظيفة</th>
+<th>ملاحظة فحص</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>الجسم (Body)</td>
+<td>الهيكل الحامل</td>
+<td>شقوق أو تشوه</td>
+</tr>
+<tr>
+<td>الفكوك (Jaws)</td>
+<td>الإمساك بالأنبوب</td>
+<td>تآكل الأسنان والمقاس</td>
+</tr>
+<tr>
+<td>الـDies</td>
+<td>أسنان التلامس</td>
+<td>انزلاق أو تلف</td>
+</tr>
+<tr>
+<td>البوابة (Gate)</td>
+<td>إدخال/إخراج الأنبوب</td>
+<td>قفل سليم وحركة حرة</td>
+</tr>
+<tr>
+<td>المحرك الهيدروليكي</td>
+<td>توليد الدوران</td>
+<td>تسريب/حرارة/صوت</td>
+</tr>
+<tr>
+<td>صندوق التروس</td>
+<td>تحويل السرعة إلى عزم</td>
+<td>صوت/تسريب زيت</td>
+</tr>
+<tr>
+<td>التونج الاحتياطي</td>
+<td>منع دوران العمود</td>
+<td>تثبيت واتجاه صحيح</td>
+</tr>
+<tr>
+<td>منفذ العزم</td>
+<td>تركيب الحساس</td>
+<td>نظافة واتجاه</td>
+</tr>
+<tr>
+<td>الخراطيم والموصلات</td>
+<td>نقل الضغط</td>
+<td>تشقق/انتفاخ/احتكاك</td>
+</tr>
+</tbody></table>
+<h2>2. المحرك الهيدروليكي</h2>
+<p>المحرك يحوّل طاقة الزيت إلى دوران. نوعه وحجمه (Displacement) يحددان العلاقة بين التصرف والسرعة، وبين الضغط والعزم.</p>
+<div class="formula">Speed (rpm) ≈ Flow (L/min) × 1000 / Displacement (cm³/rev)</div><p>محرك صغير الإزاحة يدور أسرع بتصرف أقل، لكن عزمة أقل عادة. محرك كبير الإزاحة يدور أبطأ ويعطي عزمًا أعلى. صندوق التروس بعد ذلك يضاعف العزم ويقلل السرعة.</p>
+<h2>3. الضغط يصنع العزم</h2>
+<p>العزم النظري للمحرك الهيدروليكي:</p>
+<div class="formula">Torque (N·m) ≈ ΔP (bar) × Displacement (cm³/rev) / 62.8</div><p>المعادلة تقريبية وتهمل الكفاءة. المعنى العملي:</p>
+<ul>
+<li>ضغط أعلى = عزم أعلى (لنفس المحرك والتروس).</li>
+<li>تسريب داخلي = ضغط أقل فعليًا = عزم أقل.</li>
+<li>ضبط صمام أمان منخفض = سقف عزم أقل.</li>
+<li>حرارة عالية = لزوجة أقل = تسريب أكثر = عزم أضعف.</li>
+</ul>
+<h2>4. التصرف يصنع السرعة</h2>
+<p>إذا كان التونج بطيئًا والضغط سليمًا، فالمشكلة غالبًا في التصرف:</p>
+<ul>
+<li>صمام تحكم في التصرف مضبوط على قيمة منخفضة.</li>
+<li>خرطوم أو وصلة ضيقة.</li>
+<li>فلتر مسدود.</li>
+<li>مضخة متآكلة.</li>
+<li>زيت بلزوجة عالية جدًا (بارد).</li>
+</ul>
+<p>لا تزد الضغط لتعويض البطء؛ الضغط لا يزيد التصرف. زيادة الضغط على نظام بطيء ترفع الحرارة وتضر المعدة.</p>
+<h2>5. من المضخة إلى التونج: فقد الضغط</h2>
+<p>الضغط عند المضخة ليس الضغط عند المحرك. الفرق يضيع في:</p>
+<ul>
+<li>قطر الخرطوم (الأصغر = فقد أكبر).</li>
+<li>طول الخرطوم (الأطول = فقد أكبر).</li>
+<li>الانثناءات والتوصيلات.</li>
+<li>لزوجة الزيت.</li>
+<li>التصرف العالي.</li>
+</ul>
+<div class="callout tip"><b>اختبار عملي</b><p>قس الضغط عند وحدة القدرة وعند التونج في نفس اللحظة. إذا كان الفرق كبيرًا، فالمشكلة في المسار (خرطوم/وصلة/فلتر)، لا في المضخة.</p></div><h2>6. التونج الاحتياطي (Backup Tong)</h2>
+<p>وظيفته تثبيت العمود ومنع دورانه في الاتجاه المعاكس. أخطاء شائعة:</p>
+<ul>
+<li>تثبيت غير محكم.</li>
+<li>فكوك بمقاس خاطئ.</li>
+<li>تحميل جانبي على الأنبوب.</li>
+<li>تجاهل اتجاه الدوران.</li>
+<li>وضعه في مسار الحركة أو منطقة سحق.</li>
+</ul>
+<div class="callout warn"><b>قاعدة السلامة</b><p>لا تلمس الفكوك أو الحساسات أو الخراطيم أثناء دوران التونج أو وجود ضغط. أوقف الحركة واعزل الضغط أولًا.</p></div><h2>7. منفذ العزم والحساس</h2>
+<p>حساس العزم يقيس الضغط/القوة عند ذراع العزم. مكانه واتجاهه مهمان:</p>
+<ul>
+<li>منفذ نظيف بلا شحم أو رمل.</li>
+<li>حساس مثبت بإحكام وبلا صدمات.</li>
+<li>كابل بعيد عن الحرارة والحركة.</li>
+<li>عدم شد الكابل من الموصل.</li>
+<li>المعايرة سارية ومطابقة لرقم الحساس.</li>
+</ul>
+<p>قراءة الحساس ليست «الحقيقة المطلقة»؛ هي قياس يحتاج معايرة وتحققًا. إذا كان الحساس غير معاير، فكل الوصلات قد تكون مسجلة بقيمة خاطئة.</p>
+<h2>8. خط التصريف وضغط الرجوع</h2>
+<p>المحرك يحتاج خط تصريف (Case Drain) يعود إلى الخزان بضغط منخفض. إذا كان:</p>
+<ul>
+<li>مسدودًا،</li>
+<li>مضغوطًا أو مثنيًا،</li>
+<li>موصولًا بخط رجوع مشترك مضغوط،</li>
+</ul>
+<p>فإن ضغط الرجوع يرتفع، فتتلف موانع التسريب، ويسخن المحرك، ويضعف العزم. افحص خط التصريف ضمن الفحص اليومي.</p>
+<h2>9. مطابقة التونج للأنبوب</h2>
+<p>المقاس ليس القطر الخارجي فقط. تحتاج:</p>
+<ul>
+<li>القطر الخارجي للأنبوب.</li>
+<li>نوع الوصلة (Coupling) وحجمها.</li>
+<li>وزن الأنبوب.</li>
+<li>نوع الخدمة (Casing/Tubing).</li>
+<li>العزم المطلوب.</li>
+</ul>
+<p>تركيب فكوك «قريبة» قد يمسك مؤقتًا ثم ينزلق تحت العزم، فيتلف الأنبوب ويحرّف القراءة.</p>
+<h2>10. أخطاء تشغيلية تؤثر على العلاقة</h2>
+<table>
+<thead>
+<tr>
+<th>الخطأ</th>
+<th>الأثر على التونج</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ضغط منخفض</td>
+<td>عزم غير كافٍ وفشل الوصول للنافذة</td>
+</tr>
+<tr>
+<td>تصرف منخفض</td>
+<td>دوران بطيء ووقت أطول</td>
+</tr>
+<tr>
+<td>خرطوم ضيق/طويل</td>
+<td>فقد ضغط وحرارة</td>
+</tr>
+<tr>
+<td>خط تصريف مسدود</td>
+<td>تلف السيلات وضعف العزم</td>
+</tr>
+<tr>
+<td>فكوك تالفة</td>
+<td>انزلاق وتلف الأنبوب</td>
+</tr>
+<tr>
+<td>تونج احتياطي غير مثبت</td>
+<td>دوران العمود ومخاطر</td>
+</tr>
+<tr>
+<td>حساس غير معاير</td>
+<td>قبول/رفض خاطئ</td>
+</tr>
+</tbody></table>
+<h2>11. اختبار قبل أول وصلة</h2>
+<ul>
+<li>شغّل وحدة القدرة وسخّن الزيت.</li>
+<li>اضبط الضغط حسب الجدول.</li>
+<li>اختبر الدوران بلا حمل في الاتجاهين.</li>
+<li>راقب الضغط عند الوحدة وعند التونج.</li>
+<li>ثبّت التونج الاحتياطي وتأكد من عدم الحمل الجانبي.</li>
+<li>نفّذ وصلة تجريبية وراقب المنحنى.</li>
+<li>سجّل الضغط والتصرف والحرارة.</li>
+</ul>
+<h2>الخلاصة</h2>
+<ul>
+<li>الضغط = عزم، التصرف = سرعة، والتروس تحوّل بينهما.</li>
+<li>فقد الضغط في المسار يضعف التونج رغم سلامة المضخة.</li>
+<li>خط التصريف ليس تفصيلًا؛ انسداده يتلف المحرك.</li>
+<li>الفكوك والتونج الاحتياطي جزء من جودة الربطة وسلامتها.</li>
+<li>الحساس المعاير هو ما يجعل القراءة قابلة للاعتماد.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>طابق مقاس التونج والفكوك مع قطر الأنبوب ووزنه.</li><li>ثبّت التونج الاحتياطي في الاتجاه المعاكس لمنع دوران العمود.</li><li>وصّل خراطيم الضغط والرجوع في المنافذ الصحيحة، وتأكد من عدم وجود شد أو التواء.</li><li>افتح صمام الرجوع أولًا، ثم اضبط الضغط حسب جدول العزم.</li><li>اختبر الدوران بلا حمل، ثم على وصلة تجريبية، وراقب السرعة والضغط.</li><li>أوقف التونج وحرر الضغط قبل أي فحص أو تغيير فكوك.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>الفكوك والـDies</td><td>كل وردية</td><td>أسنان سليمة ومقاس مطابق وبلا انزلاق</td></tr><tr><td>البوابة والقفل</td><td>كل وردية</td><td>تغلق وتفتح بحرية والقفل يعمل</td></tr><tr><td>خراطيم التونج</td><td>قبل كل عملية</td><td>بلا تشقق أو انتفاخ أو احتكاك</td></tr><tr><td>منفذ العزم والحساس</td><td>قبل كل بئر</td><td>نظيف ومثبت والقراءة مستقرة</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>التونج يدور ببطء</td><td>تصرف منخفض أو صمام تحكم أو hose ضيق</td><td>افحص التصرف والصمام ومقاس الخرطوم</td></tr><tr><td>التونج لا يبني عزمًا</td><td>ضغط منخفض أو تسريب داخلي أو فكوك تنزلق</td><td>افحص الضغط عند التونج والفكوك</td></tr><tr><td>اهتزاز أو صوت غير طبيعي</td><td>فكوك تالفة أو صامولة مفكوكة أو محاذاة سيئة</td><td>أوقف التشغيل وافحص التثبيت والفكوك</td></tr><tr><td>حرارة عالية في التونج</td><td>ضغط رجوع مرتفع أو تصريف مسدود</td><td>افحص خط الرجوع والتصريف</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j5">
+  <div class="pdf-module-head">
+    <div class="code">J5 · أساسيات</div>
+    <h1>الوصلة والعزم واللفات والجام</h1>
+    <p>التونج يطبق، والجام يقيس: كيف تُقبل الوصلة أو تُرفض؟</p>
+    <div class="pdf-chips"><span>المفاهيم</span><span>ساعة و30 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تسمية أجزاء الوصلة: الذكر والأنثى والكتف، وأنواع الخيوط الشائعة</li><li>شرح منحنى العزم مقابل اللفات ومراحل الربط الثلاث</li><li>تحديد نافذة العزم ونافذة اللفات وحدود القبول والرفض</li><li>شرح مكونات الجام ومسار الإشارة من الحساس إلى الشاشة</li><li>التمييز بين عزم صحيح وربطة مشبوهة رغم رقم العزم المقبول</li></ul>
+  </div>
+  <div class="pdf-body"><h1>الوصلة والعزم واللفات والجام</h1>
+<p>التونج يطبق العزم، لكن العزم وحده لا يكفي. الوصلة تُقبل عندما يقع العزم داخل النافذة، وتكون اللفات منطقية، ويظهر منحنى سليم عند الكتف. هنا يأتي دور الجام: ليس ليعطيك رقمًا، بل ليثبت أن الربطة صحيحة.</p>
+<div class="callout info"><b>ثلاثة أرقام لا واحد</b><p>العزم + اللفات + شكل المنحنى. أي ربطة تفشل في أحدها تحتاج توقفًا وفحصًا، حتى لو كان العزم «أخضر».</p></div><h2>1. تشريح الوصلة</h2>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>الخيط الذكر (Pin)</td>
+<td>الجزء الخارجي الملولب</td>
+</tr>
+<tr>
+<td>الخيط الأنثى (Box)</td>
+<td>الجزء الداخلي الملولب</td>
+</tr>
+<tr>
+<td>الكتف (Shoulder)</td>
+<td>سطح التلامس الذي يحمل الشد ويحكم الإغلاق</td>
+</tr>
+<tr>
+<td>المقطع الحر (Unengaged Thread)</td>
+<td>خيوط لا تحمل الحمل</td>
+</tr>
+<tr>
+<td>نهاية الخيط (Thread Runout)</td>
+<td>منطقة انتقالية حساسة للإجهاد</td>
+</tr>
+</tbody></table>
+<div class="callout info"><b>الخيط لا يحمل الحمل وحده</b><p>في الوصلات ذات الكتف، يتحمل الكتف معظم الشد، والخيط يحقق الإحكام والمحاذاة. لذلك لا يُعالج التسريب بزيادة العزم عشوائيًا؛ فذلك يتلف الكتف والخيط معًا.</p></div><h2>2. أنواع الخيوط الشائعة</h2>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الاستخدام</th>
+<th>ملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API 8-Round</td>
+<td>تبطين ومواسير عامة</td>
+<td>شائع وسهل الربط نسبيًا</td>
+</tr>
+<tr>
+<td>Buttress</td>
+<td>تبطين بأقطار كبيرة</td>
+<td>قدرة شد أعلى</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>آبار غاز/ضغط عالٍ</td>
+<td>إحكام أعلى وحساسية أكبر</td>
+</tr>
+<tr>
+<td>EUE</td>
+<td>مواسير إنتاج بتربية خارجية</td>
+<td>شائع في TRS</td>
+</tr>
+<tr>
+<td>NUE</td>
+<td>مواسير إنتاج بلا تربية</td>
+<td>عزم أقل غالبًا من EUE</td>
+</tr>
+</tbody></table>
+<p>لا تفترض أن وصلتين بنفس القطر لهما نفس العزم. النوع والوزن والدرجة والشركة المصنّعة كلها تؤثر.</p>
+<h2>3. نافذة العزم</h2>
+<ul>
+<li><strong>Minimum</strong>: أقل عزم مقبول.</li>
+<li><strong>Optimum</strong>: العزم المستهدف.</li>
+<li><strong>Maximum</strong>: أعلى عزم مسموح؛ تجاوزه خطر.</li>
+</ul>
+<p>القيم تأتي من جدول المصنّع/الشركة، وليس من خبرة المشغل وحده. التونج قادر على تطبيق عزم أعلى من المطلوب؛ الانضباط هو ما يوقفك عند النافذة.</p>
+<h2>4. اللفات (Turns)</h2>
+<p>عدد اللفات يخبرك أن الخيط دخل بالكامل قبل ملامسة الكتف. وصلة تصل العزم بلفات قليلة غالبًا خيط متقاطع أو ملوث. وصلة تصل العزم بلفات كثيرة جدًا قد تعني خيطًا متآكلًا أو وصلة غير مطابقة.</p>
+<div class="callout warn"><b>العزم وحده لا يكفي</b><p>عزم صحيح مع لفّات غير منطقية = ربطة مشبوهة. لا تقبلها لمجرد أن الرقم داخل النافذة.</p></div><h2>5. منحنى العزم مقابل اللفات</h2>
+<p>المنحنى يمر عادة بثلاث مراحل:</p>
+<ol>
+<li><strong>التدوير الحر (Free Running)</strong>: عزم منخفض مع زيادة اللفات.</li>
+<li><strong>ملامسة الكتف (Shoulder)</strong>: ارتفاع مفاجئ في ميل المنحنى.</li>
+<li><strong>الربط النهائي (Final Make-Up)</strong>: زيادة العزم بلفات قليلة حتى النافذة.</li>
+</ol>
+<p>الشكل العام مهم أكثر من رقم واحد. المنحنى الذي يرتفع مبكرًا أو لا يرتفع عند الكتف يستحق التوقف.</p>
+<h2>6. العوامل المؤثرة في العزم</h2>
+<ul>
+<li>قطر الأنبوب ووزنه ودرجة الفولاذ.</li>
+<li>نوع الوصلة والخيط.</li>
+<li>حالة الخيط والكتف.</li>
+<li>نوع الشحم (Thread Compound) وتوزيعه.</li>
+<li>سرعة الدوران والمحاذاة.</li>
+<li>نظافة الخيط وعدم وجود رمل أو شحم قديم.</li>
+<li>دقة الحساس والمعايرة.</li>
+<li>ضغط وحدة القدرة واستقراره.</li>
+</ul>
+<p>لاحظ العلاقة: ضغط وحدة القدرة يؤثر على العزم المطبق، لكن <strong>الجدول</strong> هو ما يحدد العزم المطلوب. لا تخلط بينهما.</p>
+<h2>7. الشحم (Thread Compound)</h2>
+<p>الشحم ليس «تشحيمًا» فقط؛ إنه جزء من معامل الاحتكاك الذي يحدد علاقة العزم بالشد. نوع خاطئ أو كمية غير كافية أو تلوث بالرمل يغيّر النتيجة.</p>
+<ul>
+<li>استخدم النوع المعتمد للوصلة والخدمة.</li>
+<li>وزّع على الخيط والكتف حسب إجراء الشركة.</li>
+<li>تجنب الشحم القديم الملوث.</li>
+<li>لا تستخدم الشحم لإخفاء خيط تالف.</li>
+</ul>
+<h2>8. مكونات الجام ومسار الإشارة</h2>
+<ul>
+<li><strong>حساس العزم (Torque Transducer)</strong>: يحول ضغط/قوة التونج إلى إشارة عزم.</li>
+<li><strong>عداد اللفات (Turns Encoder)</strong>: يقيس دوران الأنبوب/التونج.</li>
+<li><strong>وحدة الإدخال/الربط (Junction Box)</strong>: تجمع الإشارات.</li>
+<li><strong>حاسوب/شاشة (Computer/Display)</strong>: يرسم المنحنى ويحفظ البيانات.</li>
+<li><strong>كابلات وموصلات</strong>: تنقل الإشارة.</li>
+<li><strong>مصدر طاقة/بطارية</strong>: يشغل الوحدة.</li>
+<li><strong>برنامج التسجيل</strong>: يربط الوصلة بالبئر والتاريخ والمشغل.</li>
+</ul>
+<p>المسار: التونج يطبق ← الحساس يقيس ← الكابل ينقل ← وحدة الربط تجمع ← الحاسوب يرسم ← المشغل يقرر ← البرنامج يحفظ.</p>
+<div class="callout warn"><b>الجام لا يصلح الضعف</b><p>إذا كانت وحدة القدرة لا تبني الضغط الكافي، سيظهر المنحنى ضعيفًا. الجام يقيس الواقع؛ لا يجعله أفضل.</p></div><h2>9. حدود القبول والرفض</h2>
+<table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>القرار</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>العزم داخل النافذة واللفات منطقية</td>
+<td>قبول مع تسجيل</td>
+</tr>
+<tr>
+<td>العزم أقل من الحد</td>
+<td>رفض/إعادة ربط بعد الفحص</td>
+</tr>
+<tr>
+<td>العزم أعلى من الحد</td>
+<td>رفض وفحص الوصلة والأنبوب</td>
+</tr>
+<tr>
+<td>الخيط متقاطع/مضغوط</td>
+<td>رفض</td>
+</tr>
+<tr>
+<td>Galling أو قطع في الخيط</td>
+<td>رفض واستبدال/إصلاح معتمد</td>
+</tr>
+<tr>
+<td>الكتف لا يلامس</td>
+<td>رفض وفحص الخيط والمحاذاة</td>
+</tr>
+<tr>
+<td>المنحنى يرتفع مبكرًا</td>
+<td>توقف وفحص التلوث/المحاذاة</td>
+</tr>
+</tbody></table>
+<h2>10. التسلسل الصحيح للربط</h2>
+<ol>
+<li>تنظيف وفحص.</li>
+<li>شحم.</li>
+<li>إدخال يدوي/سريع ومحاذاة.</li>
+<li>تدوير حتى اشتباك الخيوط.</li>
+<li>عزم منخفض ثم مراقبة الكتف.</li>
+<li>الوصول إلى العزم المثالي.</li>
+<li>تسجيل وفحص بصري.</li>
+</ol>
+<h2>الخلاصة</h2>
+<ul>
+<li>الوصلة نظام: خيط + كتف + شحم + عزم + لفّات.</li>
+<li>العزم الصحيح ليس أعلى رقم، بل الرقم المعتمد.</li>
+<li>اللفات تحمي من قبول ربطة ناقصة.</li>
+<li>الجام يقيس ويوثّق، لكنه يعتمد على ضغط وتثبيت ومعايرة سليمة.</li>
+<li>أي شك في الخيط أو المنحنى = توقف وفحص.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>نظّف الخيط والكتف وافحصهما بصريًا قبل الشحم.</li><li>ضع الشحم المعتمد بالتوزيع الصحيح على الخيط والكتف.</li><li>أدخل الخيط يدويًا/بسرعة ثم راقب بداية ارتفاع العزم عند الكتف.</li><li>أكمل إلى العزم المثالي ضمن نافذة اللفات دون تجاوز الأقصى.</li><li>سجّل العزم واللفات والوقت، وارفض أي ربطة خارج النافذة.</li><li>افحص الخيط بعد الفك وسجّل أي Galling أو تلف.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>حالة الخيوط والكتف</td><td>كل وصلة</td><td>بلا قطع أو Galling أو تآكل نافذ</td></tr><tr><td>شحم الخيوط</td><td>كل وصلة</td><td>نوع معتمد وتوزيع كامل وبلا تلوث</td></tr><tr><td>حماية الخيط</td><td>عند فك الوصلة</td><td>تركيب Protector فورًا</td></tr><tr><td>مطابقة جدول العزم</td><td>كل قطعة/دفعة</td><td>القطر والوزن والدرجة والوصلة مطابقة</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>عزم منخفض مع لفّات زائدة</td><td>خيط متآكل أو شحم غير كافٍ أو وصلة غير مطابقة</td><td>أوقف الربط وافحص الخيط والوصلة</td></tr><tr><td>عزم مرتفع قبل ملامسة الكتف</td><td>خيط متقاطع أو تلوث أو محاذاة سيئة</td><td>فك الوصلة وافحص الخيط ونظّفه وأعد المحاذاة</td></tr><tr><td>تسريب بعد الربط</td><td>عدم وصول الكتف أو شحم تالف أو عزم غير كافٍ</td><td>لا تزد العزم عشوائيًا؛ افك وافحص الكتف والخيط</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j6">
+  <div class="pdf-module-head">
+    <div class="code">J6 · عمليات</div>
+    <h1>الإعداد والتشغيل: من وحدة القدرة إلى الوصلة</h1>
+    <p>قبل أول وصلة: ضغط صحيح، صفر صحيح، ونافذة عزم واضحة</p>
+    <div class="pdf-chips"><span>التشغيل</span><span>ساعة و30 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تنفيذ خطوات ما قبل العمل لوحدة القدرة والتونج والجام</li><li>ضبط ضغط التشغيل ونافذة العزم واللفات من الجدول المعتمد</li><li>شرح معايرة العزم ومعايرة اللفات وأثر الخطأ عليهما</li><li>تنفيذ وصلة اختبار وقراءة منحنى العزم مقابل اللفات</li><li>تسجيل الإعداد والوصلة والتسليم بشكل قابل للتتبع</li></ul>
+  </div>
+  <div class="pdf-body"><h1>الإعداد والتشغيل: من وحدة القدرة إلى الوصلة</h1>
+<p>أخطر لحظة في اليوم ليست أول وصلة، بل الدقائق التي تسبقها. إذا كان ضغط وحدة القدرة غير مضبوط، أو الصفر خاطئًا، أو النافذة غير مدخلة، فكل الوصلات التالية قد تكون «مقبولة» على الشاشة ومرفوضة في الحقيقة.</p>
+<div class="callout info"><b>قاعدة الإعداد</b><p>لا تبدأ أول وصلة حتى تطمئن إلى ثلاثة أشياء: ضغط وحدة القدرة، صفر الجام، ونافذة العزم واللفات. أي واحد منها مشكوك = توقف.</p></div><h2>1. لماذا نعاير؟</h2>
+<p>المعايرة تربط بين ما يقرأه الحساس وما هو موجود فعليًا. بدونها:</p>
+<ul>
+<li>قد تقرأ الشاشة عزمًا أعلى أو أقل من الحقيقي.</li>
+<li>قد تُقبل وصلة ناقصة أو تُرفض وصلة سليمة.</li>
+<li>قد تفقد القدرة على إثبات الجودة لاحقًا.</li>
+</ul>
+<div class="callout info"><b>المعايرة ليست تصحيحًا للعزم</b><p>لا تعدّل جدول العزم ليطابق قراءة حساس مشكوك فيه. صحّح الحساس أو استبدله، ثم أعد التحقق.</p></div><h2>2. ما قبل أول وصلة</h2>
+<table>
+<thead>
+<tr>
+<th>الخطوة</th>
+<th>السؤال</th>
+<th>الدليل</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>أمر العمل</td>
+<td>هل النوع/القطر/الوزن/الدرجة صحيحة؟</td>
+<td>ورقة العمل والمواصفة</td>
+</tr>
+<tr>
+<td>جدول العزم</td>
+<td>هل الحدود من مصدر معتمد؟</td>
+<td>جدول الشركة/المصنع</td>
+</tr>
+<tr>
+<td>وحدة القدرة</td>
+<td>هل الزيت والفلتر والخراطيم سليمة؟</td>
+<td>فحص بصري</td>
+</tr>
+<tr>
+<td>الضغط</td>
+<td>هل ضغط التشغيل مضبوط؟</td>
+<td>عداد الوحدة</td>
+</tr>
+<tr>
+<td>المعدة</td>
+<td>هل التونج والفكوك بالمقاس؟</td>
+<td>مطابقة مكتوبة</td>
+</tr>
+<tr>
+<td>الحساس</td>
+<td>هل الرقم والموديل صحيح؟</td>
+<td>شهادة/ملصق</td>
+</tr>
+<tr>
+<td>المعايرة</td>
+<td>هل سارية؟</td>
+<td>شهادة أو سجل داخلي</td>
+</tr>
+<tr>
+<td>الصفر</td>
+<td>هل القراءة صفر بلا حمل؟</td>
+<td>شاشة الجام</td>
+</tr>
+<tr>
+<td>اللفات</td>
+<td>هل العداد يزيد مع الدوران؟</td>
+<td>اختبار يدوي</td>
+</tr>
+<tr>
+<td>الاختبار</td>
+<td>هل وصلة تجريبية أعطت منحنى منطقيًا؟</td>
+<td>سجل الاختبار</td>
+</tr>
+</tbody></table>
+<h2>3. إعداد وحدة القدرة</h2>
+<ol>
+<li>افحص المستوى والفلتر والخراطيم قبل التشغيل.</li>
+<li>تأكد من فتح صمامات العزل وعدم وجود خط مغلق.</li>
+<li>شغّل المحرك على سرعة منخفضة.</li>
+<li>راقب الضغط والتصرف والحرارة حتى تستقر.</li>
+<li>اترك الزيت يسخن إلى نطاق التشغيل.</li>
+<li>اضبط ضغط التشغيل حسب جدول الشركة باستخدام عداد معاير.</li>
+<li>تأكد من عدم وجود تسريب أو صوت غير طبيعي.</li>
+<li>سجّل الضغط والتصرف والحرارة.</li>
+</ol>
+<div class="callout warn"><b>لا تضبط الضغط على وصلة حقيقية</b><p>استخدم وصلة اختبار أو إجراء الضبط المعتمد. الضبط أثناء ربط وصلة إنتاج قد يعرض الوصلة للخطر.</p></div><h2>4. إعداد التونج</h2>
+<ul>
+<li>طابق الفكوك والـDies مع قطر الأنبوب ووزنه.</li>
+<li>تأكد من سلامة البوابة والقفل.</li>
+<li>وصّل خراطيم الضغط والرجوع في المنافذ الصحيحة.</li>
+<li>تأكد من عدم شد الخراطيم أو التواءها.</li>
+<li>ثبّت التونج الاحتياطي في الاتجاه المعاكس.</li>
+<li>اختبر الدوران بلا حمل في الاتجاهين.</li>
+<li>تأكد من نظافة منفذ العزم وتركيب الحساس.</li>
+</ul>
+<h2>5. إعداد الجام</h2>
+<ol>
+<li>ثبّت الحساس والكابل ووحدة الربط.</li>
+<li>شغّل الجام وانتظر استقرار النظام.</li>
+<li>أدخل بيانات البئر والأنبوب والوصلة.</li>
+<li>أدخل نافذة العزم (Minimum/Optimum/Maximum) ونافذة اللفات.</li>
+<li>صفّر قناة العزم بلا حمل.</li>
+<li>اختبر اللفات بعدد لفات معلوم.</li>
+<li>نفّذ تحققًا بحمل معروف حسب إجراء الشركة.</li>
+<li>نفّذ وصلة تجريبية، ثم احفظ الإعداد.</li>
+</ol>
+<h2>6. الصفر (Zero)</h2>
+<p>الصفر يعني «لا حمل = لا عزم». إذا كان الصفر منحرفًا:</p>
+<ul>
+<li>كل القراءات تتحرك بنفس الانحراف.</li>
+<li>قد تظهر ربطة ناجحة وهي ناقصة.</li>
+<li>قد يرفض النظام وصلات سليمة.</li>
+</ul>
+<p>أعد الصفر في بداية كل بئر/وردية، وبعد أي تغيير في الحساس أو الكابل أو الوحدة.</p>
+<h2>7. التحقق بحمل معروف</h2>
+<p>هناك طرق مختلفة حسب الشركة والمصنع (أوزان معلومة، ذراع عزم، أو جهاز معايرة). المبدأ واحد:</p>
+<ul>
+<li>طبّق حملًا معروفًا.</li>
+<li>قارن القراءة بالقيمة المتوقعة.</li>
+<li>سجّل الفرق.</li>
+<li>إذا تجاوز الحد المسموح، أوقف واستبدل/أرسل للمعايرة.</li>
+</ul>
+<p>لا تعتمد على «القراءة تبدو معقولة». التحقق يحتاج رقمًا مرجعيًا.</p>
+<h2>8. معايرة اللفات</h2>
+<p>عداد اللفات يحتاج:</p>
+<ul>
+<li>تثبيتًا محكمًا على الجزء الدوّار.</li>
+<li>مسافة صحيحة عن سطح القياس.</li>
+<li>اختبارًا بعدد لفات معلوم.</li>
+<li>نظافة وعدم انزلاق.</li>
+</ul>
+<p>إذا كان العداد يقرأ نصف اللفات، فسوف يظهر المنحنى مضغوطًا أفقيًا، وقد تُرفض وصلة سليمة أو تُقبل أخرى بشكل خاطئ.</p>
+<h2>9. وصلة الاختبار</h2>
+<p>قبل الإنزال، نفّذ ربطة على قطعة مطابقة إن أمكن:</p>
+<ul>
+<li>راقب بداية ارتفاع العزم عند الكتف.</li>
+<li>تأكد من وصول العزم إلى النافذة.</li>
+<li>تأكد من عدد اللفات المنطقي.</li>
+<li>افحص الخيط بعد الفك إن كان الاختبار قابلًا للفك.</li>
+</ul>
+<div class="callout tip"><b>احفظ الإعداد</b><p>سجّل اسم المشغل، التاريخ، البئر، رقم الحساس، نتيجة الصفر، ضغط وحدة القدرة، ونتيجة الاختبار. هذا السجل يحميك ويحمي الشركة عند المراجعة.</p></div><h2>10. تسلسل الربط خطوة بخطوة</h2>
+<h3>الخطوة 1: التثبيت</h3>
+<ul>
+<li>أنزل الأنبوب ببطء حتى يدخل الخيط في الأنثى.</li>
+<li>تجنب ضرب الكتف بالأنبوب.</li>
+<li>ثبّت التونج الاحتياطي في الاتجاه الصحيح.</li>
+<li>تأكد من عدم وجود حمل جانبي.</li>
+</ul>
+<h3>الخطوة 2: التدوير السريع (Spin-In)</h3>
+<ul>
+<li>ابدأ بسرعة منخفضة حتى اشتباك عدة خيوط.</li>
+<li>لا تبدأ بالعزم الكامل قبل التأكد من دخول الخيط.</li>
+<li>راقب أي مقاومة غير طبيعية.</li>
+</ul>
+<h3>الخطوة 3: العزم المنخفض</h3>
+<ul>
+<li>انتقل إلى العزم المنخفض.</li>
+<li>راقب بداية ارتفاع المنحنى عند ملامسة الكتف.</li>
+<li>إذا ارتفع العزم قبل المتوقع، أوقف وافحص.</li>
+</ul>
+<h3>الخطوة 4: العزم النهائي</h3>
+<ul>
+<li>أكمل حتى العزم المثالي ضمن نافذة اللفات.</li>
+<li>لا تتجاوز الحد الأقصى.</li>
+<li>أوقف التونج وحرر الضغط بهدوء.</li>
+</ul>
+<h3>الخطوة 5: الفحص والتسجيل</h3>
+<ul>
+<li>افحص الوصلة بصريًا.</li>
+<li>سجّل العزم واللفات والوقت.</li>
+<li>تحقق من أن الوصلة ظهرت في سجل الجام.</li>
+<li>أنهِ التالي فقط بعد التأكد.</li>
+</ul>
+<h2>11. أخطاء شائعة</h2>
+<table>
+<thead>
+<tr>
+<th>الخطأ</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ضغط وحدة القدرة غير مضبوط</td>
+<td>عزم أقل/أعلى من المطلوب</td>
+</tr>
+<tr>
+<td>صفر بوجود حمل</td>
+<td>انحراف ثابت</td>
+</tr>
+<tr>
+<td>نافذة عزم من بئر سابق</td>
+<td>قبول/رفض خاطئ</td>
+</tr>
+<tr>
+<td>عدم اختبار اللفات</td>
+<td>منحنى مضغوط أو ممدود</td>
+</tr>
+<tr>
+<td>اختيار وصلة مشابهة</td>
+<td>عزم غير مناسب</td>
+</tr>
+<tr>
+<td>تجاهل شهادة المعايرة</td>
+<td>بيانات غير موثوقة</td>
+</tr>
+<tr>
+<td>عدم تسجيل ضغط الوحدة</td>
+<td>فقدان سياق القراءة</td>
+</tr>
+</tbody></table>
+<h2>الخلاصة</h2>
+<ul>
+<li>الإعداد الجيد يبدأ بضغط صحيح وجدول صحيح وينتهي بسجل موثق.</li>
+<li>الصفر واللفات والتحقق ثلاثة أعمدة لا تُختصر.</li>
+<li>وصلة الاختبار تكشف المشكلة قبل أول أنبوب حقيقي.</li>
+<li>لا تصلّح قراءة مشكوكًا فيها بتعديل الجدول أو زيادة الضغط.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>راجع أمر العمل وجدول العزم وطابق التونج والفكوك مع الأنبوب.</li><li>افحص وحدة القدرة: الزيت والفلتر والخراطيم والصمامات.</li><li>شغّل الوحدة وسخّن الزيت، ثم اضبط الضغط حسب الجدول.</li><li>صفّر قناة العزم بلا حمل، واختبر عداد اللفات بعدد لفات معلوم.</li><li>أدخل بيانات الوصلة ونافذة العزم واللفات، ثم نفّذ وصلة اختبار.</li><li>ابدأ الربط: تثبيت، تدوير سريع، كتف، عزم نهائي، ثم سجّل الوصلة.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>شهادة معايرة حساس العزم</td><td>حسب الشركة/المصنع</td><td>سارية ومطابقة لرقم الحساس</td></tr><tr><td>صفر القنوات</td><td>بداية كل بئر/وردية</td><td>صفر مستقر بلا انحراف</td></tr><tr><td>نافذة العزم واللفات</td><td>كل نوع وصلة</td><td>مطابقة للجدول المعتمد</td></tr><tr><td>ضغط وحدة القدرة</td><td>قبل أول وصلة</td><td>مضبوط ومسجل</td></tr><tr><td>حفظ بيانات الإعداد</td><td>قبل أول وصلة</td><td>المشغل والتاريخ والبئر والرقم مسجلة</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>قراءة عزم ثابتة لا تتغير</td><td>قناة معلقة أو حساس معطل أو وضع Hold</td><td>أعد تشغيل القناة وافحص الحساس</td></tr><tr><td>منحنى غير طبيعي في وصلة الاختبار</td><td>إعداد خاطئ للقطر/الوصلة أو تثبيت سيئ</td><td>راجع الإعداد والمقاس وأعد الوصلة التجريبية</td></tr><tr><td>اختلاف بين جامين على نفس الوصلة</td><td>أحدهما غير معاير أو حساس مختلف</td><td>أوقف العمل واعتمد الحساس المعاير فقط</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j7">
+  <div class="pdf-module-head">
+    <div class="code">J7 · عمليات</div>
+    <h1>الصيانة والفحص اليومي</h1>
+    <p>دقيقة فحص قبل العمل تمنع وردية كاملة من الأعطال</p>
+    <div class="pdf-chips"><span>الصيانة</span><span>ساعة و20 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تنفيذ فحص يومي منظم لوحدة القدرة والتونج والجام</li><li>التمييز بين الصيانة الوقائية والإصلاح بعد العطل</li><li>فحص الزيت والفلتر والمبرد والخراطيم والموصلات</li><li>توثيق الفحص والمعايرة وحالة الفكوك والكابلات</li><li>تحديد علامات التلف المبكر قبل أن تصبح عطلًا</li></ul>
+  </div>
+  <div class="pdf-body"><h1>الصيانة والفحص اليومي</h1>
+<p>الصيانة ليست حدثًا شهريًا؛ إنها عادة قصيرة قبل العمل وبعده. معظم أعطال وحدة القدرة والتونج تبدأ بإشارة صغيرة: مستوى زيت منخفض، خرطوم متشقق، فلتر مسدود، أو فكوك متآكلة.</p>
+<div class="callout info"><b>قاعدة 30 ثانية</b><p>قبل تشغيل أي طاقة، قف دقيقة واحدة وانظر. أغلب المشاكل تُرى قبل أن تُسمع.</p></div><h2>1. قبل التشغيل: فحص بصري</h2>
+<ul>
+<li>هل وحدة القدرة نظيفة وبلا تسريب؟</li>
+<li>هل مستوى الزيت بين العلامتين؟</li>
+<li>هل الفلتر ومؤشره سليمان؟</li>
+<li>هل المبرد نظيف والمراوح سليمة؟</li>
+<li>هل الخراطيم بلا تشقق أو انتفاخ؟</li>
+<li>هل الموصلات نظيفة ومثبتة؟</li>
+<li>هل الفكوك والـDies بمقاس صحيح وبلا كسر؟</li>
+<li>هل البوابة تغلق وتفتح بحرية؟</li>
+<li>هل كابل الجام بعيد عن الحرارة والحركة؟</li>
+<li>هل وحدة الجام مشحونة؟</li>
+</ul>
+<h2>2. الفحص اليومي لوحدة القدرة</h2>
+<table>
+<thead>
+<tr>
+<th>البند</th>
+<th>ماذا تفحص</th>
+<th>القبول</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>الزيت الهيدروليكي</td>
+<td>المستوى واللون والرائحة</td>
+<td>ضمن المستوى وبلا حرق/تلوث</td>
+</tr>
+<tr>
+<td>الفلتر</td>
+<td>انسداد/ضغط تفاضلي</td>
+<td>ضمن الحد</td>
+</tr>
+<tr>
+<td>المضخة</td>
+<td>صوت/حرارة/تسريب</td>
+<td>طبيعي</td>
+</tr>
+<tr>
+<td>الضغط</td>
+<td>قيمة التشغيل</td>
+<td>ضمن نطاق الشركة</td>
+</tr>
+<tr>
+<td>التصرف</td>
+<td>سرعة الاستجابة</td>
+<td>طبيعي</td>
+</tr>
+<tr>
+<td>المبرد</td>
+<td>نظافة/مروحة</td>
+<td>يعمل</td>
+</tr>
+<tr>
+<td>الخراطيم</td>
+<td>تشقق/احتكاك/انتفاخ</td>
+<td>سليمة</td>
+</tr>
+<tr>
+<td>خط التصريف</td>
+<td>انثناء/انسداد</td>
+<td>سليم</td>
+</tr>
+<tr>
+<td>العدادات</td>
+<td>قراءة/عودة للصفر</td>
+<td>تعمل</td>
+</tr>
+</tbody></table>
+<h2>3. العناية بالزيت</h2>
+<ul>
+<li>تحقق من المستوى باردًا حسب التعليمات.</li>
+<li>لا تخلط زيوتًا مختلفة دون مراجعة.</li>
+<li>استبدل الفلتر حسب الجدول أو عند الانسداد.</li>
+<li>افحص الزيت بحثًا عن رغوة أو ماء أو لون داكن.</li>
+<li>خذ عينة دورية للتحليل إن كانت الشركة تطلب ذلك.</li>
+<li>لا تملأ من حاوية ملوثة.</li>
+<li>نظّف فتحة التعبئة والتنفس قبل الفتح.</li>
+</ul>
+<div class="callout warn"><b>الزيت النظيف ليس رفاهية</b><p>معظم تلف المضخات والصمامات يبدأ بتلوث. فلتر متجاوز (Bypass) يعني أن الشوائب تمر إلى المعدة.</p></div><h2>4. الفلتر والمبرد</h2>
+<ul>
+<li>غيّر الفلتر عند مؤشر الانسداد أو حسب الجدول.</li>
+<li>لا تغيّر الفلتر والزيت ساخنين دون احتياطات الحرق.</li>
+<li>نظّف زعانف المبرد بالهواء أو الماء المناسب.</li>
+<li>تأكد من دوران المراوح وعدم وجود أعشاب أو أتربة.</li>
+<li>افحص حرارة الزيت أثناء الحمل، لا بعده فقط.</li>
+</ul>
+<h2>5. الخراطيم والموصلات</h2>
+<ul>
+<li>افحص الجلد الخارجي: تشقق، انتفاخ، بقع حرارة.</li>
+<li>افحص المشابك والوصلات: ارتخاء أو تسريب.</li>
+<li>تجنب الانثناء الحاد أو الاحتكاك بالهيكل.</li>
+<li>استبدل الخرطوم التالف، لا تعالجه بشريط.</li>
+<li>تأكد من تصنيف الضغط المناسب للخرطوم.</li>
+<li>استخدم غطاءً نظيفًا للوصلات السريعة.</li>
+</ul>
+<div class="callout warn"><b>الحقن الهيدروليكي</b><p>تسريب صغير تحت ضغط عالٍ قد يحقن الزيت في الجلد. لا تبحث عن التسريب بيدك؛ استخدم قطعة ورق/كرتون أو مرآة.</p></div><h2>6. التونج والفكوك</h2>
+<ul>
+<li>تآكل الأسنان يقلل الإمساك ويزيد الانزلاق.</li>
+<li>المقاس الخاطئ يتلف الأنبوب.</li>
+<li>الشحم على سطح الإمساك قد يسبب انزلاقًا.</li>
+<li>أي كسر في الفك = استبدال فوري.</li>
+<li>افحص البوابة والقفل وحركة المحرك.</li>
+<li>تأكد من نظافة منفذ العزم وسلامة سنّ الاتصال.</li>
+</ul>
+<h2>7. الحساسات والكابلات</h2>
+<p>حساس العزم جهاز دقيق:</p>
+<ul>
+<li>لا تسقطه ولا تضربه.</li>
+<li>لا تشد الكابل من الموصل.</li>
+<li>نظّف المنفذ قبل التركيب.</li>
+<li>تجنب الماء والغبار على الموصل.</li>
+<li>استخدم الحماية عند عدم الاستخدام.</li>
+<li>أعد المعايرة بعد أي صدمة أو استبدال.</li>
+</ul>
+<h2>8. جدول الصيانة المقترح</h2>
+<table>
+<thead>
+<tr>
+<th>التكرار</th>
+<th>العمل</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>كل وردية</td>
+<td>فحص بصري، ضغط، تسريب، فكوك، بوابة، خراطيم</td>
+</tr>
+<tr>
+<td>يوميًا</td>
+<td>زيت/فلتر، مبرد، كابلات، بطارية، تنظيف</td>
+</tr>
+<tr>
+<td>أسبوعيًا</td>
+<td>فحص مفصل للخراطيم والموصلات وخط التصريف</td>
+</tr>
+<tr>
+<td>شهريًا/حسب الشركة</td>
+<td>معايرة، فحص هيكلي، اختبار أمان، عينة زيت</td>
+</tr>
+<tr>
+<td>بعد أي إصلاح</td>
+<td>معايرة + وصلة اختبار</td>
+</tr>
+</tbody></table>
+<h2>9. التخزين</h2>
+<ul>
+<li>نظّف المعدة قبل التخزين.</li>
+<li>أعد حماية الخيوط والحساسات.</li>
+<li>لف الكابلات والخراطيم بشكل واسع بلا عقد.</li>
+<li>خزّن في مكان جاف وبعيد عن الحرارة.</li>
+<li>لا تضع أشياء ثقيلة على وحدة الجام.</li>
+<li>أغلق الوصلات السريعة بأغطية نظيفة.</li>
+</ul>
+<h2>10. السجلات</h2>
+<p>سجّل:</p>
+<ul>
+<li>تاريخ الفحص واسم الفاحص.</li>
+<li>القطع المستبدلة وأرقامها.</li>
+<li>نتائج المعايرة وضغط التشغيل.</li>
+<li>الأعطال المتكررة.</li>
+<li>الملاحظات التي تحتاج متابعة.</li>
+</ul>
+<div class="callout tip"><b>السجل يمنع التكرار</b><p>عطل تكرر ثلاث مرات ليس «سوء حظ»؛ إنه إشارة إلى سبب جذري لم يُعالج.</p></div><h2>الخلاصة</h2>
+<ul>
+<li>الفحص القصير قبل العمل يمنع أعطالًا طويلة.</li>
+<li>الزيت والفلتر والمبرد والخراطيم هي نقاط التركيز في وحدة القدرة.</li>
+<li>الفكوك والحساسات هي نقاط التركيز في التونج والجام.</li>
+<li>السجل جزء من الصيانة، وليس ورقة بيروقراطية.</li>
+<li>أي إصلاح يعيدك إلى المعايرة والاختبار.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>ابدأ بفحص بصري كامل قبل توصيل أي طاقة.</li><li>افحص مستوى الزيت والفلتر والمبرد والخراطيم والمشابك.</li><li>افحص الفكوك والبوابة والقفل وعداد اللفات.</li><li>شغّل الوحدة بلا حمل وراقب الضغط والحرارة والأصوات.</li><li>نفّذ اختبار إشارة الجام قبل رفع المعدات إلى الأرضية.</li><li>سجّل نتائج الفحص وأي ملاحظة في تقرير الوردية.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>زيت الهيدروليك والفلتر</td><td>يوميًا</td><td>ضمن المستوى وبلا تلوث/تسريب</td></tr><tr><td>المبرد والمراوح</td><td>كل وردية</td><td>نظيف ويعمل</td></tr><tr><td>الفكوك والبوابة</td><td>كل وردية</td><td>بلا كسر أو تآكل زائد وتغلق بإحكام</td></tr><tr><td>الخراطيم والموصلات</td><td>كل وردية</td><td>بلا تشقق أو انتفاخ أو احتكاك</td></tr><tr><td>الحساسات والكابلات</td><td>قبل كل بئر</td><td>مثبتة وسليمة والقراءة مستقرة</td></tr><tr><td>المعايرة والسجلات</td><td>حسب الجدول</td><td>سارية وموقعة ومحفوظة</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>حرارة زيت مرتفعة</td><td>زيت ناقص أو فلتر مسدود أو حمل زائد</td><td>أوقف الحمل وافحص المستوى والفلتر والتبريد</td></tr><tr><td>قراءة عزم تتغير بلا حمل</td><td>كابل مرتخٍ أو موصل رطب أو حساس تالف</td><td>افصل الطاقة وافحص الكابل والموصل ثم أعد المعايرة</td></tr><tr><td>تسريب خفيف في خرطوم</td><td>تشقق أو مشبك مفكوك</td><td>أوقف الضغط واستبدل/أعد ربط الخرطوم</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j8">
+  <div class="pdf-module-head">
+    <div class="code">J8 · عمليات</div>
+    <h1>الأعطال والإصلاح</h1>
+    <p>من ضغط ضعيف إلى قراءة خاطئة: تشخيص منظم لوحدة القدرة والتونج</p>
+    <div class="pdf-chips"><span>الأعطال والإصلاح</span><span>ساعة و30 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تشخيص أعطال وحدة القدرة: لا ضغط، ضغط منخفض، حرارة، تسريب، صوت</li><li>تشخيص أعطال التونج الهيدروليكية والميكانيكية الشائعة</li><li>تشخيص أعطال العزم واللفات والاتصال في نظام الجام</li><li>التمييز بين ما يُصلح ميدانيًا وما يحتاج ورشة أو استبدالًا</li><li>تطبيق تحليل السبب الجذري ومنع التكرار</li></ul>
+  </div>
+  <div class="pdf-body"><h1>الأعطال والإصلاح</h1>
+<p>العطل ليس لغزًا؛ إنه مسار انقطع في مكان ما: من الخزان إلى المضخة، إلى الصمامات، إلى الخراطيم، إلى التونج، إلى الحساس، إلى الشاشة. مهمتك أن تبدأ من الأبسط وتثبت أين انقطع، لا أن تستبدل القطع عشوائيًا.</p>
+<div class="callout warn"><b>قبل أي فحص</b><p>أوقف العمل، اعزل الطاقة، حرّر الضغط المتبقي (بما فيه المركم)، وتأكد من عدم وجود طاقة قبل لمس أي خرطوم أو حساس.</p></div><h2>1. قاعدة التشخيص</h2>
+<ol>
+<li><strong>أوقف</strong> العمل.</li>
+<li><strong>اعزل</strong> الطاقة (هيدروليك/كهرباء).</li>
+<li><strong>حدد</strong> العَرَض بدقة: لا ضغط، ضغط منخفض، بطء، حرارة، تسريب، صوت، أو قراءة خاطئة.</li>
+<li><strong>افحص</strong> الأبسط أولًا: الزيت، الفلتر، الكابل، الموصل، التثبيت، مصدر الطاقة.</li>
+<li><strong>اعزل</strong> المشكلة: قس الضغط عند الوحدة وعند التونج، أو استخدم وصلة اختبار/حساس بديل.</li>
+<li><strong>أصلح/استبدل</strong> وفق الإجراء.</li>
+<li><strong>أعد المعايرة</strong> واختبر.</li>
+<li><strong>سجّل</strong> السبب والإجراء.</li>
+</ol>
+<h2>2. أعطال وحدة القدرة</h2>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>الأسباب المحتملة</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>لا ضغط ولا حركة</td>
+<td>مضخة متوقفة، صمام مغلق، مستوى زيت منخفض</td>
+<td>افحص المحرك والمضخة والصمامات والمستوى</td>
+</tr>
+<tr>
+<td>ضغط منخفض</td>
+<td>تسريب داخلي، صمام أمان، فلتر مسدود، كافيتيشن</td>
+<td>افحص التسريبات والصمام والفلتر والسحب</td>
+</tr>
+<tr>
+<td>ضغط مرتفع دائمًا</td>
+<td>صمام أمان مضبوط عاليًا أو خط مغلق</td>
+<td>أوقف وافحص الضبط والمسار</td>
+</tr>
+<tr>
+<td>بطء مع ضغط سليم</td>
+<td>تصرف منخفض، صمام تحكم، خرطوم ضيق</td>
+<td>افحص التصرف والصمام والمقاس</td>
+</tr>
+<tr>
+<td>حرارة زائدة</td>
+<td>مبرد متسخ، فلتر مسدود، حمل زائد، زيت ناقص</td>
+<td>أوقف الحمل وافحص التبريد والفلتر والمستوى</td>
+</tr>
+<tr>
+<td>صوت/طقطقة</td>
+<td>كافيتيشن، هواء، مضخة متآكلة</td>
+<td>افحص السحب والمستوى والمصفي</td>
+</tr>
+<tr>
+<td>رغوة زيت</td>
+<td>تهوية، مستوى منخفض، رجوع خاطئ</td>
+<td>أصلح مصدر الهواء واضبط المستوى</td>
+</tr>
+<tr>
+<td>تسريب</td>
+<td>خرطوم/مشبك/سيل تالف</td>
+<td>اعزل الضغط واستبدل الجزء التالف</td>
+</tr>
+</tbody></table>
+<h2>3. أعطال التونج</h2>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>السبب</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>لا يدور</td>
+<td>ضغط منخفض/صمام/محرك</td>
+<td>افحص الضغط عند التونج والمسارات</td>
+</tr>
+<tr>
+<td>يدور بلا عزم</td>
+<td>تسريب داخلي/ضغط منخفض/فكوك</td>
+<td>افحص الهيدروليك والفكوك</td>
+</tr>
+<tr>
+<td>ينزلق على الأنبوب</td>
+<td>فكوك تالفة/مقاس خاطئ/شحم</td>
+<td>استبدل/نظّف/طابق المقاس</td>
+</tr>
+<tr>
+<td>حرارة زائدة</td>
+<td>ضغط رجوع مرتفع/تصريف مسدود/حمل</td>
+<td>افحص خط الرجوع والتصريف</td>
+</tr>
+<tr>
+<td>صوت غير طبيعي</td>
+<td>صامولة/محمل/محاذاة/تروس</td>
+<td>أوقف واستدعِ الصيانة</td>
+</tr>
+<tr>
+<td>تسريب خرطوم</td>
+<td>تشقق/مشبك</td>
+<td>اعزل الضغط واستبدل</td>
+</tr>
+<tr>
+<td>اتجاه معاكس</td>
+<td>صمام اتجاه/توصيل خراطيم</td>
+<td>افحص التوصيل والصمام</td>
+</tr>
+</tbody></table>
+<h2>4. أعطال الجام</h2>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>الأسباب المحتملة</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>لا عزم ولا لفات</td>
+<td>وحدة مطفأة/كابل رئيسي/طاقة</td>
+<td>افحص المصدر والكابل الرئيسي</td>
+</tr>
+<tr>
+<td>عزم موجود واللفات صفر</td>
+<td>Encoder/كابله/تثبيته</td>
+<td>أعد التثبيت والاختبار</td>
+</tr>
+<tr>
+<td>قراءة ثابتة لا تتغير</td>
+<td>قناة معلقة/Hold/حساس معطل</td>
+<td>أعد تشغيل القناة وافحص الحساس</td>
+</tr>
+<tr>
+<td>قراءة متذبذبة</td>
+<td>كابل مرتخٍ/موصل رطب/اهتزاز</td>
+<td>ثبّت ونظّف وجفّف</td>
+</tr>
+<tr>
+<td>قراءة أعلى دائمًا</td>
+<td>صفر خاطئ/معايرة منتهية</td>
+<td>أعد الصفر والمعايرة</td>
+</tr>
+<tr>
+<td>قراءة أقل دائمًا</td>
+<td>تسريب/حساس ضعيف/إعداد خاطئ</td>
+<td>افحص الضغط والحساس والإعداد</td>
+</tr>
+<tr>
+<td>منحنى غير منطقي</td>
+<td>إعداد وصلة خاطئ/كابل/Encoder</td>
+<td>راجع الإعداد ثم الحساس</td>
+</tr>
+<tr>
+<td>لا اتصال بالحاسوب</td>
+<td>كابل/منفذ/إعداد اتصال</td>
+<td>افحص الكابل والمنفذ والإعداد</td>
+</tr>
+</tbody></table>
+<h2>5. عزل المشكلة: وحدة القدرة أم التونج؟</h2>
+<p>هذا هو أهم سؤال تشخيصي:</p>
+<ol>
+<li><strong>قس الضغط عند وحدة القدرة.</strong> إذا كان منخفضًا، فالمشكلة في الوحدة (مضخة/صمام/زيت/فلتر).</li>
+<li><strong>قس الضغط عند التونج.</strong> إذا كان مرتفعًا عند الوحدة ومنخفضًا عند التونج، فالمشكلة في المسار (خرطوم/وصلة/فلتر/انثناء).</li>
+<li><strong>إذا كان الضغط سليمًا عند التونج والتونج بطيء</strong>، فالمشكلة في التصرف أو صمام التحكم أو المحرك.</li>
+<li><strong>إذا كان الضغط سليمًا والتونج لا يعطي عزمًا</strong>، فافحص الفكوك والانزلاق والتسريب الداخلي.</li>
+<li><strong>إذا كان كل شيء سليمًا والقراءة خاطئة</strong>، فالمشكلة في الجام (حساس/كابل/معايرة).</li>
+</ol>
+<div class="callout tip"><b>لا تستبدل قبل أن تقيس</b><p>استبدال المضخة أو الحساس بلا قياس يضيع الوقت والمال. القياس يحدد الجزء المسؤول.</p></div><h2>6. إصلاح ميداني أم ورشة؟</h2>
+<table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>القرار</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>كابل/موصل مرتخٍ</td>
+<td>إصلاح ميداني</td>
+</tr>
+<tr>
+<td>بطارية/شحن</td>
+<td>استبدال</td>
+</tr>
+<tr>
+<td>فكوك تالفة</td>
+<td>استبدال</td>
+</tr>
+<tr>
+<td>خرطوم متشقق</td>
+<td>استبدال</td>
+</tr>
+<tr>
+<td>فلتر مسدود</td>
+<td>استبدال</td>
+</tr>
+<tr>
+<td>حساس متضرر/معايرة فاشلة</td>
+<td>ورشة/استبدال</td>
+</tr>
+<tr>
+<td>تسريب داخلي في المضخة/المحرك</td>
+<td>ورشة</td>
+</tr>
+<tr>
+<td>صمام أمان غير مستقر</td>
+<td>ورشة/ضبط معتمد</td>
+</tr>
+</tbody></table>
+<h2>7. تحليل السبب الجذري</h2>
+<p>اسأل «لماذا» أكثر من مرة:</p>
+<ul>
+<li>لماذا توقف التونج؟ لأن الضغط انخفض.</li>
+<li>لماذا انخفض الضغط؟ لأن الفلتر مسدود.</li>
+<li>لماذا انسد الفلتر؟ لأن الزيت ملوث.</li>
+<li>لماذا تلوث الزيت؟ لأن فتحة التعبئة تُركت مفتوحة.</li>
+<li>الإجراء: أغلق فتحة التعبئة وأضفها إلى قائمة الفحص.</li>
+</ul>
+<h2>8. بعد الإصلاح</h2>
+<ul>
+<li>أعد المعايرة.</li>
+<li>نفّذ وصلة اختبار.</li>
+<li>سجّل القطعة/الرقم.</li>
+<li>راقب أول 3 وصلات.</li>
+<li>بلّغ المشرف قبل العودة الكاملة.</li>
+<li>حدّث قائمة الفحص إذا كان العطل قابلًا للتكرار.</li>
+</ul>
+<h2>الخلاصة</h2>
+<ul>
+<li>التشخيص المنظم أسرع من التخمين.</li>
+<li>ابدأ من الزيت والفلتر والكابل والتثبيت قبل المضخة والحساس.</li>
+<li>قس الضغط في أكثر من نقطة قبل الحكم.</li>
+<li>لا إصلاح بلا معايرة واختبار.</li>
+<li>كل عطل متكرر يحتاج سببًا جذريًا.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>أوقف العمل واعزل الطاقة قبل أي فحص أو فك.</li><li>حدد العَرَض بدقة: لا ضغط، ضغط منخفض، بطء، حرارة، تسريب، أو قراءة خاطئة.</li><li>افحص أولًا الأبسط: الزيت، الفلتر، الكابل، الموصل، التثبيت، ثم المضخة/الحساس.</li><li>قارن الضغط عند وحدة القدرة وعند التونج لعزل المشكلة.</li><li>أصلح أو استبدل، ثم أعد المعايرة والتحقق وسجّل الإجراء.</li><li>حلّل السبب الجذري وحدّث قائمة الفحص لمنع التكرار.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>المعايرة بعد أي إصلاح</td><td>إلزامي</td><td>نتيجة التحقق ضمن الحد</td></tr><tr><td>سجل العطل</td><td>كل عطل</td><td>العَرَض والسبب والإجراء والوقت</td></tr><tr><td>قطع الغيار</td><td>بعد الاستبدال</td><td>مطابقة للرقم والمواصفة</td></tr><tr><td>اختبار ما بعد الإصلاح</td><td>قبل العودة للعمل</td><td>وصلة تجريبية ناجحة</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>لا ضغط ولا حركة</td><td>مضخة متوقفة أو صمام مغلق أو مستوى زيت منخفض</td><td>افحص المحرك والمضخة والصمامات والمستوى</td></tr><tr><td>ضغط سليم والتونج بطيء</td><td>تصرف منخفض أو صمام تحكم أو hose ضيق</td><td>افحص التصرف والصمام ومقاس الخرطوم</td></tr><tr><td>عزم موجود واللفات صفر</td><td>Encoder أو كابله أو تثبيته</td><td>افحص الـEncoder والكابل وأعد التثبيت</td></tr><tr><td>قراءة عزم أعلى من المرجع دائمًا</td><td>صفر خاطئ أو معايرة منتهية أو حساس مختلف</td><td>أعد الصفر والمعايرة وتحقق بحمل معروف</td></tr></tbody></table></section></div>
+</section><section class="pdf-module" id="j9">
+  <div class="pdf-module-head">
+    <div class="code">J9 · عمليات</div>
+    <h1>السلامة والجودة والتحكم في البئر</h1>
+    <p>العمل بلا إصابة، وبيانات تصمد أمام أي مراجعة</p>
+    <div class="pdf-chips"><span>الأعطال والإصلاح</span><span>ساعة و25 دقيقة</span><span>5 أسئلة · النجاح 80%</span></div>
+  </div>
+  <div class="pdf-obj">
+    <h2>أهداف الوحدة</h2>
+    <ul><li>تحديد مخاطر وحدة القدرة والتونج: الحقن الهيدروليكي، الضغط المخزون، السحق، الأجسام الساقطة</li><li>تطبيق قواعد العزل وإطلاق الضغط قبل الصيانة</li><li>التعرف على علامات H2S وKick والتصرف الأولي</li><li>ضمان جودة البيانات والتوثيق وتتبع كل وصلة</li><li>تسليم الموقع والبيانات بشكل واضح للمشرف</li></ul>
+  </div>
+  <div class="pdf-body"><h1>السلامة والجودة والتحكم في البئر</h1>
+<p>لا يوجد عمل جيد بلا سلامة. ولا توجد سلامة بلا بيانات صحيحة. هذه الوحدة تربط بين الاثنين: كيف تعود إلى البيت، وكيف تعود الوصلة موثقة.</p>
+<div class="callout warn"><b>قاعدة اليدين</b><p>لا تضع يدك بين الأنبوب والتونج أو داخل البوابة أثناء وجود طاقة. أوقف، اعزل، ثم اعمل.</p></div><h2>1. مخاطر وحدة القدرة والتونج</h2>
+<table>
+<thead>
+<tr>
+<th>الخطر</th>
+<th>كيف يحدث</th>
+<th>الوقاية</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>الحقن الهيدروليكي</td>
+<td>تسريب تحت ضغط عالٍ</td>
+<td>لا تبحث بيدك؛ استخدم ورق/كرتون/مرآة</td>
+</tr>
+<tr>
+<td>الضغط المخزون</td>
+<td>مركم أو خرطوم تحت ضغط</td>
+<td>حرّر الضغط وتأكد قبل الفك</td>
+</tr>
+<tr>
+<td>السحق (Crush)</td>
+<td>يد بين الفكوك أو البوابة</td>
+<td>منطقة يد ممنوعة وإيقاف قبل اللمس</td>
+</tr>
+<tr>
+<td>الحركة المفاجئة</td>
+<td>دوران/تحرير ضغط</td>
+<td>لا تقف في مسار الحركة</td>
+</tr>
+<tr>
+<td>خرطوم منفصل</td>
+<td>وصلة غير مثبتة/تحت ضغط</td>
+<td>whip checks ووصلات صحيحة</td>
+</tr>
+<tr>
+<td>الأجسام الساقطة</td>
+<td>أدوات على الأرضية</td>
+<td>تثبيت/حواجز/خوذة</td>
+</tr>
+<tr>
+<td>الحروق</td>
+<td>زيت ساخن/معدة ساخنة</td>
+<td>قفازات مناسبة وانتظار التبريد</td>
+</tr>
+<tr>
+<td>الضوضاء</td>
+<td>مضخة/تونج</td>
+<td>واقي سمع</td>
+</tr>
+<tr>
+<td>الانزلاق</td>
+<td>زيت/شحم على الأرض</td>
+<td>تنظيف فوري</td>
+</tr>
+</tbody></table>
+<h2>2. منطقة الخطر</h2>
+<ul>
+<li>حددها قبل بدء العمل.</li>
+<li>ضع حواجز واضحة.</li>
+<li>لا يسمح بالدخول لغير المصرح لهم.</li>
+<li>لا تقف تحت الحمل المعلق.</li>
+<li>لا تعبر بين التونج والأنبوب.</li>
+<li>لا تقف خلف خرطوم ضغط أثناء الضبط.</li>
+</ul>
+<h2>3. عزل الطاقة (LOTO)</h2>
+<p>قبل الصيانة:</p>
+<ol>
+<li>أوقف المعدة.</li>
+<li>اعزل مصدر الضغط/الكهرباء.</li>
+<li>حرر الضغط المتبقي، بما فيه المركم.</li>
+<li>ثبّت العزل/القفل حسب الإجراء.</li>
+<li>تأكد من عدم وجود طاقة قبل اللمس.</li>
+<li>افحص التسريب بورق/كرتون، لا باليد.</li>
+</ol>
+<div class="callout warn"><b>الضغط لا يزول بالإيقاف</b><p>إيقاف المضخة لا يعني أن الخراطيم أو المركم بلا ضغط. حرّر الضغط وتأكد بالعداد قبل أي فك.</p></div><h2>4. H2S</h2>
+<p>H2S غاز سام عديم اللون. الرائحة ليست مقياسًا آمنًا؛ التركيزات العالية تفقد حاسة الشم.</p>
+<table>
+<thead>
+<tr>
+<th>التركيز (ppm)</th>
+<th>التأثير التقريبي</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10</td>
+<td>حد تعرض لثماني ساعات</td>
+</tr>
+<tr>
+<td>20</td>
+<td>سقف تعرض</td>
+</tr>
+<tr>
+<td>100</td>
+<td>فقدان الشم خلال دقائق، صداع وحرقة</td>
+</tr>
+<tr>
+<td>500</td>
+<td>فقدان التوازن والتفكير</td>
+</tr>
+<tr>
+<td>700+</td>
+<td>فقدان وعي/توقف تنفس</td>
+</tr>
+</tbody></table>
+<p><strong>الاستجابة</strong>: اخرج، أطلق الإنذار، ارتدِ SCBA، لا تنقذ بدون جهاز تنفس، اطلب المساعدة الطبية.</p>
+<h2>5. علامات Kick</h2>
+<ul>
+<li>تدفق من البئر والمضخة متوقفة.</li>
+<li>زيادة حجم حوض الطين.</li>
+<li>تغير ضغط المواسير/المبطنة.</li>
+<li>زيادة سرعة التدفق.</li>
+</ul>
+<p>التصرف: توقف، أبلغ، اتبع برنامج التحكم في البئر. لا تفتح/تغلق صمامات عشوائيًا.</p>
+<h2>6. الضغط الهيدروستاتيكي</h2>
+<p>المعادلة التقريبية بالبار:</p>
+<div class="formula">P (bar) = SG × TVD (m) × 0.0981</div><p>هذه معرفة عامة تساعدك على فهم التعليمات، لكن القرار يبقى لبرنامج التحكم المعتمد والمشرف.</p>
+<h2>7. جودة البيانات</h2>
+<p>البيانات ليست «للمكتب»:</p>
+<ul>
+<li>تُثبت أن كل وصلة أُحكمت بالعزم الصحيح.</li>
+<li>تساعد في التحقيق عند تسريب/فشل.</li>
+<li>تحمي المشغل والشركة.</li>
+<li>تُستخدم في تحسين العمليات.</li>
+</ul>
+<h3>قواعد الجودة</h3>
+<ol>
+<li>لا تحذف قراءة غير مريحة.</li>
+<li>لا تخمّن قيمة مفقودة.</li>
+<li>طابق رقم الوصلة/الأنبوب.</li>
+<li>احفظ نسخة احتياطية.</li>
+<li>اكتب ملاحظة عند أي استثناء.</li>
+<li>سجّل ضغط وحدة القدرة مع بيانات الوصلة عند الحاجة.</li>
+</ol>
+<div class="callout tip"><b>اختبار الضمير</b><p>إذا سُئلت بعد سنة: «أثبت أن الوصلة رقم 120 أُحكمت»، هل تستطيع؟ إذا كان الجواب لا، فالبيانات ناقصة.</p></div><h2>8. التسليم</h2>
+<ul>
+<li>تقرير وصلات كامل.</li>
+<li>ملاحظات الوصلات المرفوضة.</li>
+<li>أرقام القطع المستبدلة.</li>
+<li>بيانات الجام محفوظة.</li>
+<li>قراءات الضغط والحرارة إن كانت مطلوبة.</li>
+<li>أي مخاطر متبقية.</li>
+</ul>
+<h2>الخلاصة</h2>
+<ul>
+<li>السلامة قبل السرعة.</li>
+<li>الضغط المخزون والحقن الهيدروليكي خطران صامتان.</li>
+<li>H2S وKick لا يُعامَلان بالتخمين.</li>
+<li>البيانات الصحيحة جزء من السلامة.</li>
+<li>التسليم الجيد يبدأ من أول وصلة.</li>
+</ul>
+</div>
+  <div class="pdf-practice"><h2>التطبيق الميداني</h2><section class="pdf-pcard"><h3>التشغيل خطوة بخطوة</h3><ol><li>أعد اجتماع سلامة قصيرًا قبل العمل وحدد منطقة الخطر.</li><li>تأكد من إيقاف التونج وعزل ضغط وحدة القدرة قبل لمس الفكوك أو الحساسات.</li><li>لا تقف بين التونج والأنبوب أو تحت الحمل المعلق.</li><li>راقب علامات H2S والـKick وأبلغ فورًا عند أي شك.</li><li>سجّل كل وصلة ولا تحذف قراءة غير مريحة؛ اشرحها في التقرير.</li><li>سلّم البيانات والتقرير للمشرف مع أي ملاحظات أو وصلات مرفوضة.</li></ol></section><section class="pdf-pcard"><h3>الصيانة الدورية</h3><table><thead><tr><th>البند</th><th>التكرار</th><th>القبول</th></tr></thead><tbody><tr><td>منطقة العزل والحواجز</td><td>قبل كل عملية</td><td>واضحة وبلا أشخاص غير مصرح لهم</td></tr><tr><td>كاشف H2S</td><td>قبل الدخول</td><td>مشحون ومختبر وضمن الصلاحية</td></tr><tr><td>ملفات البيانات</td><td>نهاية الوردية</td><td>محفوظة ونسخة احتياطية</td></tr><tr><td>أدوات السلامة</td><td>أسبوعيًا</td><td>طفاية/إسعافات/SCBA ضمن الفحص</td></tr></tbody></table></section><section class="pdf-pcard"><h3>أعطال شائعة</h3><table><thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء</th></tr></thead><tbody><tr><td>شخص داخل منطقة الخطر</td><td>حواجز غير واضحة أو تعجيل العمل</td><td>أوقف العمل وأخرجه بلطف وثبّت الحواجز</td></tr><tr><td>إنذار H2S</td><td>تسرب غاز أو عينة غير طبيعية</td><td>اخرج، أطلق الإنذار، ارتدِ SCBA، ولا تنقذ بدون جهاز</td></tr><tr><td>بيانات ناقصة في التقرير</td><td>ضغط وقت أو خطأ إدخال</td><td>أكمل من سجل الوحدة ولا تخمّن القراءات</td></tr></tbody></table></section></div>
+</section>
+
+  <section class="pdf-appendix" id="quiz-bank">
+    <h1>ملحق — بنك الأسئلة والإجابات</h1>
+    <p>45 سؤالًا تغطي الوحدات التسع. الإجابة الصحيحة معلَّمة بعلامة ✓، ويليها شرح مختصر. استخدمها للمراجعة بعد قراءة الوحدة، ثم جرّب الاختبار النهائي على الموقع.</p>
+    <div class="pdf-quiz-block">
+  <h2>J1 — مدخل البور يونت والتونج</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">ما الدور الأساسي لوحدة القدرة (Power Unit) في منظومة التونج؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">توليد الضغط والتصرف اللازمين لتشغيل التونج <span class="tick">✓</span></li><li>قياس عزم الربط وتسجيله</li><li>منع دوران العمود بالاتجاه المعاكس</li><li>تسجيل عدد اللفات على الشاشة</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> توليد الضغط والتصرف اللازمين لتشغيل التونج. وحدة القدرة تضم المحرك والمضخة والخزان والصمامات، وتنتج الزيت المضغوط (ضغط وتصرف) الذي يشغّل المحرك الهيدروليكي في التونج.</p>
+    </li><li>
+      <p class="pq">ماذا يعني اختصار JAM؟</p>
+      <ol class="pdf-options" type="a">
+        <li>Joint Assembly Machine</li><li>Jacking And Moving</li><li class="correct">Joint Analyzed Make-Up <span class="tick">✓</span></li><li>Joint Alignment Monitor</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> Joint Analyzed Make-Up. JAM = Joint Analyzed Make-Up، نظام مراقبة وتحليل ربطة الوصلة: يقيس العزم واللفات والزمن ويرسم المنحنى ويحفظ السجل.</p>
+    </li><li>
+      <p class="pq">ما وظيفة التونج الاحتياطي (Backup Tong)؟</p>
+      <ol class="pdf-options" type="a">
+        <li>تسجيل عدد اللفات</li><li class="correct">منع دوران العمود في الاتجاه المعاكس <span class="tick">✓</span></li><li>ضبط ضغط المضخة</li><li>قياس درجة حرارة الزيت</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> منع دوران العمود في الاتجاه المعاكس. التونج الاحتياطي يثبّت العمود ويمنع دورانه بالاتجاه المعاكس أثناء دوران التونج الرئيسي.</p>
+    </li><li>
+      <p class="pq">زيادة الضغط عند المحرك الهيدروليكي (مع نفس المحرك) تؤدي أساسًا إلى:</p>
+      <ol class="pdf-options" type="a">
+        <li>سرعة أعلى فقط</li><li class="correct">عزم أعلى <span class="tick">✓</span></li><li>تصرف أعلى</li><li>حرارة أقل</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> عزم أعلى. الضغط يحدد العزم، والتصرف يحدد السرعة. زيادة الضغط مع نفس المحرك ترفع العزم، لكنها لا تزيد التصرف.</p>
+    </li><li>
+      <p class="pq">زيادة التصرف (Flow) مع نفس المحرك الهيدروليكي تؤدي أساسًا إلى:</p>
+      <ol class="pdf-options" type="a">
+        <li>عزم أعلى</li><li>ضغط أعلى</li><li>لزوجة أعلى</li><li class="correct">سرعة أعلى <span class="tick">✓</span></li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> سرعة أعلى. التصرف يحدد سرعة دوران المحرك. قد تزيد السرعة دون زيادة العزم، وقد تحتاج ضغطًا كافيًا للحمل.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J2 — أساسيات الهيدروليك لوحدة القدرة</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">ما المعادلة التقريبية للقدرة الهيدروليكية بالكيلوواط؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">Power = P (bar) × Q (L/min) / 600 <span class="tick">✓</span></li><li>Power = P / Q</li><li>Power = P + Q</li><li>Power = P × Q × 600</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> Power = P (bar) × Q (L/min) / 600. القدرة التقريبية بالكيلوواط = الضغط بالبار × التصرف باللتر/دقيقة ÷ 600. مثال: <bdi dir="ltr">200 bar</bdi> × 60 L/min ≈ 20 kW.</p>
+    </li><li>
+      <p class="pq">حسب قانون باسكال، الضغط المطبق على سائل محصور:</p>
+      <ol class="pdf-options" type="a">
+        <li>يبقى في نقطة التطبيق فقط</li><li>يزداد مع العمق فقط</li><li class="correct">ينتقل بالتساوي في كل الاتجاهات <span class="tick">✓</span></li><li>يتحول دائمًا إلى تصرف</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> ينتقل بالتساوي في كل الاتجاهات. قانون باسكال: الضغط المطبق على سائل محصور ينتقل بالتساوي في كل الاتجاهات، وهذا أساس عمل الأسطوانات والمحركات الهيدروليكية.</p>
+    </li><li>
+      <p class="pq">من أين ينشأ الضغط في الدائرة الهيدروليكية؟</p>
+      <ol class="pdf-options" type="a">
+        <li>من المضخة وحدها</li><li class="correct">من مقاومة تدفق الزيت (الحمل) <span class="tick">✓</span></li><li>من الفلتر</li><li>من الخزان</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> من مقاومة تدفق الزيت (الحمل). المضخة تصنع تصرفًا، والضغط ينشأ من مقاومة مرور الزيت: حمل أكبر أو مسار أضيق = ضغط أعلى.</p>
+    </li><li>
+      <p class="pq">صوت طقطقة حاد مع فقد قدرة في المضخة يشير غالبًا إلى:</p>
+      <ol class="pdf-options" type="a">
+        <li>تهوية بسيطة</li><li class="correct">كافيتيشن <span class="tick">✓</span></li><li>فلتر نظيف</li><li>ضغط منخفض عند التونج</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> كافيتيشن. الكافيتيشن يحدث عند انخفاض ضغط السحب أو انسداد المصفي، ويظهر كطقطقة وفقد قدرة وتآكل. التهوية غالبًا رغوة وحركة متقطعة.</p>
+    </li><li>
+      <p class="pq">الضغط عند وحدة القدرة سليم والتونج بطيء. الأرجح أن السبب:</p>
+      <ol class="pdf-options" type="a">
+        <li>حساس العزم تالف</li><li>شحم زائد على الخيط</li><li class="correct">تصرف منخفض أو فقد ضغط في المسار <span class="tick">✓</span></li><li>صمام أمان مفتوح دائمًا</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> تصرف منخفض أو فقد ضغط في المسار. البطء مع ضغط سليم يشير إلى مشكلة في التصرف: صمام تحكم، خرطوم ضيق، فلتر مسدود، أو فقد ضغط في المسار.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J3 — تشريح وحدة القدرة (HPU)</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">ما وظيفة صمام الأمان (Relief Valve) في وحدة القدرة؟</p>
+      <ol class="pdf-options" type="a">
+        <li>يزيد عزم التونج</li><li>يبرد الزيت</li><li class="correct">يحمي النظام من تجاوز الضغط المحدد <span class="tick">✓</span></li><li>يقيس عدد اللفات</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> يحمي النظام من تجاوز الضغط المحدد. صمام الأمان يفتح عند ضغط محدد ليحمي المضخة والخراطيم والتونج. لا يُرفع ضبطه لزيادة القوة.</p>
+    </li><li>
+      <p class="pq">ما وظيفة خط التصريف (Case Drain)؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">إعادة التسريب الداخلي إلى الخزان بضغط منخفض <span class="tick">✓</span></li><li>زيادة الضغط عند التونج</li><li>تبريد المضخة فقط</li><li>قياس التصرف</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> إعادة التسريب الداخلي إلى الخزان بضغط منخفض. خط التصريف يعيد الزيت المتسرب داخليًا من المضخة/المحرك إلى الخزان بضغط منخفض. انسداده يرفع الضغط ويتلف السيلات.</p>
+    </li><li>
+      <p class="pq">مؤشر انسداد فلتر الرجوع ظهر في المنطقة الحمراء. ما الإجراء؟</p>
+      <ol class="pdf-options" type="a">
+        <li>تجاهله حتى يتوقف النظام</li><li class="correct">استبدال عنصر الفلتر <span class="tick">✓</span></li><li>رفع ضغط المضخة</li><li>فتح خط التصريف</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> استبدال عنصر الفلتر. مؤشر الانسداد يعني أن الفلتر شبه مسدود. إذا فتح الـBypass ستمر الشوائب إلى الصمامات والمحرك، لذا يُستبدل العنصر.</p>
+    </li><li>
+      <p class="pq">قبل صيانة وحدة قدرة بها مركم (Accumulator)، ما الخطوة الإضافية؟</p>
+      <ol class="pdf-options" type="a">
+        <li>تسخين الزيت</li><li class="correct">تفريغ ضغط المركم والتأكد منه <span class="tick">✓</span></li><li>تشغيل المضخة</li><li>فك الخرطوم بسرعة</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> تفريغ ضغط المركم والتأكد منه. المركم يخزن ضغطًا يبقى بعد إيقاف المضخة. يجب تفريغه والتأكد من عدم وجود ضغط قبل أي فك.</p>
+    </li><li>
+      <p class="pq">أي مما يلي ليس من أسباب ارتفاع حرارة الزيت؟</p>
+      <ol class="pdf-options" type="a">
+        <li>مبرد متسخ</li><li>فلتر مسدود</li><li>حمل زائد</li><li class="correct">فلتر نظيف جديد <span class="tick">✓</span></li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> فلتر نظيف جديد. الحرارة ترتفع بسبب المبرد المتسخ أو الفلتر المسدود أو الحمل الزائد أو نقص الزيت. الفلتر النظيف الجديد ليس سببًا.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J4 — التونج وعلاقته بوحدة القدرة</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">في التونج، الضغط الهيدروليكي عند المحرك يحدد بشكل أساسي:</p>
+      <ol class="pdf-options" type="a">
+        <li>سرعة الدوران</li><li>عدد اللفات</li><li class="correct">عزم الدوران <span class="tick">✓</span></li><li>لزوجة الزيت</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> عزم الدوران. الضغط يحدد العزم. التصرف يحدد السرعة. صندوق التروس يضاعف العزم ويقلل السرعة.</p>
+    </li><li>
+      <p class="pq">والتصرف (Flow) يحدد بشكل أساسي:</p>
+      <ol class="pdf-options" type="a">
+        <li>عزم الدوران</li><li class="correct">سرعة الدوران <span class="tick">✓</span></li><li>قطر الأنبوب</li><li>ضبط صمام الأمان</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> سرعة الدوران. التصرف يحدد سرعة المحرك: تصرف أكبر = دوران أسرع (مع نفس الإزاحة).</p>
+    </li><li>
+      <p class="pq">الضغط عند وحدة القدرة <bdi dir="ltr">200 bar</bdi> وعند التونج <bdi dir="ltr">120 bar</bdi>. الأرجح أن المشكلة في:</p>
+      <ol class="pdf-options" type="a">
+        <li>حساس العزم</li><li class="correct">مسار الخراطيم/الوصلات (فقد ضغط) <span class="tick">✓</span></li><li>صمام أمان</li><li>شحم الخيوط</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> مسار الخراطيم/الوصلات (فقد ضغط). فقد ضغط كبير بين المضخة والتونج يشير إلى خرطوم ضيق/طويل أو انثناء أو وصلة أو فلتر، لا إلى الحساس.</p>
+    </li><li>
+      <p class="pq">خط التصريف (Case Drain) المسدود قد يؤدي إلى:</p>
+      <ol class="pdf-options" type="a">
+        <li>زيادة العزم</li><li>تحسن التبريد</li><li>زيادة اللفات</li><li class="correct">تلف موانع التسريب وارتفاع الحرارة وضعف العزم <span class="tick">✓</span></li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> تلف موانع التسريب وارتفاع الحرارة وضعف العزم. انسداد خط التصريف يرفع ضغط الرجوع، فيتلف السيلات ويسخن المحرك ويضعف العزم.</p>
+    </li><li>
+      <p class="pq">ما وظيفة التونج الاحتياطي؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">منع دوران العمود بالاتجاه المعاكس <span class="tick">✓</span></li><li>قياس العزم</li><li>تبريد المحرك</li><li>تسجيل الوصلة</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> منع دوران العمود بالاتجاه المعاكس. التونج الاحتياطي يثبّت العمود ويمنع دورانه بالاتجاه المعاكس، فلا يلتف العمود كله مع الوصلة.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J5 — الوصلة والعزم واللفات والجام</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">أي جزء يتحمل معظم قوة الشد في الوصلة؟</p>
+      <ol class="pdf-options" type="a">
+        <li>الخيط الذكر (Pin)</li><li class="correct">الكتف (Shoulder) <span class="tick">✓</span></li><li>نهاية الخيط (Thread Runout)</li><li>المقطع الحر (Unengaged Thread)</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> الكتف (Shoulder). في الوصلات ذات الكتف، يتحمل الكتف معظم الشد ويحقق الإحكام، بينما يحقق الخيط المحاذاة والاحتكاك.</p>
+    </li><li>
+      <p class="pq">ما الحدود الثلاثة لنافذة العزم؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">Minimum / Optimum / Maximum <span class="tick">✓</span></li><li>Low / Mid / High</li><li>Start / Run / Stop</li><li>Spin / Shoulder / Release</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> Minimum / Optimum / Maximum. النافذة تضم الحد الأدنى والمثالي والأقصى، وتؤخذ من جدول الشركة/المصنع المعتمد.</p>
+    </li><li>
+      <p class="pq">الارتفاع المفاجئ في ميل منحنى العزم مقابل اللفات يعني:</p>
+      <ol class="pdf-options" type="a">
+        <li>انتهاء الربط قبل دخول الخيط</li><li class="correct">ملامسة الكتف (Shoulder Contact) <span class="tick">✓</span></li><li>تلف حساس العزم</li><li>انزلاق الفكوك</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> ملامسة الكتف (Shoulder Contact). ارتفاع الميل يعني أن الكتف لامس، وانتقل الربط من التدوير الحر إلى الربط النهائي.</p>
+    </li><li>
+      <p class="pq">ربطة عزمها داخل النافذة ولفّاتها أقل بكثير من المعتاد. القرار؟</p>
+      <ol class="pdf-options" type="a">
+        <li>قبولها لأن العزم هو المعيار الوحيد</li><li>زيادة العزم لتكملة اللفات</li><li class="correct">رفضها وفحص الخيط والمحاذاة <span class="tick">✓</span></li><li>حذف القراءة من السجل</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> رفضها وفحص الخيط والمحاذاة. عزم مقبول مع لفّات قليلة يعني غالبًا خيطًا متقاطعًا أو تلوثًا أو محاذاة سيئة. الربطة تُرفض حتى الفحص.</p>
+    </li><li>
+      <p class="pq">ما الترتيب الصحيح لمسار إشارة الجام؟</p>
+      <ol class="pdf-options" type="a">
+        <li>حاسوب ← حساس ← كابل ← وحدة ربط</li><li class="correct">حساس ← كابل ← وحدة ربط ← حاسوب/شاشة <span class="tick">✓</span></li><li>كابل ← حاسوب ← حساس ← وحدة ربط</li><li>وحدة ربط ← حاسوب ← حساس ← كابل</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> حساس ← كابل ← وحدة ربط ← حاسوب/شاشة. المسار يبدأ من الحساس، ثم الكابل، ثم وحدة الربط، ثم الحاسوب/الشاشة التي ترسم وتحفظ.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J6 — الإعداد والتشغيل: من وحدة القدرة إلى الوصلة</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">كيف يتم تصفير قناة العزم؟</p>
+      <ol class="pdf-options" type="a">
+        <li>بوجود حمل كامل</li><li>بعد أول وصلة ناجحة</li><li class="correct">بدون حمل مع التأكد من ثبات القراءة <span class="tick">✓</span></li><li>أثناء الدوران السريع</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> بدون حمل مع التأكد من ثبات القراءة. الصفر يُنفّذ بلا حمل، ويُعاد في بداية كل بئر/وردية وبعد أي تغيير في الحساس أو الكابل أو الوحدة.</p>
+    </li><li>
+      <p class="pq">من أين يُؤخذ ضغط التشغيل لوحدة القدرة؟</p>
+      <ol class="pdf-options" type="a">
+        <li>من الذاكرة</li><li class="correct">من جدول الشركة/المصنع المعتمد <span class="tick">✓</span></li><li>من تجربة عشوائية</li><li>من ضغط الإطارات</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> من جدول الشركة/المصنع المعتمد. ضغط التشغيل يُضبط حسب دليل المصنع وجدول الشركة للمعدة والعزم المطلوب، باستخدام عداد معاير.</p>
+    </li><li>
+      <p class="pq">عداد اللفات يقرأ نصف العدد الحقيقي. الأثر على المنحنى؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">يظهر مضغوطًا أفقيًا <span class="tick">✓</span></li><li>يظهر ممتدًا أفقيًا</li><li>لا يتأثر</li><li>يظهر العزم أعلى</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> يظهر مضغوطًا أفقيًا. نقص قراءة اللفات يضغط المنحنى أفقيًا، فتظهر اللفات أقل من الواقع، وقد تُرفض وصلة سليمة أو تُقبل أخرى خطأً.</p>
+    </li><li>
+      <p class="pq">ما الهدف من وصلة الاختبار قبل الإنزال؟</p>
+      <ol class="pdf-options" type="a">
+        <li>تسخين الزيت</li><li class="correct">التحقق من العزم واللفات والمنحنى قبل الأنبوب الحقيقي <span class="tick">✓</span></li><li>قياس وزن العمود الكامل</li><li>تدريب الطاقم على الإشارات</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> التحقق من العزم واللفات والمنحنى قبل الأنبوب الحقيقي. وصلة الاختبار تكشف أخطاء الإعداد أو الحساس أو اللفات قبل أول وصلة حقيقية، وتُسجّل كدليل جاهزية.</p>
+    </li><li>
+      <p class="pq">لاحظت ارتفاع العزم قبل ملامسة الكتف. ما التصرف؟</p>
+      <ol class="pdf-options" type="a">
+        <li>الاستمرار حتى الوصول إلى النافذة</li><li>زيادة سرعة الدوران</li><li class="correct">إيقاف الربط وفحص الخيط والمحاذاة <span class="tick">✓</span></li><li>تسجيل العزم الأعلى كمرجع</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> إيقاف الربط وفحص الخيط والمحاذاة. ارتفاع العزم المبكر يشير إلى خيط متقاطع أو تلوث أو محاذاة سيئة. الاستمرار يتلف الوصلة.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J7 — الصيانة والفحص اليومي</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">كيف تبحث عن تسريب هيدروليكي تحت ضغط عالٍ؟</p>
+      <ol class="pdf-options" type="a">
+        <li>بتمرير يدك بجانب الخرطوم</li><li class="correct">باستخدام قطعة ورق أو كرتون أو مرآة <span class="tick">✓</span></li><li>بفك الخرطوم بسرعة</li><li>بزيادة الضغط حتى يظهر التسريب</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> باستخدام قطعة ورق أو كرتون أو مرآة. التسريب الصغير تحت ضغط عالٍ قد يحقن الزيت في الجلد. لا تبحث بيدك؛ استخدم ورقًا أو كرتونًا أو مرآة، واعزل الضغط قبل الإصلاح.</p>
+    </li><li>
+      <p class="pq">تآكل أسنان الفكوك (Jaws/Dies) يؤدي إلى:</p>
+      <ol class="pdf-options" type="a">
+        <li>إمساك أفضل</li><li>انخفاض الحرارة</li><li class="correct">انزلاق وتلف الأنبوب <span class="tick">✓</span></li><li>زيادة اللفات</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> انزلاق وتلف الأنبوب. تآكل الأسنان يقلل الإمساك فينزلق التونج على الأنبوب، ما يتلف السطح ويجعل قراءة العزم غير موثوقة.</p>
+    </li><li>
+      <p class="pq">فلتر متجاوز (Bypass) يعني:</p>
+      <ol class="pdf-options" type="a">
+        <li>الزيت أنظف</li><li class="correct">الشوائب تمر إلى المعدة <span class="tick">✓</span></li><li>الضغط أعلى</li><li>التصرف أقل</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> الشوائب تمر إلى المعدة. عند فتح الـBypass يمر الزيت دون فلترة، فتصل الشوائب إلى المضخة والصمامات والمحرك. غيّر الفلتر قبل ذلك.</p>
+    </li><li>
+      <p class="pq">ما الخطوة الإلزامية بعد إصلاح حساس أو مضخة؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">المعايرة/التحقق ووصلة اختبار <span class="tick">✓</span></li><li>العودة للعمل مباشرة</li><li>تغيير جدول العزم</li><li>تسجيل الإصلاح فقط</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> المعايرة/التحقق ووصلة اختبار. أي إصلاح يعيدك إلى المعايرة والتحقق ووصلة اختبار ناجحة، ثم مراقبة أول وصلات.</p>
+    </li><li>
+      <p class="pq">تكرر نفس العطل ثلاث مرات في أسبوع. الاستنتاج الصحيح؟</p>
+      <ol class="pdf-options" type="a">
+        <li>سوء حظ</li><li>استبدال المعدة بالكامل</li><li class="correct">سبب جذري لم يُعالج <span class="tick">✓</span></li><li>تجاهل الإنذار</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> سبب جذري لم يُعالج. العطل المتكرر إشارة إلى سبب جذري (تلوث، حرارة، تثبيت، إجراء). التحليل الجذري وتحديث الفحص يمنعان التكرار.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J8 — الأعطال والإصلاح</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">ما أول خطوة قبل فحص أو فك أي جزء في وحدة القدرة أو التونج؟</p>
+      <ol class="pdf-options" type="a">
+        <li>زيادة الضغط لرؤية العطل</li><li class="correct">إيقاف العمل وعزل الطاقة وتحرير الضغط <span class="tick">✓</span></li><li>تشغيل التونج ببطء</li><li>تسجيل العطل في التقرير فقط</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> إيقاف العمل وعزل الطاقة وتحرير الضغط. التشخيص الآمن يبدأ بإيقاف العمل وعزل الطاقة وتحرير الضغط المتبقي (بما فيه المركم)، ثم تحديد العَرَض.</p>
+    </li><li>
+      <p class="pq">الجام يعرض عزمًا لكن عدد اللفات يبقى صفرًا. السبب الأرجح؟</p>
+      <ol class="pdf-options" type="a">
+        <li>حساس العزم تالف</li><li>جدول العزم غير مدخل</li><li class="correct">Encoder أو كابله أو تثبيته <span class="tick">✓</span></li><li>نقص زيت الهيدروليك</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> Encoder أو كابله أو تثبيته. وجود عزم مع لفّات صفر يعني أن قناة العزم تعمل لكن قناة اللفات لا تستقبل إشارة: Encoder أو كابل أو تثبيت.</p>
+    </li><li>
+      <p class="pq">الضغط سليم عند وحدة القدرة ومنخفض عند التونج. الأرجح؟</p>
+      <ol class="pdf-options" type="a">
+        <li>حساس العزم</li><li class="correct">فقد ضغط في الخراطيم/الوصلات <span class="tick">✓</span></li><li>شحم الخيوط</li><li>بطارية الجام</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> فقد ضغط في الخراطيم/الوصلات. فقد الضغط بين الوحدة والتونج يوجهك إلى المسار: خرطوم ضيق أو طويل أو منثنٍ، وصلة، أو فلتر.</p>
+    </li><li>
+      <p class="pq">قراءة العزم أعلى من المرجع دائمًا. ما الإجراء؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">إعادة الصفر والتحقق من المعايرة <span class="tick">✓</span></li><li>تغيير الفكوك</li><li>زيادة سرعة الدوران</li><li>تجاهل الفرق</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> إعادة الصفر والتحقق من المعايرة. انحراف ثابت يشير إلى صفر خاطئ أو معايرة منتهية أو حساس مختلف. أعد الصفر والمعايرة وتحقق بحمل معروف.</p>
+    </li><li>
+      <p class="pq">حساس عزم متضرر بعد سقوطه. القرار؟</p>
+      <ol class="pdf-options" type="a">
+        <li>استخدامه مع معامل تصحيح</li><li>استخدامه للوصلات غير الحرجة</li><li class="correct">إرساله للمعايرة/الورشة أو استبداله <span class="tick">✓</span></li><li>تغطيته بشحم</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> إرساله للمعايرة/الورشة أو استبداله. الحساس المتضرر أو الفاشل في التحقق يُرسل للمعايرة/الورشة أو يُستبدل. لا معامل تصحيح يدوي.</p>
+    </li>
+  </ol>
+</div><div class="pdf-quiz-block">
+  <h2>J9 — السلامة والجودة والتحكم في البئر</h2>
+  <ol class="pdf-questions">
+    <li>
+      <p class="pq">ما القاعدة الذهبية للتعامل مع اليدين أثناء عمل التونج؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">لا تضع يدك بين الأنبوب والتونج أو داخل البوابة أثناء وجود طاقة <span class="tick">✓</span></li><li>يمكن لمس الفكوك إذا كان الدوران بطيئًا</li><li>يمكن تثبيت الحساس باليد أثناء الدوران</li><li>ضع يدك لتوجيه الأنبوب أثناء العزم النهائي</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> لا تضع يدك بين الأنبوب والتونج أو داخل البوابة أثناء وجود طاقة. أوقف، اعزل، ثم اعمل. لا تلمس الفكوك أو الحساسات أو الخراطيم أثناء الدوران أو وجود ضغط.</p>
+    </li><li>
+      <p class="pq">ماذا يحدث عند التعرض لتركيز H2S حوالي <bdi dir="ltr">100 ppm</bdi>؟</p>
+      <ol class="pdf-options" type="a">
+        <li>لا يوجد أي تأثير</li><li class="correct">فقدان حاسة الشم خلال دقائق مع صداع وحرقة <span class="tick">✓</span></li><li>زيادة القدرة على الشم</li><li>تحسن التنفس</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> فقدان حاسة الشم خلال دقائق مع صداع وحرقة. عند <bdi dir="ltr">100 ppm</bdi> يفقد الشخص حاسة الشم خلال دقائق مع حرقة وصداع. الرائحة ليست مقياس أمان.</p>
+    </li><li>
+      <p class="pq">أي مما يلي يُعد علامة على احتمال Kick؟</p>
+      <ol class="pdf-options" type="a">
+        <li>انخفاض حرارة الجو</li><li>ثبات ضغط المواسير تمامًا</li><li class="correct">تدفق من البئر والمضخة متوقفة أو زيادة حجم حوض الطين <span class="tick">✓</span></li><li>توقف التونج عن الدوران فقط</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> تدفق من البئر والمضخة متوقفة أو زيادة حجم حوض الطين. علامات Kick تشمل التدفق مع توقف المضخة، زيادة حجم حوض الطين، تغير الضغوط، وزيادة سرعة التدفق.</p>
+    </li><li>
+      <p class="pq">اكتشفت أن بيانات وصلة مفقودة في التقرير. التصرف الصحيح؟</p>
+      <ol class="pdf-options" type="a">
+        <li>تخمين قيمة قريبة</li><li>حذف الوصلة من السجل</li><li class="correct">الرجوع إلى سجل الجام وعدم التخمين <span class="tick">✓</span></li><li>تركها فارغة دون ملاحظة</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> الرجوع إلى سجل الجام وعدم التخمين. لا تخمّن ولا تحذف. ارجع إلى سجل الوحدة/الجام، أكمل من مصدر موثوق، واكتب ملاحظة عند أي استثناء.</p>
+    </li><li>
+      <p class="pq">ما ترتيب عزل الطاقة (LOTO) قبل الصيانة؟</p>
+      <ol class="pdf-options" type="a">
+        <li class="correct">أوقف، اعزل المصدر، حرر الضغط، ثبّت العزل، تأكد من عدم وجود طاقة <span class="tick">✓</span></li><li>حرر الضغط ثم شغّل المعدة للتأكد</li><li>أوقف المعدة ثم افك الخرطوم مباشرة</li><li>اعزل الكهرباء فقط واترك الضغط</li>
+      </ol>
+      <p class="pdf-answer"><b>الإجابة:</b> أوقف، اعزل المصدر، حرر الضغط، ثبّت العزل، تأكد من عدم وجود طاقة. LOTO: إيقاف، عزل المصدر، تحرير الضغط المتبقي، تثبيت العزل/القفل، ثم التأكد من عدم وجود طاقة قبل اللمس.</p>
+    </li>
+  </ol>
+</div>
+  </section>
+
+</div>
+</body>
+</html>

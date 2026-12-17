@@ -4,6 +4,7 @@
 
   var PROGRESS_KEY = 'jtc-progress-v1';
   var BEST_EXAM_KEY = 'jtc-exam-best-v1';
+  var THEME_KEY = 'jtc-theme-v1';
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -72,6 +73,50 @@
         btn.classList.add('btn-teal');
         btn.classList.remove('btn-outline');
       }
+    }
+  }
+
+  /* ---------- Theme ---------- */
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme, persist) {
+    var dark = theme === 'dark';
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+
+    var btn = $('#theme-toggle');
+    if (btn) {
+      btn.textContent = dark ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن');
+      btn.setAttribute('title', dark ? 'الوضع الفاتح' : 'الوضع الداكن');
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0b151b' : '#0b4f6c');
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
+    }
+  }
+
+  function initTheme() {
+    applyTheme(currentTheme(), false);
+    var btn = $('#theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+      });
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        var stored = null;
+        try { stored = localStorage.getItem(THEME_KEY); } catch (err) {}
+        if (!stored) applyTheme(e.matches ? 'dark' : 'light', false);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
     }
   }
 
@@ -353,6 +398,7 @@
 
   /* ---------- Boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
+    initTheme();
     initNav();
     renderProgress();
     initComplete();
